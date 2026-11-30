@@ -2,14 +2,14 @@
 lang: es
 translationKey: astrolink
 name: Astrolink
-tagline: "Mapea cada dependencia y bloqueo de Jira en un grafo interactivo."
+tagline: "Mapea dependencias y bloqueos de Jira en un grafo interactivo."
 description: "Astrolink es una app para Jira Cloud que dibuja los vínculos entre elementos de trabajo como un mapa de dependencias interactivo. Bloqueos, dependencias, epics, subtareas, páginas de Confluence y enlaces web vinculados aparecen como nodos conectados entre espacios, en el panel del elemento de trabajo o a página completa, a partir de JQL, de un filtro guardado o de un espacio. Se ejecuta en Atlassian Forge con acceso de solo lectura y respeta los permisos de Jira de quien la usa."
 listingName: "Astrolink - Dependency Map & Link Graph for Jira"
 metaTitle: "Mapa de dependencias en Jira: Astrolink"
 descriptor: "Mapa de dependencias y grafo de vínculos para Jira"
 metaDescription: "Ve las dependencias de Jira en un mapa: bloqueos, epics y vínculos entre espacios, con páginas de Confluence como nodos. Pruébala gratis en el Marketplace."
-version: "3.1.0"
-dateModified: 2026-07-09
+version: "3.3.0"
+dateModified: 2026-11-30
 marketplaceUrl: https://marketplace.atlassian.com/apps/2775238726/astrolink-dependency-map-link-graph-for-jira
 documentationUrl: /documentation/astrolink/overview/
 supportUrl: https://numericoasis.atlassian.net/servicedesk/customer/portal/39
@@ -27,7 +27,7 @@ problem:
   body: "Cada elemento de trabajo muestra sus propios vínculos, un salto cada vez. El bloqueo que hay detrás del bloqueo suele estar en el espacio de otro equipo, y el cronograma del espacio dibuja los vínculos Blocks dentro de un único espacio. Así que el mapa de dependencias acaba en una pizarra, redibujado antes de cada planificación."
   questions:
     - "¿Qué está bloqueando de verdad este elemento de trabajo?"
-    - "Si esto se retrasa, ¿qué más se retrasa con él?"
+    - "¿Qué elementos de trabajo bloquea este?"
     - "¿Cuáles de nuestras dependencias están en espacios de otros equipos?"
 audiences:
   - "Desarrolladores"
@@ -36,11 +36,11 @@ audiences:
   - "Product Owners"
   - "Equipos de Jira Product Discovery"
 valueProps:
-  - title: "Toda la cadena de dependencias, no un solo salto"
-    body: "Astrolink sigue vínculos, elementos padre y subtareas a partir de un elemento de trabajo, nivel a nivel y entre espacios. Las páginas de Confluence y los enlaces web vinculados también aparecen como nodos, así que la especificación queda junto al trabajo que describe."
+  - title: "La cadena de dependencias, más allá del primer salto"
+    body: "Astrolink sigue vínculos, elementos padre y subtareas a partir de un elemento de trabajo, hasta cinco niveles y 150 elementos, entre espacios. Las páginas de Confluence y los enlaces web vinculados también aparecen como nodos, así que la especificación queda junto al trabajo que describe."
     icon: "✨"
   - title: "Encuentra el bloqueo que hay detrás del bloqueo"
-    body: "Cada tipo de vínculo tiene su propio color. Aplica el preset Blockers Only, o haz clic derecho en un elemento de trabajo y elige Find Path To para ver la cadena de vínculos más corta entre dos elementos."
+    body: "Los vínculos Blocks tienen su propio color. Aplica el preset Blockers Only, o haz clic en un elemento de trabajo, elige Find Path From Here y después Find Path To Here en otro, para ver la cadena de vínculos más corta entre los dos."
     icon: "🎯"
   - title: "Lista para la reunión de planificación"
     body: "Cinco temas, incluido High Contrast, modo pantalla completa, replay de la timeline y exportación en PNG, SVG o JPG de la vista actual o del grafo completo."
@@ -51,9 +51,9 @@ steps:
   - title: "Actívala en un espacio"
     body: "Abre cualquier elemento de trabajo, selecciona el icono de apps (la pieza de puzle) en la zona del panel y elige Astrolink. En el menú de tres puntos del panel de Astrolink, elige la opción de mostrarla en todos los elementos de trabajo, y el mapa aparece en todos los elementos de ese espacio."
   - title: "Lee el mapa"
-    body: "El elemento de trabajo que has abierto queda en el centro, con sus elementos vinculados alrededor y cada vínculo coloreado según su tipo. Haz clic en un nodo para ver sus detalles, o abre Astrolink desde el selector de apps de Jira para mapear una consulta JQL, un filtro guardado o un espacio a página completa."
+    body: "El elemento de trabajo que has abierto queda en el centro, con sus elementos vinculados alrededor y los vínculos coloreados según su tipo. Haz clic en un elemento de trabajo para ver sus detalles o abrirlo en Jira, o abre Astrolink desde el selector de apps de Jira para mapear una consulta JQL, un filtro guardado o un espacio a página completa."
 featureGroups:
-  - name: "Ve cada dependencia"
+  - name: "Ve las dependencias"
     blurb: "Un grafo de fuerzas en el panel del elemento de trabajo o a página completa."
     items:
       - "Vínculos, elementos padre, epics y subtareas, seguidos entre espacios"
@@ -62,10 +62,10 @@ featureGroups:
       - "Agrupación por espacio, estado, responsable, prioridad, tipo, componente o sprint"
       - "Elementos de trabajo atenuados tras 7, 14, 30 o 90 días sin actualizarse"
   - name: "Analiza la cadena"
-    blurb: "Haz clic derecho en cualquier elemento de trabajo para hacerle una pregunta al grafo."
+    blurb: "Haz clic en cualquier elemento de trabajo del mapa para hacerle una pregunta al grafo."
     items:
-      - "Find Path To: la cadena de vínculos más corta entre dos elementos de trabajo"
-      - "Show Impact: un mapa de calor de todo lo que depende de él"
+      - "Find Path: la cadena de vínculos más corta en el mapa entre dos elementos de trabajo"
+      - "Show Impact: un mapa de calor de los elementos del mapa que vienen después, por vínculos Blocks y de padre a hijo"
       - "Trace Blockers: los bloqueos abiertos que vienen antes, con los responsables de los que están al final de la cadena"
       - "Panel de estadísticas: elementos por tipo y estado, conexiones por tipo, recuento de elementos huérfanos"
   - name: "Enfoca la vista"
@@ -97,7 +97,7 @@ comparison:
       app: "Astrolink es un mapa de vínculos, no un cronograma. Muestra todos los tipos de vínculo, entre espacios, sin necesitar fechas en los elementos de trabajo."
     - need: "Mapear dependencias entre espacios y equipos"
       native: "Jira Plans, en los planes Premium y Enterprise, combina espacios, tableros y filtros. Su vista de dependencias muestra los elementos de trabajo como tarjetas unidas por flechas, con filtros por espacio, sprint o tipo de vínculo y agrupación por equipo, sprint, espacio o epic."
-      app: "Un grafo a partir de cualquier elemento de trabajo, consulta JQL, filtro guardado o espacio, en Jira Standard igual que en Premium. Agrúpalo por espacio, epic, responsable, sprint o estado."
+      app: "Un grafo a partir de cualquier elemento de trabajo, consulta JQL, filtro guardado o espacio, en Jira Standard igual que en Premium. Agrúpalo por espacio, responsable, sprint o estado."
     - need: "Encontrar elementos de trabajo bloqueados"
       native: "JQL los devuelve como una lista: workItemLinkType = \"is blocked by\" encuentra elementos de trabajo que tienen un bloqueo, y linkedWorkItems() lista los elementos vinculados a un elemento de trabajo, con filtro opcional por tipo de vínculo."
       app: "Pega la misma JQL en la vista a página completa de Astrolink para dibujar los resultados y sus vínculos como un grafo, o aplica el preset Blockers Only al mapa de cualquier elemento de trabajo."
@@ -106,7 +106,7 @@ comparison:
       app: "Trace Blockers mira el estado, no las fechas: resalta los bloqueos abiertos del mapa que vienen antes del elemento de trabajo que eliges y lista los del final de la cadena con sus responsables."
     - need: "Seguir una cadena y su impacto"
       native: "La sección de elementos de trabajo vinculados muestra los vínculos directos, así que una cadena más larga se sigue abriendo los elementos de uno en uno. En Jira Plans, la vista de dependencias muestra las flechas entre los elementos de trabajo del plan."
-      app: "Find Path To resalta la cadena de vínculos más corta entre dos elementos de trabajo, y Show Impact muestra en un mapa de calor todos los elementos que dependen del que eliges."
+      app: "Find Path resalta la cadena de vínculos más corta en el mapa entre dos elementos de trabajo, y Show Impact muestra en un mapa de calor los elementos del mapa que vienen después del que eliges, por vínculos Blocks y de padre a hijo."
 keyFeatures:
   - "Mapa de dependencias en el panel del elemento de trabajo"
   - "Mapas a página completa desde JQL, filtros o espacios"
@@ -116,15 +116,15 @@ keyFeatures:
   - "Páginas de Confluence como nodos conectados"
   - "Compatible con Jira Product Discovery"
   - "Replay de la timeline"
-  - "Nodos que respetan los permisos"
+  - "Se ejecuta con los permisos de quien mira"
 trustSignals:
-  - "Todas las dependencias en una vista"
-  - "Los elementos de trabajo restringidos quedan bloqueados"
+  - "Dependencias entre espacios en una vista"
+  - "Solo lectura, con los permisos de quien mira"
   - "Construido en Atlassian Forge"
 useCases:
   - persona: "Desarrollador"
     job: "Saber qué bloquea un elemento de trabajo antes de empezarlo."
-    outcome: "El preset Blockers Only en el panel del propio elemento, con cada bloqueo a un clic, esté en el espacio que esté."
+    outcome: "El preset Blockers Only en el panel del propio elemento, con cada bloqueo del mapa listo para abrir, esté en el espacio que esté."
   - persona: "Scrum Master"
     job: "Sacar a la luz las dependencias entre equipos antes de planificar el sprint."
     outcome: "La JQL del sprint mapeada a página completa con Linked items activado, agrupada por espacio, para que se vean los vínculos que salen del espacio de un equipo."
@@ -135,9 +135,9 @@ faq:
   - q: "¿Cómo ver un mapa de dependencias en Jira?"
     a: "Instala Astrolink y abre cualquier elemento de trabajo: sus vínculos, elementos padre, subtareas y páginas de Confluence vinculadas aparecen como un grafo en el panel. Para mapear varios elementos, abre Astrolink desde el selector de apps de Jira y empieza por una consulta JQL, un filtro guardado o un espacio. Sin una app, los planes Premium y Enterprise de Jira incluyen una vista de dependencias en Jira Plans, y cada elemento de trabajo muestra sus propios elementos vinculados."
   - q: "¿Astrolink muestra dependencias entre espacios de Jira?"
-    a: "Sí. Astrolink sigue los vínculos hacia cualquier espacio, y al hacer clic en un nodo vas a ese elemento de trabajo, esté donde esté. Colorea los nodos o agrúpalos por espacio para ver qué dependencias salen de tu equipo. Los elementos vinculados de espacios que no puedes abrir aparecen como nodos bloqueados, sin ningún detalle."
+    a: "Sí. Astrolink sigue los vínculos hacia cualquier espacio, y desde un nodo puedes abrir ese elemento de trabajo en Jira, esté donde esté. Colorea los nodos o agrúpalos por espacio para ver qué dependencias salen de tu equipo. El mapa muestra solo los datos de elementos de trabajo que Jira te devuelve a ti."
   - q: "¿Verá la gente elementos de trabajo que no tiene permiso para ver?"
-    a: "No. Cada consulta que Astrolink hace a Jira se ejecuta como la persona que mira el mapa, con sus propios permisos. Un elemento vinculado que no puede abrir aparece como un nodo bloqueado y sin metadatos: la forma del grafo sigue visible sin exponer el resumen, el estado ni el responsable. Astrolink tiene acceso de solo lectura y no puede cambiar ningún elemento de trabajo."
+    a: "No. Cada consulta que Astrolink hace a Jira se ejecuta como la persona que mira el mapa, con sus propios permisos, así que el mapa muestra solo los datos de elementos de trabajo que Jira devuelve a esa persona. Astrolink tiene acceso de solo lectura y no puede cambiar ningún elemento de trabajo."
   - q: "¿Qué datos lee y guarda Astrolink?"
     a: "Lee detalles de los elementos de trabajo, como clave, resumen, tipo, estado, responsable y vínculos, para dibujar el mapa, y los mantiene en memoria durante esa petición. Guarda tus presets, mapas guardados y layouts fijados en el almacenamiento de Atlassian Forge, aislado en tu sitio, y las preferencias de visualización en tu navegador. Los layouts fijados caducan a los 30 días, y al desinstalarla se borra todo lo que la app guardó."
   - q: "¿Es segura Astrolink? ¿Salen datos de Atlassian?"

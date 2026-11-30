@@ -8,6 +8,23 @@ sourcePageId: "498597890"
 sourceTitle: "Astrolink - Release Notes"
 ---
 
+## Version 3.3, November 2026
+
+**Release Date:** November 30, 2026
+
+Fixes maps from JQL, filters and projects that stopped at the first 100 work items, and lists what was added since version 3.1.
+
+### Fixed
+
+- **Full result sets:** a map from JQL, a filter or a project no longer stops at the first 100 work items. Sets of up to 150 are drawn in full, and bigger ones open the refine dialog.
+- **Children beyond 100:** a level with more than 100 child work items is read past the first page, and a notice tells you when only some of them were loaded.
+
+### Added since version 3.1
+
+- **Trace Blockers:** click a work item > *Trace Blockers* to highlight the open blockers upstream of it on the map and list the ones at the end of the chain with their assignees.
+- **Due Date Highlight:** rings open work items that are overdue, due within 3 days or due within a week.
+- **Auto Refresh:** reloads the map every 1 or 5 minutes, for a wallboard, pausing while the tab is hidden or you use the map. JQL, filter and project maps keep the work items they were built with.
+
 ## Version 3.1, July 2026
 
 **Release Date:** July 9, 2026
@@ -29,12 +46,12 @@ Major upgrade promoting a year of feature work to all Marketplace customers. Ast
 
 ### Dependency analysis
 
-- **Path Finder:** right-click any work item > *Find Path To...* to highlight the shortest chain of links between two items.
-- **Impact Analysis:** right-click > *Show Impact* runs a heat-map showing every downstream item affected.
+- **Path Finder:** click any work item > *Find Path From Here*, then another > *Find Path To Here*, to highlight the shortest chain of links between the two on the map.
+- **Impact Analysis:** right-click > *Show Impact* runs a heat-map of the items downstream on the map, through Blocks links and from parent to child.
 
 ### Issue side panel
 
-Click any node to open a side panel with the work item's description, comments, custom fields, components, fix versions, labels, environment, resolution, and timestamps.
+Click any work item and choose *View Details* to open a side panel with the work item's description, comments, custom fields, components, fix versions, labels, environment, resolution, and timestamps.
 
 ### Visualization
 
@@ -49,7 +66,7 @@ Click any node to open a side panel with the work item's description, comments, 
 
 **5 built-in presets:** Default, Blockers Only, Presentation, Work Breakdown, and Status Flow.
 
-**Unlimited custom presets per user**, save filters, layout, fields, and node style.
+**Up to 20 custom presets per user**, save filters, layout, fields, and node style.
 
 **Layout Lock:** pin manually-arranged node positions per work item, persisted for 30 days.
 
@@ -121,7 +138,7 @@ Initial public release of Astrolink for Jira Cloud.
 - **5 Themes:** Dark, Light, Sky, High Contrast (accessibility/projectors), and Sunset.
 - **5 Node Styles:** Icons, Circles, Avatars, Cards, and Compact.
 - **Subtask Shrinking:** Toggle to render subtasks at 50% size for cleaner hierarchies.
-- **Color-Coded Links:** Distinct colors for each link type, instantly identify blockers, hierarchies, and relationships.
+- **Color-Coded Links:** Colors for standard link types, to identify blockers, hierarchies, and relationships.
 - **Link Labels:** Toggle to display link type names on edges.
 - **Fullscreen Mode:** Expand the map for presentations or detailed exploration.
 - **Zoom to Fit:** One-click to center and fit the entire graph in view.
@@ -153,5 +170,5 @@ Initial public release of Astrolink for Jira Cloud.
 ### Security & Privacy
 
 - **Read-Only:** Astrolink cannot modify any of your data.
-- **Permission-Aware:** Restricted work items appear as locked nodes, no data exposed.
+- **Permission-Aware:** All Jira requests run with the viewer's own permissions.
 - **Runs on Atlassian:** Fully hosted on Atlassian infrastructure. No external data transfers.

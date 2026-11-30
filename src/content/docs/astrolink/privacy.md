@@ -8,7 +8,7 @@ sourcePageId: "498630659"
 sourceTitle: "Astrolink - Privacy Policy"
 ---
 
-**Last Updated:** April 30, 2026 **App:** Astrolink **Vendor:** Numeric Oasis
+**Last Updated:** November 30, 2026 **App:** Astrolink **Vendor:** Numeric Oasis
 
 Astrolink runs entirely on Atlassian Forge infrastructure. We do not operate any external servers or databases. The data we store is the minimum required to deliver per-user features (saved presets, layouts, maps) and is sandboxed within your Atlassian site.
 
@@ -81,7 +81,7 @@ Read-only Jira scopes (`read:jira-work`, `read:jira-user`) plus `storage:app` fo
 
 All Jira API calls are made on behalf of the requesting user; Astrolink respects each user's existing Jira permissions.
 
-Work items you lack permission to view appear as locked nodes with no metadata exposed.
+The map shows only the work item data that Jira returns to the requesting user.
 
 No use of `asApp()` or other privilege escalation, and no external network egress.
 
