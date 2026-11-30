@@ -238,11 +238,14 @@ const config = JSON.stringify({
             page_path: location.pathname,
             slot: slot
           });
-          var cfg = ${JSON.stringify({ adsId: GOOGLE_TAG.adsConversionId, adsLabel: GOOGLE_TAG.adsConversionLabel })};
+          var cfg = ${JSON.stringify({ adsId: GOOGLE_TAG.adsConversionId, adsLabel: GOOGLE_TAG.adsConversionLabel, adsListing: GOOGLE_TAG.adsConversionListing || '/apps/' })};
           // Only an app listing counts. /vendors/ is the company page, and
           // reporting that as a conversion teaches smart bidding to buy the
           // clicks of people who were reading about us rather than installing.
-          if (cfg.adsId && cfg.adsLabel && href.indexOf('/apps/') !== -1) {
+          // adsListing narrows it to the advertised app's listing, so an ad
+          // visitor who wanders to another app's install link is not counted
+          // as that app's conversion.
+          if (cfg.adsId && cfg.adsLabel && href.indexOf(cfg.adsListing) !== -1) {
             window.gtag('event', 'conversion', { send_to: cfg.adsId + '/' + cfg.adsLabel });
           }
         } else if (href.indexOf('servicedesk/customer/portal') !== -1) {

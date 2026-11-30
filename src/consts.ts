@@ -145,6 +145,9 @@ export const CLOUDFLARE_ANALYTICS_TOKEN = '09bc00fc0b37489693bcfd821bde013c';
  * - measurementId:      the GA4 property, "G-XXXXXXXXXX"
  * - adsConversionId:    the Google Ads account, "AW-XXXXXXXXX"
  * - adsConversionLabel: the conversion action's label, from Google Ads
+ * - adsConversionListing: only clicks to this Marketplace listing path count as
+ *   the conversion (the OnBudget search test, Google Ads account 953-039-4609,
+ *   from 2026-11-30). Empty means any app listing counts.
  *
  * The conversion these measure is an outbound click to the Atlassian
  * Marketplace, not an install. Nothing we run can observe an install, because
@@ -152,6 +155,7 @@ export const CLOUDFLARE_ANALYTICS_TOKEN = '09bc00fc0b37489693bcfd821bde013c';
  */
 export const GOOGLE_TAG = {
   measurementId: 'G-B57RCD9930',
-  adsConversionId: '',
-  adsConversionLabel: '',
+  adsConversionId: 'AW-18604407986',
+  adsConversionLabel: 'fmvPCI-ksMIdELL5oqdF',
+  adsConversionListing: '/apps/2136850574',
 } as const;
