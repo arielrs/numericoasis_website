@@ -8,11 +8,11 @@ sourcePageId: "498696194"
 sourceTitle: "Astrolink - Work Item Link Graph for Jira"
 ---
 
-> **What's new in v3.0 (April 2026):** Path Finder, Impact Analysis, and Dependency Health analysis tools; full issue side panel; 10 node colour modes and 11 glow rings; saved presets; cluster hulls and Layout Lock; full-page Global view powered by JQL, project, or filter; minimap; PNG / SVG / JPG export; stats panel; keyboard shortcuts. See the [Release Notes](/documentation/astrolink/release-notes/) for the full list.
+> **What's new in v3.0 (April 2026):** Path Finder and Impact Analysis tools; full issue side panel; 10 node colour modes and 11 glow rings; saved presets; cluster hulls and Layout Lock; full-page Global view powered by JQL, project, or filter; minimap; PNG / SVG / JPG export; stats panel; keyboard shortcuts. See the [Release Notes](/documentation/astrolink/release-notes/) for the full list.
 
 Astrolink is an Atlassian Forge app for Jira Cloud that visualizes your work item connections as an interactive star map. See every relationship between work items, epics, subtasks, Confluence pages, and external resources, rendered as a force-directed graph directly in your Jira issue panel, or as a full-page view powered by JQL, a project, or a filter.
 
-Astrolink traverses links and hierarchies up to 5 levels deep and across projects, revealing hidden dependencies, blockers, and relationships that boards and lists cannot show. Find the shortest path between any two work items, run an impact analysis, and spot at-risk dependencies automatically. Navigate to any connected work item with a single click, no matter which project it lives in.
+Astrolink traverses links and hierarchies up to 5 levels deep and across projects, revealing hidden dependencies, blockers, and relationships that boards and lists cannot show. Find the shortest path between any two work items, run an impact analysis, and trace the open blockers upstream. Navigate to any connected work item with a single click, no matter which project it lives in.
 
 ## Why Astrolink?
 
@@ -20,7 +20,7 @@ Astrolink traverses links and hierarchies up to 5 levels deep and across project
 | --- | --- |
 | **"I can't see how my work items are connected"** | Instantly visualize every link, hierarchy, and dependency radiating from any work item in a beautiful interactive star map. |
 | **"Dependencies are spread across multiple projects"** | Astrolink crosses project boundaries automatically. See connections to work items in any project, Confluence pages, and external URLs. |
-| **"I don't know what's blocking what"** | Color-coded link types make blockers and critical paths immediately visible. Dependency Health flags at-risk edges (e.g. blocked-by items still in To Do while the source is Done) automatically. |
+| **"I don't know what's blocking what"** | Color-coded link types make blockers and critical paths immediately visible. Trace Blockers highlights the open blockers upstream of a work item and lists the ones at the end of the chain with their assignees. |
 | **"What's the shortest path between these two tickets?"** | Path Finder, right-click a node, pick a target, and Astrolink highlights the shortest chain of links between them. |
 | **"If we delay this ticket, what gets affected?"** | Impact Analysis, right-click a node and run a heat-map of every downstream item that depends on it. |
 | **"Our issue map is too complex to understand"** | Powerful filtering by type, status, assignee, label, project, sprint, version, component, or link type. Cluster nodes by project, status, assignee, priority, type, component, or sprint. Search nodes instantly. |
@@ -37,7 +37,7 @@ Any Jira user can use Astrolink. It appears as a panel on every issue and as a f
 | --- | --- |
 | Developers | Understand the full dependency chain before starting work. See what blocks you and what you block. Use Path Finder to trace links between two tickets. |
 | Project Managers | Visualize project structure, identify bottlenecks, and present work relationships to stakeholders. Use Impact Analysis to scope schedule risk before reprioritising. |
-| Scrum Masters | Identify cross-team dependencies during sprint planning. Spot disconnected work items and orphan tickets. Watch Dependency Health for at-risk edges. |
+| Scrum Masters | Identify cross-team dependencies during sprint planning. Spot disconnected work items and orphan tickets. Use Trace Blockers to see which open blockers hold up a work item. |
 | Product Owners | See the full scope of an epic or initiative, including all linked work across projects. Cluster by sprint or component to see structure at a glance. |
 | Product Discovery Teams | Visualize how JPD ideas connect to delivery tickets, epics, and implementation work. |
 
@@ -71,7 +71,7 @@ Any Jira user can use Astrolink. It appears as a panel on every issue and as a f
 
 **Impact Analysis**, Right-click > *Show Impact* for a heat-map of every downstream item that depends on the selected one.
 
-**Dependency Health**, At-risk edges (e.g. a "blocked by" item still in To Do while the source is Done) are flagged automatically.
+**Trace Blockers**, Right-click > *Trace Blockers* to highlight the open blockers on the map upstream of a work item, with the assignees of the ones at the end of the chain.
 
 **Stats Panel**, Work items by type and status, connections by type, network density, orphan count, network cohesion.
 

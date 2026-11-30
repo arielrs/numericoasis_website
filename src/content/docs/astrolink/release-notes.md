@@ -31,7 +31,6 @@ Major upgrade promoting a year of feature work to all Marketplace customers. Ast
 
 - **Path Finder:** right-click any work item > *Find Path To...* to highlight the shortest chain of links between two items.
 - **Impact Analysis:** right-click > *Show Impact* runs a heat-map showing every downstream item affected.
-- **Dependency Health:** at-risk edges (e.g. a "blocked by" item still in To Do while the source is Done) are flagged automatically with red borders.
 
 ### Issue side panel
 
