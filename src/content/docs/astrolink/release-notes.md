@@ -8,6 +8,14 @@ sourcePageId: "498597890"
 sourceTitle: "Astrolink - Release Notes"
 ---
 
+## Version 3.4, November 2026
+
+**Release Date:** November 30, 2026
+
+### Fixed
+
+- **Presets:** a custom preset that uses the Avatars or Circles node style can now be saved.
+
 ## Version 3.3, November 2026
 
 **Release Date:** November 30, 2026
