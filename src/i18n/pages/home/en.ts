@@ -103,7 +103,7 @@ export const en = {
       },
       'expanded-macro-collection': {
         descriptor: 'Read confirmation, sign-off and page status for Confluence',
-        body: 'Prove who read each policy version, track page status across a space and find pages nobody has reviewed. Thirteen macros for read sign-off, classification banners, status rollups, backlinks and stale content reports.',
+        body: 'See who signed off the current version of a policy, track page status across a space and find pages left untouched. Thirteen macros for read sign-off, classification banners, status rollups, backlinks and stale content reports.',
         page: 'See the thirteen macros in Expanded Macro Collection',
         marketplace: 'Expanded Macro Collection on the Atlassian Marketplace',
       },

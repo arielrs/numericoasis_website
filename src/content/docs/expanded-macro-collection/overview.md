@@ -14,7 +14,7 @@ Expanded Macro Collection is an Atlassian Forge app for Confluence Cloud that bu
 
 | Challenge | How the collection helps |
 | --- | --- |
-| "Prove that staff have read this policy." | The Sign-off and Acknowledgement macro records who acknowledged each page, at what version and when, with an editor-only roster and a space-wide audit CSV. |
+| "Show who has acknowledged this policy." | The Sign-off and Acknowledgement macro records who acknowledged each page, the version label and the time, with an editor-only roster and a space-wide audit CSV. |
 | "Mark and track sensitive pages." | The Page Classification Banner labels a page (Public, Internal, Confidential, Restricted), shows a banner, stamps the marking into PDF and Word exports, and rolls up every classified page for a space. |
 | "What links to this page, and what else is related?" | Referenced By and Related Pages answer both from a self-maintained, permission-aware link index that Confluence's own search cannot provide. |
 | "Where does our documentation stand, and what is stale?" | The Status Rollup and Stale Content reports turn per-page signals into space-wide dashboards for content audits. |
@@ -33,7 +33,7 @@ Expanded Macro Collection is an Atlassian Forge app for Confluence Cloud that bu
 
 **Governance and compliance**
 
-**Sign-off and Acknowledgement** with a per-version roster and an audit CSV.
+**Sign-off and Acknowledgement** with a roster of each signer's latest sign-off and an audit CSV.
 
 **Page Classification Banner** with export marking and a space-wide rollup.
 

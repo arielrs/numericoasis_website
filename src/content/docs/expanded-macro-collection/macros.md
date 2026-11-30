@@ -14,7 +14,7 @@ A reference for every macro in the Expanded Macro Collection, grouped by purpose
 
 ### Sign-off and Acknowledgement
 
-An auditable "I have read and acknowledge this" button for policies and SOPs. Each viewer who can read the page can acknowledge the current version; the macro records the signer, the version, and the time. Editors see a roster of who has signed (collapsed by default). Changing the configured version resets everyone to "not yet acknowledged" so a republished policy must be re-signed. Configuration: heading, statement, version, an optional required-by date, and whether the roster is shown. The Acknowledgements tab in Space Settings lists completion per page and exports an auditor CSV.
+An auditable "I have read and acknowledge this" button for policies and SOPs. Each viewer who can read the page can acknowledge the current version; the macro records the signer, the version label, and the time. Editors see a roster of who has signed (collapsed by default). Changing the configured version label resets everyone to "not yet acknowledged" so a republished policy must be re-signed. Configuration: heading, statement, version label (the macro's Version field, not the Confluence page version), an optional required-by date, and whether the roster is shown. The Acknowledgements tab in Space Settings lists the number of sign-offs per page and exports an auditor CSV.
 
 ### Page Classification Banner
 

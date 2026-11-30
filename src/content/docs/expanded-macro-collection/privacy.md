@@ -8,7 +8,7 @@ sourcePageId: "584908801"
 sourceTitle: "EMC - Privacy Policy"
 ---
 
-**Last Updated:** June 29, 2026 
+**Last Updated:** November 30, 2026 
 **App:** Expanded Macro Collection 
 **Vendor:** Numeric Oasis
 
@@ -18,7 +18,7 @@ Expanded Macro Collection collects and processes only the minimum data necessary
 
 - **Page workflow state (Confluence content properties):** Page Status and Page Classification are stored as content properties on the page itself. Each records the status or classification value, a timestamp, and the Atlassian account ID of the user who last set it.
 - **Link index (app storage):** page-to-page link relationships (page identifiers and titles) used by Referenced By and Related Pages.
-- **Acknowledgement records (app storage):** when a user acknowledges a page via the Sign-off macro, the app records the page, the version acknowledged, the timestamp, and the acknowledging user's Atlassian account ID and display name (captured at the time of signing).
+- **Acknowledgement records (app storage):** when a user acknowledges a page via the Sign-off macro, the app records the page, the version label, the timestamp, and the acknowledging user's Atlassian account ID and display name (captured at the time of signing).
 - **Per-space configuration and crawl bookkeeping (app storage):** the space's workflow status and classification sets, and internal crawl timestamps and a schema version.
 - **Transient reads (not stored):** to render the macros, the app reads page bodies, metadata, labels, space roles, and group membership from Confluence via the standard REST API. This data is processed in memory and is not stored, except as the indexes described above.
 
@@ -38,7 +38,7 @@ We do **not** collect or store email addresses, IP addresses, passwords, authent
 
 **Content properties** (Page Status, Classification) are removed automatically by Confluence when the page is deleted.
 
-**App storage** (link index, acknowledgement records, classification index, configuration) is retained for the lifetime of the install. A removed page's link, acknowledgement, and classification records are deleted when the page is removed.
+**App storage** (link index, acknowledgement records, classification index, configuration) is kept while the app is installed. Signing the same page again replaces that reader's earlier acknowledgement record. When a page is moved to the trash or deleted, its acknowledgement and classification records, and the records of its outgoing links, are deleted.
 
 ## 4. Data Sharing
 

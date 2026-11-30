@@ -91,7 +91,7 @@ export const ptBR = {
       },
       'expanded-macro-collection': {
         descriptor: 'Confirmação de leitura, aceite e status de página para Confluence',
-        body: 'Comprove quem leu cada versão de uma política, acompanhe o status das páginas de um espaço e encontre as páginas que ninguém revisou. Treze macros para aceite de leitura, banners de classificação, status consolidado, backlinks e relatórios de páginas paradas.',
+        body: 'Veja quem confirmou a versão atual de uma política, acompanhe o status das páginas de um espaço e encontre páginas sem alterações há muito tempo. Treze macros para aceite de leitura, banners de classificação, status consolidado, backlinks e relatórios de páginas paradas.',
         page: 'Veja as treze macros do Expanded Macro Collection',
         marketplace: 'Expanded Macro Collection no Atlassian Marketplace',
       },

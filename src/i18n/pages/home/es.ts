@@ -91,7 +91,7 @@ export const es = {
       },
       'expanded-macro-collection': {
         descriptor: 'Confirmación de lectura, firmas y estado de página para Confluence',
-        body: 'Demuestra quién leyó cada versión de una política, sigue el estado de las páginas de un espacio y encuentra las páginas que nadie ha revisado. Trece macros para firmas de lectura, banners de clasificación, resúmenes de estado, enlaces entrantes e informes de contenido obsoleto.',
+        body: 'Comprueba quién confirmó la versión vigente de una política, sigue el estado de las páginas de un espacio y encuentra páginas sin cambios desde hace tiempo. Trece macros para firmas de lectura, banners de clasificación, resúmenes de estado, enlaces entrantes e informes de contenido obsoleto.',
         page: 'Mira las trece macros de Expanded Macro Collection',
         marketplace: 'Expanded Macro Collection en el Atlassian Marketplace',
       },

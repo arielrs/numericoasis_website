@@ -9,7 +9,7 @@ metaDescription: "Treze macros do Confluence: aceite de leitura com CSV de audit
 version: "2.0.0"
 dateModified: 2026-06-30
 tagline: "Treze macros do Confluence para aceite de leitura, status de página, classificação, backlinks e relatórios de conteúdo. Um app, uma assinatura."
-description: "O Expanded Macro Collection é um app para o Confluence Cloud que adiciona 13 macros de governança, status de página, descoberta de conteúdo e relatórios administrativos. Os leitores confirmam cada versão de uma política com um aceite registrado, os editores classificam páginas e avançam o status delas, e os administradores de espaço veem páginas desatualizadas, consolidações de status e o que aponta para cada página, sempre com as permissões do Confluence de quem está vendo."
+description: "O Expanded Macro Collection é um app para o Confluence Cloud que adiciona 13 macros de governança, status de página, descoberta de conteúdo e relatórios administrativos. Os leitores confirmam a versão atual de uma política com um aceite registrado, os editores classificam páginas e avançam o status delas, e os administradores de espaço veem páginas desatualizadas, consolidações de status e o que aponta para cada página, sempre com as permissões do Confluence de quem está vendo."
 marketplaceUrl: https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence
 documentationUrl: /documentation/expanded-macro-collection/overview/
 supportUrl: https://numericoasis.atlassian.net/servicedesk/customer/portal/39
@@ -21,9 +21,9 @@ icon: ../../../assets/logos/expanded-macro-collection.png
 ogImage: ../../../assets/og/expanded-macro-collection.jpg
 runsOnAtlassian: true
 storesPersonalData: true
-dataStatement: "Um registro de aceite só tem valor se disser quem confirmou qual versão e quando, então a macro Sign-off and Acknowledgement guarda o ID de conta Atlassian e o nome de exibição de quem confirmou, a versão da página e a hora. Status e classificação de página ficam como propriedades de conteúdo do Confluence, com o ID de conta de quem os definiu por último, então o próprio Confluence aplica as permissões e os apaga junto com a página. Tudo roda dentro da Atlassian, nada é enviado para fora, e desinstalar o app apaga o armazenamento dele."
+dataStatement: "Um registro de aceite só tem valor se disser quem confirmou e quando, então a macro Sign-off and Acknowledgement guarda o ID de conta Atlassian e o nome de exibição de quem confirmou, o rótulo de versão e a hora. Status e classificação de página ficam como propriedades de conteúdo do Confluence, com o ID de conta de quem os definiu por último, então o próprio Confluence aplica as permissões e os apaga junto com a página. Tudo roda dentro da Atlassian, nada é enviado para fora, e desinstalar o app apaga o armazenamento dele."
 
-answerFirst: "Macros do Confluence acrescentam conteúdo dinâmico às páginas. O Expanded Macro Collection, app para o Confluence Cloud, traz mais 13, voltadas a governança e revisão: aceite de leitura por versão com CSV de auditoria, um selo de status com consolidação por espaço, classificação que segue para PDF e Word, relatórios de páginas desatualizadas, backlinks e tabelas de páginas filhas ordenáveis."
+answerFirst: "Macros do Confluence acrescentam conteúdo dinâmico às páginas. O Expanded Macro Collection, app para o Confluence Cloud, traz mais 13, voltadas a governança e revisão: confirmação de leitura da versão atual com CSV de auditoria, um selo de status com consolidação por espaço, classificação que segue para PDF e Word, relatórios de páginas desatualizadas, backlinks e tabelas de páginas filhas ordenáveis."
 
 audiences:
   - "Administradores de espaço do Confluence"
@@ -33,16 +33,16 @@ audiences:
   - "Governança de TI"
 
 problem:
-  heading: "A política está publicada. Agora prove que ela foi lida, revisada e mantida em dia."
-  body: "O Confluence registra edições e, nos planos pagos, visualizações. O auditor pergunta outra coisa: quem confirmou a versão 4, quais páginas ninguém revisa há um ano e o que ainda aponta para a página que você vai arquivar. Responder isso à mão significa exportações, planilhas e muitos cliques pelo histórico das páginas."
+  heading: "A política está publicada. Agora mostre quem a confirmou e mantenha-a revisada e em dia."
+  body: "O Confluence registra edições e, nos planos pagos, visualizações. O auditor pergunta outra coisa: quem confirmou a versão atual, quais páginas ninguém revisa há um ano e o que ainda aponta para a página que você vai arquivar. Responder isso à mão significa exportações, planilhas e muitos cliques pelo histórico das páginas."
   questions:
     - "Quem já confirmou a versão atual desta política?"
     - "Quais páginas deste espaço ninguém altera há um ano?"
     - "O que ainda aponta para esta página antes de eu arquivá-la?"
 
 valueProps:
-  - title: "Comprove que suas políticas foram lidas"
-    body: "O leitor confirma a versão atual com um botão. A macro registra quem, qual versão e quando, os editores veem a lista de confirmações e a aba Acknowledgements exporta um CSV para o auditor. Publique uma nova versão e todos confirmam de novo."
+  - title: "Saiba quem confirmou suas políticas"
+    body: "O leitor confirma a versão atual com um botão. A macro registra quem confirmou, o rótulo de versão e a hora, os editores veem a lista de confirmações e a aba Acknowledgements exporta um CSV para o auditor. Mude a versão e todos são chamados a confirmar de novo."
     icon: "✍️"
   - title: "Veja status e páginas paradas em todo o espaço"
     body: "O Status Rollup Report conta os valores do Page Status Badge em um espaço ou árvore de páginas e mostra as páginas por trás de cada número. O Stale Content Report lista as páginas sem alteração há 30, 90, 180 ou 365 dias, das mais antigas para as mais recentes."
@@ -63,7 +63,7 @@ featureGroups:
   - name: "Governança e conformidade"
     blurb: "Para políticas, procedimentos e tudo o que um auditor vai perguntar."
     items:
-      - "Sign-off and Acknowledgement: o leitor confirma cada versão, quem, qual versão e quando ficam registrados, os editores veem a lista e o espaço exporta um CSV para auditoria"
+      - "Sign-off and Acknowledgement: o leitor confirma a versão atual; quem confirmou, o rótulo de versão e a hora ficam registrados, os editores veem a lista e o espaço exporta um CSV para auditoria"
       - "Page Classification Banner: Público, Interno, Confidencial ou Restrito por padrão, exibido como aviso e impresso nas exportações para PDF e Word"
       - "Content Visibility: mostre parte de uma página só para as pessoas ou papéis no espaço que você escolher (um filtro de exibição, omitido nas exportações)"
   - name: "Status de página e revisão"
@@ -99,7 +99,7 @@ comparison:
       app: "Não há etapa de aprovação, então use a do Confluence. O Review Reminder avisa na própria página quando ela passa de um número definido de dias sem atualização, e o Stale Content Report lista as páginas sem alteração há 30, 90, 180 ou 365 dias em um espaço ou árvore, das mais antigas primeiro."
     - need: "Confirmação de leitura"
       native: "Os insights de conteúdo, do plano Standard para cima, mostram visualizações e visitantes únicos e resumem a última versão vista por cada leitor. O engajamento é medido pelo tempo na página: 20 segundos ou mais contam como leitura engajada."
-      app: "Sign-off and Acknowledgement: cada leitor confirma a versão atual com um clique. Quem, qual versão e quando ficam registrados, os editores veem a lista, o espaço exporta um CSV para auditoria e uma nova versão pede que todos confirmem de novo."
+      app: "Sign-off and Acknowledgement: cada leitor confirma a versão atual com um clique. Quem confirmou, o rótulo de versão e a hora ficam registrados, os editores veem a lista, o espaço exporta um CSV para auditoria e um novo rótulo de versão pede que todos confirmem de novo."
     - need: "Classificação de páginas"
       native: "Classificação de dados, com o Atlassian Guard Premium: os administradores da organização definem os níveis, quem tem acesso de edição ou regras automáticas os aplicam, o conteúdo classificado mostra um selo e os níveis podem refinar as políticas de segurança de dados."
       app: "Page Classification Banner: um conjunto por espaço (Público, Interno, Confidencial e Restrito por padrão) exibido como aviso colorido e impresso nas exportações para PDF e Word, com consolidação por espaço e reclassificação em massa. Ele rotula páginas; não restringe acesso."
@@ -112,7 +112,7 @@ comparison:
 
 keyFeatures:
   - "13 macros em um app"
-  - "Registros de aceite por versão"
+  - "Registros de aceite com o rótulo de versão"
   - "Exportação CSV para auditoria"
   - "Consolidação de status de página"
   - "Classificação levada para PDF e Word"
@@ -129,7 +129,7 @@ trustSignals:
 useCases:
   - persona: "Responsável por conformidade"
     job: "Mostrar a um auditor quem confirmou a versão atual de uma política."
-    outcome: "Uma lista de confirmações por versão e uma exportação CSV, sem precisar de uma ferramenta de conformidade separada."
+    outcome: "Uma lista com a confirmação mais recente de cada pessoa e uma exportação CSV, sem precisar de uma ferramenta de conformidade separada."
   - persona: "Gestor de conhecimento"
     job: "Descobrir o que ainda aponta para uma página antes de arquivá-la."
     outcome: "Uma lista de backlinks que respeita permissões, pronta antes de alguém mover a página."
@@ -143,9 +143,9 @@ faq:
   - q: "O Confluence Cloud já tem status de página nativo?"
     a: "Sim. Quem pode editar uma página define um status de conteúdo, com Rough draft, In progress e Ready for review sugeridos por padrão e até cinco status sugeridos por espaço. O Page Status Badge é um status separado, mantido pelo app: os editores o avançam com um clique por um conjunto que você define em cada espaço, e o Status Rollup Report o conta em um espaço ou árvore de páginas. Se um rótulo na página basta, o status nativo resolve."
   - q: "Como ter confirmação de leitura em uma página do Confluence?"
-    a: "Adicione a macro Sign-off and Acknowledgement à página. Cada leitor com acesso aperta o botão da versão atual, e a macro registra quem confirmou, qual versão e quando. Os editores veem a lista, e a aba Acknowledgements nas configurações do espaço exporta um CSV. Mude a versão e todos são chamados a confirmar de novo. Os insights de conteúdo do próprio Confluence contam visualizações, o que não é o mesmo que uma confirmação."
+    a: "Adicione a macro Sign-off and Acknowledgement à página. Cada leitor com acesso aperta o botão da versão atual, e a macro registra quem confirmou, o rótulo de versão e a hora. Os editores veem a lista, e a aba Acknowledgements nas configurações do espaço exporta um CSV. Mude a versão e todos são chamados a confirmar de novo. Os insights de conteúdo do próprio Confluence contam visualizações, o que não é o mesmo que uma confirmação."
   - q: "Que dados o Expanded Macro Collection guarda, e algum é pessoal?"
-    a: "Alguns, por design. Um aceite registra a página, a versão, a hora, o ID de conta Atlassian e o nome de exibição de quem confirmou, no momento da confirmação. Status e classificação são propriedades de conteúdo da página, com o valor, a data e o ID de conta de quem os definiu por último. O app também mantém um índice de links (IDs e títulos de páginas) e as configurações de cada espaço. Texto de páginas, comentários, anexos e endereços de e-mail não são guardados."
+    a: "Alguns, por design. Um aceite registra a página, o rótulo de versão, a hora, o ID de conta Atlassian e o nome de exibição de quem confirmou, no momento da confirmação. Status e classificação são propriedades de conteúdo da página, com o valor, a data e o ID de conta de quem os definiu por último. O app também mantém um índice de links (IDs e títulos de páginas) e as configurações de cada espaço. Texto de páginas, comentários, anexos e endereços de e-mail não são guardados."
   - q: "As pessoas vão ver páginas que não têm permissão para abrir?"
     a: "Não. Toda macro lê o Confluence com as permissões de quem está vendo, então listas, consolidações e backlinks trazem só as páginas que essa pessoa pode abrir, e as páginas restritas aparecem apenas na contagem, sem título. Só quem edita a página muda o status ou a classificação, e só os editores veem a lista de aceites. O Content Visibility é um filtro de exibição para parte da página, não uma permissão: para conteúdo confidencial, use restrições de página."
   - q: "O Expanded Macro Collection funciona no Confluence Data Center?"
@@ -164,7 +164,7 @@ screenshots:
   - image: ../../../assets/screenshots/expanded-macro-collection/01-macro-browser.jpg
     caption: "Um app, treze macros. Digitar EMC no navegador de macros do Confluence traz a coleção inteira, e novas macros entram nela sem custo adicional."
   - image: ../../../assets/screenshots/expanded-macro-collection/02-classification-and-signoff.jpg
-    caption: "Uma página de política com as duas macros de governança: um aviso de classificação Confidencial que sobrevive à exportação para PDF e Word, e um aceite por versão que registra quem leu."
+    caption: "Uma página de política com as duas macros de governança: um aviso de classificação Confidencial que sobrevive à exportação para PDF e Word, e um aceite da versão atual que registra quem a confirmou."
     slot: hero
   - image: ../../../assets/screenshots/expanded-macro-collection/03-referenced-by.jpg
     caption: "O Referenced By listando as oito páginas que apontam para este manual, a partir do índice de links do próprio app, que respeita permissões."

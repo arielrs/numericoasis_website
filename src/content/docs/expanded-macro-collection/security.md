@@ -8,7 +8,7 @@ sourcePageId: "588316676"
 sourceTitle: "EMC - Security Policy"
 ---
 
-**Last Updated:** June 30, 2026 
+**Last Updated:** November 30, 2026 
 **App:** Expanded Macro Collection 
 **Vendor:** Numeric Oasis
 
@@ -26,7 +26,7 @@ This document describes how Numeric Oasis secures Expanded Macro Collection and 
 ## 2. Data Protection
 
 - **Minimal data storage:** the app stores a page-to-page link index (page identifiers and titles), workflow status and classification values (as content properties on the page), a classification index, sign-off acknowledgement records, and per-space configuration. It does not store page bodies, comments, attachments, or search queries.
-- **Personal data:** the only personal data stored is Atlassian account identifiers (opaque platform IDs), plus a user display name captured at the time of a sign-off. These are restricted by Confluence to authenticated users and are never exposed in exports or to anonymous viewers.
+- **Personal data:** the only personal data stored is Atlassian account identifiers (opaque platform IDs), plus a user display name captured at the time of a sign-off. These are restricted by Confluence to authenticated users and are never shown to anonymous viewers. The sign-off CSV on the app's Space Settings page includes signers' account IDs and display names; page exports do not include them.
 - **Automatic cleanup:** all app-stored data is permanently deleted when the app is uninstalled, and a page's records are removed when the page is deleted. Status and classification values, being content properties, are removed by Confluence together with the page.
 - **Transient processing:** page bodies, metadata, labels, and role or group lookups are read on demand and processed in memory; they are not persisted except as the indexes described above.
 - **Log hygiene:** diagnostic logs never include account identifiers, page content, page titles, or request payloads. Only non-sensitive operation counts and identifiers are logged, and this is enforced by automated tests.

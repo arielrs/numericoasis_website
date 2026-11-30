@@ -9,7 +9,7 @@ metaDescription: "Thirteen Confluence macros: read sign-off with an audit CSV, p
 version: "2.0.0"
 dateModified: 2026-06-30
 tagline: "Thirteen Confluence macros for read sign-off, page status, classification, backlinks and content reports. One app, one subscription."
-description: "Expanded Macro Collection is a Confluence Cloud app that adds 13 macros for governance, page status, content discovery and admin reporting. Readers acknowledge each policy version with a recorded sign-off, editors classify pages and advance their status, and space admins see stale pages, status rollups and what links to a page, all under each viewer's own Confluence permissions."
+description: "Expanded Macro Collection is a Confluence Cloud app that adds 13 macros for governance, page status, content discovery and admin reporting. Readers acknowledge the current version of a policy with a recorded sign-off, editors classify pages and advance their status, and space admins see stale pages, status rollups and what links to a page, all under each viewer's own Confluence permissions."
 marketplaceUrl: https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence
 documentationUrl: /documentation/expanded-macro-collection/overview/
 supportUrl: https://numericoasis.atlassian.net/servicedesk/customer/portal/39
@@ -21,9 +21,9 @@ icon: ../../../assets/logos/expanded-macro-collection.png
 ogImage: ../../../assets/og/expanded-macro-collection.jpg
 runsOnAtlassian: true
 storesPersonalData: true
-dataStatement: "A sign-off record is only worth having if it names who acknowledged which version and when, so the Sign-off and Acknowledgement macro keeps the signer's Atlassian account ID and display name, the page version and the time. Page status and classification are stored as Confluence content properties with the account ID of whoever last set them, so Confluence enforces the permissions and deletes them with the page. Everything runs inside Atlassian, nothing is sent anywhere else, and uninstalling deletes the app's storage."
+dataStatement: "A sign-off record is only worth having if it names who signed and when, so the Sign-off and Acknowledgement macro keeps the signer's Atlassian account ID and display name, the version label and the time. Page status and classification are stored as Confluence content properties with the account ID of whoever last set them, so Confluence enforces the permissions and deletes them with the page. Everything runs inside Atlassian, nothing is sent anywhere else, and uninstalling deletes the app's storage."
 
-answerFirst: "Confluence macros add dynamic content to a page. Expanded Macro Collection is a Confluence Cloud app with 13 more of them, for governance and review: per-version read sign-off with an audit CSV, a page status badge with rollups across a space, classification banners that carry into PDF and Word, stale content reports, backlinks and sortable child-page tables."
+answerFirst: "Confluence macros add dynamic content to a page. Expanded Macro Collection is a Confluence Cloud app with 13 more of them, for governance and review: read sign-off on the current version with an audit CSV, a page status badge with rollups across a space, classification banners that carry into PDF and Word, stale content reports, backlinks and sortable child-page tables."
 
 audiences:
   - "Confluence space admins"
@@ -33,16 +33,16 @@ audiences:
   - "IT governance"
 
 problem:
-  heading: "The policy is published. Now prove it was read, reviewed and kept current."
-  body: "Confluence records edits and, on paid plans, views. An auditor asks something else: who acknowledged version 4, which pages nobody has reviewed in a year, and what still links to the page you are about to archive. Answering that by hand means exports, spreadsheets and a lot of clicking through page history."
+  heading: "The policy is published. Now show who acknowledged it, and keep it reviewed and current."
+  body: "Confluence records edits and, on paid plans, views. An auditor asks something else: who acknowledged the current version, which pages nobody has reviewed in a year, and what still links to the page you are about to archive. Answering that by hand means exports, spreadsheets and a lot of clicking through page history."
   questions:
     - "Who has acknowledged the current version of this policy?"
     - "Which pages in this space has nobody touched in a year?"
     - "What still links to this page before I archive it?"
 
 valueProps:
-  - title: "Prove your policies were read"
-    body: "Readers acknowledge the current version with one button. The macro records who, which version and when, editors see the roster, and the Acknowledgements tab exports a CSV for the auditor. Publish a new version and everyone signs again."
+  - title: "Know who signed off your policies"
+    body: "Readers acknowledge the current version with one button. The macro records the signer, the version label and the time, editors see the roster, and the Acknowledgements tab exports a CSV for the auditor. Change the version and everyone is asked to sign again."
     icon: "✍️"
   - title: "See status and staleness across a space"
     body: "Status Rollup Report counts Page Status Badge values across a space or page tree and shows the pages behind each count. Stale Content Report lists pages untouched for 30, 90, 180 or 365 days, oldest first."
@@ -63,7 +63,7 @@ featureGroups:
   - name: "Governance and compliance"
     blurb: "For policies, procedures and anything an auditor will ask about."
     items:
-      - "Sign-off and Acknowledgement: readers confirm each version, the signer, version and time are recorded, editors see the roster, and the space exports a CSV for auditors"
+      - "Sign-off and Acknowledgement: readers confirm the current version; the signer, the version label and the time are recorded, editors see the roster, and the space exports a CSV for auditors"
       - "Page Classification Banner: Public, Internal, Confidential or Restricted by default, shown as a banner and stamped into PDF and Word exports"
       - "Content Visibility: show part of a page only to chosen users or space roles (a display filter, left out of exports)"
   - name: "Page status and review"
@@ -99,7 +99,7 @@ comparison:
       app: "No approval step, so use Confluence's. Review Reminder warns on the page once it goes a set number of days without an update, and Stale Content Report lists pages untouched for 30, 90, 180 or 365 days across a space or tree, oldest first."
     - need: "Read confirmation"
       native: "Content insights, on Standard and above, chart views and unique viewers and summarise the last version each viewer saw. Engagement is measured by time on the page: 20 seconds or more counts as engaged."
-      app: "Sign-off and Acknowledgement: each reader confirms the current version with one click. Signer, version and time are recorded, editors see the roster, the space exports a CSV for auditors, and a new version asks everyone to sign again."
+      app: "Sign-off and Acknowledgement: each reader confirms the current version with one click. The signer, the version label and the time are recorded, editors see the roster, the space exports a CSV for auditors, and a new version label asks everyone to sign again."
     - need: "Page classification"
       native: "Data classification, with Atlassian Guard Premium: org admins define the levels, people with edit access or automatic rules apply them, classified content shows a badge, and levels can fine-tune data security policies."
       app: "Page Classification Banner: a per-space set (Public, Internal, Confidential and Restricted by default) shown as a coloured banner and stamped into PDF and Word exports, with a space rollup and bulk re-classify. It labels pages; it does not restrict access."
@@ -112,7 +112,7 @@ comparison:
 
 keyFeatures:
   - "13 macros in one app"
-  - "Per-version sign-off records"
+  - "Sign-off records with the version label"
   - "Auditor CSV export"
   - "Page status rollups"
   - "Classification carried into PDF and Word"
@@ -129,7 +129,7 @@ trustSignals:
 useCases:
   - persona: "Compliance officer"
     job: "Show an auditor who acknowledged the current version of a policy."
-    outcome: "A per-version signer roster and a CSV export, without a separate compliance tool."
+    outcome: "A roster of each signer's latest sign-off and a CSV export, without a separate compliance tool."
   - persona: "Knowledge manager"
     job: "Find out what still points at a page before archiving it."
     outcome: "A permission-aware backlink list, ready before anyone moves the page."
@@ -143,9 +143,9 @@ faq:
   - q: "Does Confluence Cloud have page status built in?"
     a: "Yes. Anyone who can edit a page can set a content status, with Rough draft, In progress and Ready for review suggested by default and up to five suggested statuses per space. The Page Status Badge is a separate status kept by this app: editors advance it with a click through a set you define per space, and the Status Rollup Report counts it across a space or page tree. If a label on the page is all you need, the built-in status is enough."
   - q: "How do I get read confirmation on a Confluence page?"
-    a: "Add the Sign-off and Acknowledgement macro to the page. Each reader who can open it presses the button for the current version, and the macro records who signed, which version and when. Editors see the roster, and the Acknowledgements tab in space settings exports a CSV. Change the version and everyone is asked to sign again. Confluence's own content insights count views, which is not the same as a confirmation."
+    a: "Add the Sign-off and Acknowledgement macro to the page. Each reader who can open it presses the button for the current version, and the macro records who signed, the version label and the time. Editors see the roster, and the Acknowledgements tab in space settings exports a CSV. Change the version and everyone is asked to sign again. Confluence's own content insights count views, which is not the same as a confirmation."
   - q: "What data does Expanded Macro Collection store, and is any of it personal?"
-    a: "Some, by design. A sign-off records the page, the version, the time, and the signer's Atlassian account ID and display name at the moment of signing. Page status and classification are content properties on the page holding the value, a timestamp and the account ID of whoever last set it. The app also keeps a link index of page IDs and titles, and per-space settings. It does not store page text, comments, attachments or email addresses."
+    a: "Some, by design. A sign-off records the page, the version label, the time, and the signer's Atlassian account ID and display name at the moment of signing. Page status and classification are content properties on the page holding the value, a timestamp and the account ID of whoever last set it. The app also keeps a link index of page IDs and titles, and per-space settings. It does not store page text, comments, attachments or email addresses."
   - q: "Will people see pages they do not have permission to open?"
     a: "No. Every macro reads Confluence with the viewer's own permissions, so lists, rollups and backlinks include only pages that person can open, and restricted pages appear as a count without their titles. Only people who can edit a page change its status or classification, and only editors see the sign-off roster. Content Visibility is a display filter for part of a page, not a permission, so use page restrictions for anything confidential."
   - q: "Does Expanded Macro Collection work on Confluence Data Center?"
@@ -164,7 +164,7 @@ screenshots:
   - image: ../../../assets/screenshots/expanded-macro-collection/01-macro-browser.jpg
     caption: "One app, thirteen macros. Typing EMC in the Confluence macro browser brings up the whole collection, and new macros join it at no extra cost."
   - image: ../../../assets/screenshots/expanded-macro-collection/02-classification-and-signoff.jpg
-    caption: "A policy page carrying both governance macros: a Confidential classification banner that survives PDF and Word export, and a per-version acknowledgement that records who has read it."
+    caption: "A policy page carrying both governance macros: a Confidential classification banner that survives PDF and Word export, and an acknowledgement of the current version that records who has confirmed it."
     slot: hero
   - image: ../../../assets/screenshots/expanded-macro-collection/03-referenced-by.jpg
     caption: "Referenced By listing the eight pages that link to this handbook, drawn from the app's own permission-aware index of page links."
