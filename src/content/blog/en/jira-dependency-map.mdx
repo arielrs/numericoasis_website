@@ -1,0 +1,67 @@
+---
+lang: en
+translationKey: jira-dependency-map
+title: "Jira dependency map: see every blocker across spaces"
+metaTitle: "Jira dependency map: blockers across spaces"
+description: "How to build a Jira dependency map from the links your teams already keep: what the work item panel, the timeline and Plans each show, where every native option stops, and how to read the whole chain of blockers instead of one hop at a time."
+metaDescription: "Build a Jira dependency map from your work item links: what the timeline and Plans show, where each stops, and how to read the whole blocker chain."
+pubDate: 2026-12-01
+tags: ["jira-administration", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/jira-dependency-map.jpg
+heroImageAlt: 'Flat illustration: a cream background with navy circular nodes joined by gold lines that spread outward from one central teal node, and an orange line that crosses a faint vertical divider and branches out to another group of nodes, a teal wave along the bottom.'
+draft: false
+---
+*A Jira dependency map is only useful when it shows the blocker behind the blocker. One hop is easy. The chain is the hard part.*
+
+A Jira dependency map is a picture of which work items block, depend on or relate to which others, drawn from the links your teams already create. Jira stores every one of those links, so the data is there on day one. What Jira does not do out of the box is draw the full chain across spaces in one view. This guide covers the three native ways to see dependencies, where each one stops, and how to read the whole chain.
+
+## What a Jira dependency map has to show
+
+Start with the question a planning meeting actually asks: if this work item slips, what slips with it? Answering it needs three things that a single work item view does not give you at once.
+
+The first is depth. The blocker you can see is rarely the one that matters. Behind it sits another, and the delay usually lives three or four hops out, not one. The second is direction: "blocks" and "is blocked by" are the same link read from two ends, and a map that does not show the arrow is as likely to mislead as to help. The third is reach across spaces, because the dependency that hurts most is almost always the one owned by another team, in a space you may not even open day to day.
+
+Jira holds all of this. The work is getting it into one readable picture.
+
+## The links on a work item
+
+Every dependency map in Jira is built on work item links. You link two work items and choose the relationship: Jira ships with "blocks" and "is blocked by", "relates to", "duplicates" and "clones", and an admin can add more. Atlassian's own guide to [linking work items](https://support.atlassian.com/jira-software-cloud/docs/link-issues/) lists the default types and how to create a link from the work item's detail view.
+
+This is the raw material, and it is also the limit. The links panel on a work item shows that item's own links, one hop out. To follow the chain you open a linked item, read its links, open the next, and keep a tab or a whiteboard to hold the shape in your head. For two or three items that is fine. For a release it is where the map ends up on a whiteboard, redrawn before every planning session.
+
+## The timeline
+
+A space timeline draws dependencies between the bars on the schedule, which is the first native view that shows more than one hop at once. It is useful, and it is narrow in two specific ways.
+
+First, link type. Atlassian's guide to [creating dependencies on your timeline](https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/) states it plainly: "The timeline can only show work items with the Blocks work item link type and link work items from a single space." So "relates to", "duplicates" and any custom link your site uses do not appear, and neither does anything in a neighbouring team's space. Second, the timeline is a schedule. It answers "when" well and "what is the shape of the dependency graph" only in passing.
+
+For dependencies that live inside one team and run on "blocks" alone, the timeline is often enough. For a cross-team release it shows a slice.
+
+## The dependencies view in Plans
+
+Jira's deepest native answer is the dependencies view inside a plan. It draws work items as tiles with arrows between them, and a preconfigured view narrows the plan to only the items that have dependencies, so the blocking relationships stand out. Atlassian describes it in [what the dependencies view shows](https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/): "The Dependencies tab in your plan displays work items as tiles with arrows to illustrate which work items are dependent on others."
+
+Two things to weigh. A plan can span several spaces, so this is the native view that crosses team boundaries. But the same page notes the catch: "This page refers to the advanced planning features that are only available as part of Jira Cloud Premium and Enterprise." If your site is on the Free or Standard plan, the dependencies view is not available to you, and the map goes back to the work item panel and the whiteboard.
+
+## Where each native option stops
+
+| You want to see | Work item links | Timeline | Plans dependencies view |
+|---|---|---|---|
+| More than one hop at once | No | Yes | Yes |
+| Every link type, not only Blocks | Yes | No | Varies by plan setup |
+| Dependencies across spaces | One link at a time | No, single space | Yes |
+| Available on Free or Standard | Yes | Yes | No, Premium and Enterprise |
+| An item-centric "what blocks this" picture | Partial | No, schedule first | Partial, plan first |
+
+Read down the column that matches your situation. A single team on Standard that links with "blocks" gets a long way on the timeline. A cross-team program on Premium has the dependencies view. The gap is the common case in between: teams that link across spaces, use more than the Blocks type, and want to start from one work item and see everything that transitively blocks it.
+
+## Reading the whole chain
+
+Whichever view you use, three habits make a dependency map trustworthy. Agree on one direction and read every arrow the same way, so "blocks" always points from blocker to blocked. Decide which link types count as a dependency before you read the map, because treating "relates to" as a blocker inflates the chain and hides the real one. And check reach: confirm the view actually reaches into the spaces your dependencies live in, rather than quietly stopping at the boundary of the one you are standing in.
+
+If the native views cover your case, you are done, and nothing here needs buying.
+
+## When you need the whole map in one view
+
+If your dependencies cross spaces, use more than the Blocks link type, or you are on a plan without the dependencies view, this is the gap we built [Astrolink](/apps/astrolink/) to fill. It reads the links, parents and subtasks your teams already keep and draws them as an interactive map, outward level by level and across spaces, with each node coloured by its work item type and linked Confluence pages shown as their own nodes. You can start from a single work item in the panel to see everything that blocks it, or map a JQL query, a saved filter or a whole space on a full page. It runs on Atlassian Forge with read-only access and follows each viewer's own Jira permissions. The [documentation](/documentation/astrolink/overview/) covers the presets and the full-page view, and there is a free trial on the [Marketplace listing](https://marketplace.atlassian.com/apps/2775238726/astrolink-dependency-map-link-graph-for-jira?utm_source=numericoasis&utm_medium=site&utm_campaign=post-jira-dependency-map&utm_content=closing).

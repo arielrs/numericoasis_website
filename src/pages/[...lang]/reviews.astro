@@ -1,0 +1,118 @@
+---
+/**
+ * Review hub, for all three locales.
+ *
+ * One page that links straight to the reviews tab of each paid app's
+ * Marketplace listing, with the support portal beside every link. Linked from
+ * support replies (assets/templates/review-ask.md in marketing_ops) and later
+ * from each app's own settings page. No incentives and no sentiment gating:
+ * everyone is asked, and the support path sits next to the review path, never
+ * instead of it.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { localeStaticPaths, type Locale } from '../../i18n';
+import { reviews } from '../../i18n/pages/reviews';
+import { ORG_ID } from '../../lib/schema';
+import { outbound } from '../../lib/outbound';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { lang } = Astro.props as { lang: Locale };
+const t = reviews[lang];
+
+/**
+ * Review links go to the listing's reviews tab. The UTM parameters are written
+ * into the URL here rather than added through outbound() so that the published
+ * source carries them visibly and the content checks can verify them.
+ */
+const APPS: { name: string; product: 'Jira' | 'Confluence'; reviewUrl: string }[] = [
+  {
+    name: 'OnBudget',
+    product: 'Jira',
+    reviewUrl:
+      'https://marketplace.atlassian.com/apps/2136850574/onbudget-cost-tracking-budget-reports-for-jira?tab=reviews&hosting=cloud&utm_source=numericoasis&utm_medium=site&utm_campaign=reviews&utm_content=app-card',
+  },
+  {
+    name: 'Astrolink',
+    product: 'Jira',
+    reviewUrl:
+      'https://marketplace.atlassian.com/apps/2775238726/astrolink-dependency-map-link-graph-for-jira?tab=reviews&hosting=cloud&utm_source=numericoasis&utm_medium=site&utm_campaign=reviews&utm_content=app-card',
+  },
+  {
+    name: 'Configuration Monitor',
+    product: 'Jira',
+    reviewUrl:
+      'https://marketplace.atlassian.com/apps/3948220256/configuration-monitor-project-audit-log-for-jira?tab=reviews&hosting=cloud&utm_source=numericoasis&utm_medium=site&utm_campaign=reviews&utm_content=app-card',
+  },
+  {
+    name: 'Atelier',
+    product: 'Confluence',
+    reviewUrl:
+      'https://marketplace.atlassian.com/apps/2683700690/atelier-page-design-text-color-macros-for-confluence?tab=reviews&hosting=cloud&utm_source=numericoasis&utm_medium=site&utm_campaign=reviews&utm_content=app-card',
+  },
+  {
+    name: 'Expanded Macro Collection',
+    product: 'Confluence',
+    reviewUrl:
+      'https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?tab=reviews&hosting=cloud&utm_source=numericoasis&utm_medium=site&utm_campaign=reviews&utm_content=app-card',
+  },
+];
+
+const supportHref = outbound(SITE.supportUrl, 'reviews', 'support');
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  metaDescription={t.meta.metaDescription}
+  graph={{
+    breadcrumbs: [{ name: t.meta.crumb, path: '/reviews/' }],
+    primaryEntityId: ORG_ID,
+  }}
+>
+  <section class="border-b border-sand-200 bg-sand-50 py-16 sm:py-24">
+    <div class="container-wide" data-enter>
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 class="mt-3 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-brand-900 sm:text-5xl">
+        {t.hero.headline}
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-600">{t.hero.lede}</p>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-600">{t.hero.honesty}</p>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="container-wide grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+      {APPS.map((app) => (
+        <article class="flex flex-col rounded-2xl border border-sand-200 bg-paper p-8">
+          <p class="eyebrow">{app.product}</p>
+          <h2 class="mt-2 font-display text-xl font-bold tracking-tight text-brand-900">{app.name}</h2>
+          <div class="mt-6 flex flex-col gap-3 pt-2">
+            <a href={app.reviewUrl} class="btn-primary" rel="noopener" target="_blank">
+              {t.card.reviewCta}
+            </a>
+            <a
+              href={supportHref}
+              class="text-sm font-semibold text-water-700 transition hover:text-water-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun-500"
+              rel="noopener"
+              target="_blank"
+            >
+              {t.card.supportCta}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-sand-200 bg-sand-50 py-14">
+    <div class="container-wide">
+      <p class="eyebrow">{t.how.label}</p>
+      <div class="mt-6 grid gap-8 lg:grid-cols-2">
+        <p class="max-w-xl text-base leading-relaxed text-slate-600">{t.how.account}</p>
+        <p class="max-w-xl text-base leading-relaxed text-slate-600">{t.how.support}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

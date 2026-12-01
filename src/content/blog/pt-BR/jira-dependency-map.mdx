@@ -1,0 +1,67 @@
+---
+lang: pt-BR
+translationKey: jira-dependency-map
+title: "Mapa de dependências no Jira: veja cada bloqueio entre espaços"
+metaTitle: "Mapa de dependências no Jira entre espaços"
+description: "Como montar um mapa de dependências no Jira a partir dos links que suas equipes já mantêm: o que o painel do item de trabalho, o cronograma e os Planos mostram, onde cada opção nativa para e como ler a cadeia inteira de bloqueios em vez de um elo de cada vez."
+metaDescription: "Monte um mapa de dependências no Jira com os links dos itens: o que o cronograma e os Planos mostram, onde cada um para e como ler a cadeia."
+pubDate: 2026-12-01
+tags: ["jira-administration", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/jira-dependency-map.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com nós circulares azul-marinho ligados por linhas douradas que se espalham a partir de um nó central verde-azulado, e uma linha laranja que cruza um divisor vertical tênue e se ramifica até outro grupo de nós, com uma onda verde-azulada na base.'
+draft: false
+---
+*Um mapa de dependências no Jira só é útil quando mostra o bloqueio por trás do bloqueio. Um elo é fácil. A cadeia é a parte difícil.*
+
+Um mapa de dependências no Jira é uma imagem de quais itens de trabalho bloqueiam, dependem de ou se relacionam com quais outros, desenhada a partir dos links que suas equipes já criam. O Jira guarda cada um desses links, então o dado já existe desde o primeiro dia. O que o Jira não faz de fábrica é desenhar a cadeia inteira entre espaços em uma única visão. Este guia cobre as três formas nativas de ver dependências, onde cada uma para e como ler a cadeia completa.
+
+## O que um mapa de dependências no Jira precisa mostrar
+
+Comece pela pergunta que uma reunião de planejamento realmente faz: se este item de trabalho atrasar, o que atrasa junto? Responder a isso exige três coisas que a visão de um único item não entrega de uma vez.
+
+A primeira é profundidade. O bloqueio que você enxerga raramente é o que importa. Atrás dele há outro, e o atraso costuma morar a três ou quatro elos de distância, não a um. A segunda é direção: "bloqueia" e "é bloqueado por" são o mesmo link lido pelas duas pontas, e um mapa que não mostra a seta engana tanto quanto ajuda. A terceira é alcance entre espaços, porque a dependência que mais dói quase sempre é a de outra equipe, em um espaço que você talvez nem abra no dia a dia.
+
+O Jira guarda tudo isso. O trabalho é colocar em uma única imagem legível.
+
+## Os links em um item de trabalho
+
+Todo mapa de dependências no Jira se apoia nos links entre itens de trabalho. Você liga dois itens e escolhe a relação: o Jira já vem com "bloqueia" e "é bloqueado por", "se relaciona com", "duplica" e "clona", e um administrador pode acrescentar outras. O próprio guia da Atlassian sobre [vincular itens de trabalho](https://support.atlassian.com/jira-software-cloud/docs/link-issues/) lista os tipos padrão e como criar um link a partir da visão de detalhe do item.
+
+Essa é a matéria-prima, e também é o limite. O painel de links de um item mostra os links daquele item, um elo adiante. Para seguir a cadeia você abre um item ligado, lê os links dele, abre o próximo e guarda uma aba ou um quadro branco para manter o formato na cabeça. Para dois ou três itens, tudo bem. Para uma entrega, é aí que o mapa acaba em um quadro branco, redesenhado antes de cada planejamento.
+
+## O cronograma
+
+O cronograma de um espaço desenha dependências entre as barras da agenda, e é a primeira visão nativa que mostra mais de um elo de uma vez. É útil, e é estreita em dois pontos específicos.
+
+Primeiro, o tipo de link. O guia da Atlassian sobre [criar dependências no cronograma](https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/) diz claramente: "O cronograma só pode mostrar itens de trabalho com o tipo de link Bloqueia e vincular itens de trabalho de um único espaço." Ou seja, "se relaciona com", "duplica" e qualquer link personalizado do seu site não aparecem, e nada do espaço de uma equipe vizinha aparece também. Segundo, o cronograma é uma agenda. Ele responde bem "quando" e só de passagem "qual é o formato do grafo de dependências".
+
+Para dependências que vivem dentro de uma equipe e rodam só no "bloqueia", o cronograma muitas vezes basta. Para uma entrega entre equipes, ele mostra uma fatia.
+
+## A visão de dependências nos Planos
+
+A resposta nativa mais profunda do Jira é a visão de dependências dentro de um plano. Ela desenha os itens de trabalho como blocos com setas entre eles, e uma visão pré-configurada reduz o plano apenas aos itens que têm dependências, para que as relações de bloqueio se destaquem. A Atlassian descreve em [o que a visão de dependências mostra](https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/): "A aba Dependências do seu plano exibe os itens de trabalho como blocos com setas para ilustrar quais itens de trabalho dependem de outros."
+
+Dois pontos a pesar. Um plano pode abranger vários espaços, então esta é a visão nativa que cruza fronteiras entre equipes. Mas a mesma página aponta o porém: "This page refers to the advanced planning features that are only available as part of Jira Cloud Premium and Enterprise." Se o seu site está no plano Free ou Standard, a visão de dependências não está disponível, e o mapa volta ao painel do item e ao quadro branco.
+
+## Onde cada opção nativa para
+
+| O que você quer ver | Links do item | Cronograma | Visão de dependências nos Planos |
+|---|---|---|---|
+| Mais de um elo de uma vez | Não | Sim | Sim |
+| Todo tipo de link, não só Bloqueia | Sim | Não | Depende da configuração do plano |
+| Dependências entre espaços | Um link por vez | Não, espaço único | Sim |
+| Disponível no Free ou Standard | Sim | Sim | Não, Premium e Enterprise |
+| Uma imagem centrada no item: "o que bloqueia isto" | Parcial | Não, agenda primeiro | Parcial, plano primeiro |
+
+Leia a coluna que combina com a sua situação. Uma única equipe no Standard que liga com "bloqueia" vai longe no cronograma. Um programa entre equipes no Premium tem a visão de dependências. A lacuna é o caso comum do meio: equipes que ligam entre espaços, usam mais do que o tipo Bloqueia e querem partir de um item de trabalho e ver tudo o que o bloqueia, transitivamente.
+
+## Lendo a cadeia inteira
+
+Seja qual for a visão, três hábitos tornam um mapa de dependências confiável. Combine uma direção e leia toda seta do mesmo jeito, para que "bloqueia" sempre aponte do bloqueador ao bloqueado. Decida quais tipos de link contam como dependência antes de ler o mapa, porque tratar "se relaciona com" como bloqueio infla a cadeia e esconde a real. E confira o alcance: garanta que a visão realmente chega aos espaços onde suas dependências moram, em vez de parar em silêncio na fronteira do espaço em que você está.
+
+Se as visões nativas cobrem o seu caso, está resolvido, e nada aqui precisa ser comprado.
+
+## Quando você precisa do mapa inteiro em uma só visão
+
+Se suas dependências cruzam espaços, usam mais do que o tipo Bloqueia, ou você está em um plano sem a visão de dependências, essa é a lacuna que construímos o [Astrolink](/apps/astrolink/) para preencher. Ele lê os links, pais e subtarefas que suas equipes já mantêm e os desenha como um mapa interativo, para fora nível a nível e entre espaços, com cada nó colorido conforme o seu tipo de item de trabalho e as páginas vinculadas do Confluence mostradas como nós próprios. Você pode partir de um único item de trabalho no painel para ver tudo o que o bloqueia, ou mapear uma consulta JQL, um filtro salvo ou um espaço inteiro em uma página completa. Ele roda no Atlassian Forge com acesso somente leitura e segue as permissões de cada pessoa no Jira. A [documentação](/documentation/astrolink/overview/) cobre as predefinições e a visão de página completa, e há um teste gratuito no [anúncio do Marketplace](https://marketplace.atlassian.com/apps/2775238726/astrolink-dependency-map-link-graph-for-jira?utm_source=numericoasis&utm_medium=site&utm_campaign=post-jira-dependency-map&utm_content=closing).

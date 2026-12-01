@@ -1,0 +1,67 @@
+---
+lang: es
+translationKey: jira-dependency-map
+title: "Mapa de dependencias de Jira: ve cada bloqueo entre espacios"
+metaTitle: "Mapa de dependencias de Jira entre espacios"
+description: "Cómo armar un mapa de dependencias de Jira a partir de los enlaces que tus equipos ya mantienen: qué muestran el panel del elemento de trabajo, el cronograma y los Planes, dónde se detiene cada opción nativa y cómo leer la cadena completa de bloqueos en vez de un salto a la vez."
+metaDescription: "Arma un mapa de dependencias de Jira con los enlaces de tus elementos: qué muestran el cronograma y los Planes, dónde para cada uno y cómo leer la cadena."
+pubDate: 2026-12-01
+tags: ["jira-administration", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/jira-dependency-map.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con nodos circulares azul marino unidos por líneas doradas que se despliegan desde un nodo central verde azulado, y una línea naranja que cruza un divisor vertical tenue y se ramifica hacia otro grupo de nodos, con una onda verde azulada en la base.'
+draft: false
+---
+*Un mapa de dependencias de Jira solo es útil cuando muestra el bloqueo detrás del bloqueo. Un salto es fácil. La cadena es la parte difícil.*
+
+Un mapa de dependencias de Jira es una imagen de qué elementos de trabajo bloquean, dependen de o se relacionan con cuáles otros, dibujada a partir de los enlaces que tus equipos ya crean. Jira guarda cada uno de esos enlaces, así que el dato está desde el primer día. Lo que Jira no hace de serie es dibujar la cadena completa entre espacios en una sola vista. Esta guía cubre las tres formas nativas de ver dependencias, dónde se detiene cada una y cómo leer la cadena completa.
+
+## Qué tiene que mostrar un mapa de dependencias de Jira
+
+Empieza por la pregunta que una reunión de planificación hace de verdad: si este elemento de trabajo se retrasa, ¿qué se retrasa con él? Responderla exige tres cosas que la vista de un solo elemento no entrega a la vez.
+
+La primera es profundidad. El bloqueo que ves rara vez es el que importa. Detrás hay otro, y el retraso suele vivir a tres o cuatro saltos de distancia, no a uno. La segunda es dirección: "bloquea" y "está bloqueado por" son el mismo enlace leído desde los dos extremos, y un mapa que no muestra la flecha engaña tanto como ayuda. La tercera es alcance entre espacios, porque la dependencia que más duele casi siempre es la de otro equipo, en un espacio que quizá ni abras a diario.
+
+Jira guarda todo esto. El trabajo es ponerlo en una sola imagen legible.
+
+## Los enlaces en un elemento de trabajo
+
+Todo mapa de dependencias de Jira se apoya en los enlaces entre elementos de trabajo. Enlazas dos elementos y eliges la relación: Jira ya trae "bloquea" y "está bloqueado por", "se relaciona con", "duplica" y "clona", y un administrador puede añadir más. La propia guía de Atlassian sobre [enlazar elementos de trabajo](https://support.atlassian.com/jira-software-cloud/docs/link-issues/) enumera los tipos predeterminados y cómo crear un enlace desde la vista de detalle del elemento.
+
+Esa es la materia prima, y también es el límite. El panel de enlaces de un elemento muestra los enlaces de ese elemento, un salto hacia afuera. Para seguir la cadena abres un elemento enlazado, lees sus enlaces, abres el siguiente y guardas una pestaña o una pizarra para sostener la forma en la cabeza. Para dos o tres elementos, bien. Para una entrega, ahí es donde el mapa termina en una pizarra, redibujado antes de cada planificación.
+
+## El cronograma
+
+El cronograma de un espacio dibuja dependencias entre las barras de la agenda, y es la primera vista nativa que muestra más de un salto a la vez. Es útil, y es estrecha en dos puntos concretos.
+
+Primero, el tipo de enlace. La guía de Atlassian sobre [crear dependencias en el cronograma](https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/) lo dice claramente: "El cronograma solo puede mostrar elementos de trabajo con el tipo de enlace Bloquea y enlazar elementos de trabajo de un solo espacio." Es decir, "se relaciona con", "duplica" y cualquier enlace personalizado de tu sitio no aparecen, y nada del espacio de un equipo vecino tampoco. Segundo, el cronograma es una agenda. Responde bien "cuándo" y solo de pasada "cuál es la forma del grafo de dependencias".
+
+Para dependencias que viven dentro de un equipo y funcionan solo con "bloquea", el cronograma a menudo basta. Para una entrega entre equipos, muestra una porción.
+
+## La vista de dependencias en los Planes
+
+La respuesta nativa más profunda de Jira es la vista de dependencias dentro de un plan. Dibuja los elementos de trabajo como fichas con flechas entre ellas, y una vista preconfigurada reduce el plan solo a los elementos que tienen dependencias, para que las relaciones de bloqueo resalten. Atlassian lo describe en [qué muestra la vista de dependencias](https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/): "La pestaña Dependencias de tu plan muestra los elementos de trabajo como fichas con flechas para ilustrar qué elementos de trabajo dependen de otros."
+
+Dos cosas a sopesar. Un plan puede abarcar varios espacios, así que esta es la vista nativa que cruza fronteras entre equipos. Pero la misma página señala el pero: "This page refers to the advanced planning features that are only available as part of Jira Cloud Premium and Enterprise." Si tu sitio está en el plan Free o Standard, la vista de dependencias no está disponible, y el mapa vuelve al panel del elemento y a la pizarra.
+
+## Dónde se detiene cada opción nativa
+
+| Lo que quieres ver | Enlaces del elemento | Cronograma | Vista de dependencias en los Planes |
+|---|---|---|---|
+| Más de un salto a la vez | No | Sí | Sí |
+| Todo tipo de enlace, no solo Bloquea | Sí | No | Depende de la configuración del plan |
+| Dependencias entre espacios | Un enlace a la vez | No, un solo espacio | Sí |
+| Disponible en Free o Standard | Sí | Sí | No, Premium y Enterprise |
+| Una imagen centrada en el elemento: "qué bloquea esto" | Parcial | No, agenda primero | Parcial, plan primero |
+
+Lee la columna que coincide con tu situación. Un solo equipo en Standard que enlaza con "bloquea" llega lejos en el cronograma. Un programa entre equipos en Premium tiene la vista de dependencias. El hueco es el caso común del medio: equipos que enlazan entre espacios, usan más que el tipo Bloquea y quieren partir de un elemento de trabajo y ver todo lo que lo bloquea, de forma transitiva.
+
+## Leer la cadena completa
+
+Sea cual sea la vista, tres hábitos hacen confiable un mapa de dependencias. Acuerda una dirección y lee cada flecha igual, para que "bloquea" siempre apunte del bloqueador al bloqueado. Decide qué tipos de enlace cuentan como dependencia antes de leer el mapa, porque tratar "se relaciona con" como bloqueo infla la cadena y esconde la real. Y comprueba el alcance: asegúrate de que la vista llega de verdad a los espacios donde viven tus dependencias, en vez de pararse en silencio en la frontera del espacio en el que estás.
+
+Si las vistas nativas cubren tu caso, está resuelto, y nada de aquí hace falta comprar.
+
+## Cuando necesitas el mapa entero en una sola vista
+
+Si tus dependencias cruzan espacios, usan más que el tipo Bloquea, o estás en un plan sin la vista de dependencias, ese es el hueco que construimos [Astrolink](/apps/astrolink/) para llenar. Lee los enlaces, padres y subtareas que tus equipos ya mantienen y los dibuja como un mapa interactivo, hacia afuera nivel a nivel y entre espacios, con cada nodo coloreado según su tipo de elemento de trabajo y las páginas de Confluence vinculadas mostradas como sus propios nodos. Puedes partir de un solo elemento de trabajo en el panel para ver todo lo que lo bloquea, o mapear una consulta JQL, un filtro guardado o un espacio entero en una página completa. Funciona sobre Atlassian Forge con acceso de solo lectura y sigue los permisos de cada persona en Jira. La [documentación](/documentation/astrolink/overview/) cubre los ajustes preestablecidos y la vista de página completa, y hay una prueba gratuita en el [anuncio del Marketplace](https://marketplace.atlassian.com/apps/2775238726/astrolink-dependency-map-link-graph-for-jira?utm_source=numericoasis&utm_medium=site&utm_campaign=post-jira-dependency-map&utm_content=closing).
