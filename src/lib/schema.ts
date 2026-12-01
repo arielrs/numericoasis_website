@@ -71,6 +71,7 @@ function organizationNode(lang: Locale): JsonLdNode {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: SITE.name,
+    legalName: ORG_DETAILS.legalName,
     url: SITE.url,
     logo: {
       '@type': 'ImageObject',
@@ -84,7 +85,6 @@ function organizationNode(lang: Locale): JsonLdNode {
     description: t.site.description,
     slogan: t.site.slogan,
     email: SITE.email,
-    foundingDate: ORG_DETAILS.foundingDate,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Canoas',

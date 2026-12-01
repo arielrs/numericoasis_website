@@ -45,6 +45,10 @@ export const en = {
     builtWith: 'Built with Astro · Hosted on GitHub Pages',
     copyright: (year: number, siteName: string, location: string) =>
       `© ${year} ${siteName}. ${location}.`,
+    company: (legalName: string, cnpj: string) =>
+      `Numeric Oasis is the trading name of ${legalName} (CNPJ ${cnpj}).`,
+    trademark:
+      'Numeric Oasis is an independent company and a partner in the Atlassian Marketplace. It is not part of Atlassian, and its apps are not Atlassian products. Atlassian, Jira and Confluence are trademarks of Atlassian.',
   },
   apps: {
     priceFree: 'Free',

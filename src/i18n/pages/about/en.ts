@@ -18,6 +18,7 @@ export const en = {
     paragraphs: [
       'Everything we publish goes through the Atlassian Marketplace, which means Atlassian handles licensing, billing and distribution, and you buy our apps the same way you buy any other. Our vendor page lists everything we have published.',
       "Every app we ship runs entirely on Atlassian Forge, which is what makes it eligible for Atlassian's Runs on Atlassian program: the code executes inside Atlassian infrastructure. Every request runs inside Atlassian, and what is yours stays on your site.",
+      'Numeric Oasis is the trading name of A&S Consultoria e Tecnologia Ltda, a company registered in Brazil (CNPJ 47.129.177/0001-56). We are independent: Numeric Oasis is not part of Atlassian, and the apps are our own products, not Atlassian ones.',
     ],
     link: 'Our Marketplace vendor page',
   },
@@ -63,7 +64,7 @@ export const en = {
     eyebrow: 'Where we are',
     headlinePrefix: 'Working from',
     paragraphs: [
-      'Our customers are spread across six continents, so most of our work is asynchronous and most of our asynchronous is in writing. That gives everyone predictable response windows without pushing anyone into a bad-hour call.',
+      'Our customers work in different time zones, so most of our work is asynchronous and most of our asynchronous is in writing. That gives everyone predictable response windows without pushing anyone into a bad-hour call.',
     ],
     contactLead: 'Reach us at',
     contactMid: 'or through our',

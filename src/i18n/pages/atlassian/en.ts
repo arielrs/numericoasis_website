@@ -10,7 +10,7 @@ export const en = {
   hero: {
     eyebrow: 'Atlassian consulting',
     headline: 'Jira and Confluence, from the migration to the last custom field.',
-    lede: 'We have worked inside Atlassian tools for fifteen years, as administrators, consultants and Marketplace partners. We move you to Cloud, keep the site clean once you are there, and build the app you need when the Marketplace does not have it, or charges too much for the part you use.',
+    lede: 'Our team has worked inside Atlassian tools for fifteen years, as administrators and consultants. We move you to Cloud, keep the site clean once you are there, and build the app you need when the Marketplace does not have it, or charges too much for the part you use.',
     primary: 'Talk to us',
     secondary: 'Browse our Jira and Confluence apps',
   },

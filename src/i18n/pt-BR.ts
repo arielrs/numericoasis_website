@@ -45,6 +45,10 @@ export const ptBR = {
     builtWith: 'Feito com Astro · Hospedado no GitHub Pages',
     copyright: (year: number, siteName: string, location: string) =>
       `© ${year} ${siteName}. ${location}.`,
+    company: (legalName: string, cnpj: string) =>
+      `Numeric Oasis é o nome fantasia da ${legalName} (CNPJ ${cnpj}).`,
+    trademark:
+      'A Numeric Oasis é uma empresa independente e parceira no Atlassian Marketplace. Não faz parte da Atlassian, e seus apps não são produtos da Atlassian. Atlassian, Jira e Confluence são marcas comerciais da Atlassian.',
   },
   apps: {
     priceFree: 'Gratuito',

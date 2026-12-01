@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { SITE } from '../consts';
+import { SITE, ORG_DETAILS } from '../consts';
 import { outbound } from '../lib/outbound';
 import logoRound from '../assets/logos/company-round.jpg';
 import { useTranslations, withLocale, contentSlug, type Locale } from '../i18n';
@@ -124,5 +124,6 @@ const linkClass = 'rounded-sm text-slate-600 transition hover:text-brand-900 foc
       <p>{t.footer.copyright(year, SITE.name, t.site.location)}</p>
       <p class="font-mono">{t.footer.builtWith}</p>
     </div>
+    <p class="mt-3 max-w-3xl text-xs leading-relaxed text-slate-600">{t.footer.company(ORG_DETAILS.legalName, ORG_DETAILS.cnpj)} {t.footer.trademark}</p>
   </div>
 </footer>

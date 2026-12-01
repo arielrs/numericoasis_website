@@ -1,10 +1,9 @@
 export const SITE = {
-  name: 'Numeric Oasis Technologies',
+  name: 'Numeric Oasis',
   /**
-   * The brand token used in <title>. The legal name is 26 characters, and with
-   * the separator it left 30 of a 60 character budget for the part that
-   * actually describes the page. The full name stays on the Organization node,
-   * the footer and the copyright line.
+   * The brand token used in <title>. The same as `name` since 2026-12-01: the
+   * Marketplace, the Terms and the site use one name, and the registered
+   * company behind it is ORG_DETAILS.legalName.
    */
   shortName: 'Numeric Oasis',
   url: 'https://numericoasis.com',
@@ -19,7 +18,7 @@ export const SITE = {
    * 2026-11-06 to then it led with those three fronts as equals.
    */
   description:
-    'Numeric Oasis makes Atlassian Marketplace apps for Jira and Confluence Cloud: budget tracking, a dependency map, a configuration audit log, page design and read sign-off. It also builds custom software, offers Atlassian consulting and runs a game studio, from Canoas, Brazil, since 2011.',
+    'Numeric Oasis makes Atlassian Marketplace apps for Jira and Confluence Cloud: budget tracking, a dependency map, a configuration audit log, page design and read sign-off. It also builds custom software, offers Atlassian consulting and runs a game studio, from Canoas, Brazil.',
   email: 'contact@numericoasis.com',
   supportUrl: 'https://numericoasis.atlassian.net/servicedesk/customer/portal/39',
   /**
@@ -67,8 +66,8 @@ export const PRODUCT_LABELS: Record<string, string> = {
 };
 
 export const ORG_DETAILS = {
-  foundingYear: 2011,
-  foundingDate: '2011-01-01',
+  legalName: 'A&S Consultoria e Tecnologia Ltda',
+  cnpj: '47.129.177/0001-56',
   slogan: 'Small, finished software, on three fronts.',
   serviceArea: ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America'],
   /**
