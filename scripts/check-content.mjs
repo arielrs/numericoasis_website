@@ -288,7 +288,12 @@ for (const collection of ['apps', 'blog', 'landings']) {
       // by re-prefixing the same bare path, so a translated slug in one locale
       // breaks the hreflang cluster for all three. Strip links and identifiers
       // before testing, or the gate fires on the URL rather than the prose.
+      // Inline code is screen text, not prose: the guides keep Jira's English UI
+      // labels ("Bulk change work items") in backticks in every locale, because
+      // the screenshots and videos show the English screen (owner decision,
+      // 2026-12-03). Untranslated English outside backticks still fails.
       const prose = line
+        .replace(/`[^`\n]*`/g, '')
         .replace(/\]\([^)]*\)/g, '')
         .replace(/https?:\/\/\S+/g, '')
         .replace(
