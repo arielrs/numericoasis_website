@@ -1,0 +1,59 @@
+---
+lang: en
+translationKey: jira-audit-log
+title: "Jira audit log: where to find it, and what it hides from space admins"
+metaTitle: "Jira audit log: location, limits, space admins"
+description: "Where the Jira audit log lives, who can open it, what it records and for how long: the navigation path, the permission it demands, the configuration changes it captures, and the four ways it goes quiet exactly when a space admin needs it."
+metaDescription: "Where to find the Jira audit log, the permission it needs, what it records, and the gaps a space admin runs into when asking who changed what."
+pubDate: 2026-12-07
+tags: ["jira-administration", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/jira-audit-log.jpg
+heroImageAlt: 'Flat illustration: a cream background with a large navy magnifying glass with a gold rim held over a pale card of document lines in teal, gold and grey, one line highlighted in soft orange, to its right a tall navy door standing slightly ajar with a gold keyhole, and a teal wave along the bottom.'
+draft: false
+---
+*The Jira audit log answers "what changed" for a whole site. The person who usually needs that answer first is a space admin, and the log is a screen the space role does not open.*
+
+The Jira audit log location is Settings, then System, then Audit Log, and finding it is the easy part. The harder questions come after: who is allowed to open it, which changes it actually records, how far back it reaches, and what to do when the change you are chasing happened inside one space. This guide answers each one from Atlassian's own documentation and the current screen, and is honest about where the native log stops.
+
+## Where the Jira audit log is
+
+In Jira Cloud, select Settings (the gear), then System, then Audit Log. Atlassian's guide to [auditing in Jira](https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications/) describes the screen as a record of key activities that "helps with diagnosing problems and maintaining security": fields turning mandatory, workflows being altered, users landing in roles nobody remembers granting.
+
+Two conditions sit in front of the screen. First, the same page states: "To view the audit log you need to have the Administer Jira global permission." That is the global permission, not the space admin role, and the difference is the heart of this guide. Second, "the audit log isn't available if all of your Jira Cloud apps are on the Free plan", so a site whose Jira apps are all on Free has no audit log at all.
+
+## What it records
+
+Atlassian's guide lists the events the log captures in named categories: auditing itself (enabled or disabled), space changes, permission changes, workflow changes, notification changes, screen changes, custom field changes, plan changes, sprint changes, work item deletions, work type changes, and the scheme families (screen schemes, work type screen schemes, work type schemes and field schemes). Each category lists specific events, such as "scheme edited" or "workflow draft published"; the current screen words them verb first, such as "Updated screen scheme", and shows who did it in the Actor column (the Author field in Atlassian's guide, which describes the earlier screen) and when.
+
+How far back it reaches depends on the screen your site shows. The current audit log screen says it covers activity within the past 180 days, and it has no Actions menu, only an Export log button. Atlassian's guide still describes the earlier screen, where Actions, then Audit Log Settings let an admin pick a retention period, with 6 months as its example, while Atlassian's release notes announced an [updated audit log for Jira admins](https://confluence.atlassian.com/cloud/blog/2026/08/atlassian-cloud-changes-aug-17-to-aug-24-2026) in August 2026.
+
+![The Jira audit log screen: a header saying it tracks activities within your Jira apps and covers user activity within the past 180 days, an Export log button at the top right and no Actions menu, a filter bar with Basic and ALQL modes, Date, Activity, Actor, IP Address, Location and More, and a table of Date, Location, Actor and Activity whose rows read Added field configuration and Updated field configuration, with locations and actors blurred](../../../assets/blog/screens/jira-audit-log-screen.webp)
+
+For anything beyond reading on screen, export is the tool, and on the current screen it comes by email. Export log opens a dialog that promises "a CSV file of all activities matching your filter criteria" and asks you to accept that, once you share the file with people who lack access, the user permissions set in Atlassian Administration and other apps no longer apply to them. Atlassian's release note on [audit log exports for Jira and Confluence](https://confluence.atlassian.com/cloud/blog/2026/05/atlassian-cloud-changes-apr-27-to-may-4-2026) adds that the link in the email takes you to Atlassian Administration to download the file. Atlassian's guide, written for the earlier screen, states: "You can't sort the audit log." The screen's filters (date, activity, actor, IP address, location, or an ALQL query) narrow what you see and, per the dialog, what you export; for any order the table does not offer, use your spreadsheet.
+
+![The Export log dialog: it says you will be emailed a CSV file of all activities matching your filter criteria, and asks you to tick a box accepting that user permissions set in Atlassian Administration and other apps no longer apply once you share the data with people who lack access, with Cancel and Export buttons](../../../assets/blog/screens/jira-audit-log-export.webp)
+
+## What it hides from space admins
+
+The first gap is the door itself. The permission that opens the audit log is Administer Jira, a global permission, so the admin of one space, the person who sees the "fields became required overnight" ticket first, cannot look at the log for their own space without holding rights over the whole site. On many sites that permission is deliberately rare.
+
+The second gap is coverage. Atlassian says it plainly: "The audit log isn't intended to record all activity in Jira. The audit log is intended to record configuration changes that can impact users and spaces." The Activity filter's list shows which event types the log records; anything that is not among them simply does not appear.
+
+The third gap is the Actor column (the Author field in Atlassian's guide, which describes the earlier screen). The documentation lists a known problem "which prevents the Author field from displaying the username for changes that were made in the user management pages", so events such as users being created or added to groups can show no author at all. The one question an investigation starts with, who did it, is exactly the field that can come back empty.
+
+The fourth gap is time. The current screen states 180 days, and Atlassian's page on [what the audit log includes](https://support.atlassian.com/security-and-access-policies/docs/accessing-audit-log-activities/) documents 180 days for audit logs in Atlassian Administration without Atlassian Guard, and 365 days with it from October 1, 2026. Either way, the change behind a slow-burning problem may already be out of reach by the time anyone looks.
+
+## The organization audit log is a different screen
+
+Organizations with Atlassian Guard or an Enterprise plan have a second log (for organization-level events) in Atlassian Administration ([View audit log activities](https://support.atlassian.com/security-and-access-policies/docs/view-audit-log-activities/)), reached from the organization's admin console rather than from Jira's settings. It watches the organization layer, and on Atlassian Guard Premium and Cloud Enterprise plans it can also [track in-app user activity](https://support.atlassian.com/security-and-access-policies/docs/track-organization-activities-from-the-audit-log/), such as viewing or creating content. It needs an organization admin, unit admin or (in the original user management experience) site admin role, each a role held in Atlassian Administration rather than in Jira, so it widens the view for the few while leaving the space admin's question where it was.
+
+## Answering "who changed my space" with what you have
+
+With the global permission in hand, the native log does answer site-wide questions, and two habits make it work harder. Pick events, not memories: the Activity filter is a searchable list of event types (type a word such as "deleted" or "scheme"), and the Actor filter narrows the results to the people you pick, then select Apply. And export early: the log only reaches back as far as your screen states, and the CSV keeps the events you filtered after they drop out of the screen's window, ready to search in a spreadsheet. If you are a space admin without the global permission, ask a Jira admin to filter and export it for you.
+
+If every change you care about is site level, the people who need answers hold Administer Jira, and the window your screen states is enough, the native audit log plus the export covers you, and nothing here needs buying.
+
+## When a space needs its own audit log
+
+If the people asking "what changed" are space admins without the global permission, or the question is the full "what was it before" for a space's settings, this is the gap we built [Configuration Monitor](/apps/configuration-monitor/) to fill. It checks 13 configuration sections every hour (permissions, workflows, screens, roles, components, versions, sprints and Jira Service Management queues and request types among them), and keeps a change history in every space, showing what changed, when, and what it was before, with CSV export. Any admin of a space sees the history for that space, plus site admins, with no Administer Jira global permission needed. On the "who" question: each change is matched against Jira's own audit log, and bulk edits or scheme edits that affect several spaces may stay unattributed. History starts at install, when the first snapshot is taken, and records are kept for one year, up to 1,000 per space, in Forge storage on Atlassian's infrastructure; where a change is attributed, it stores the account ID and display name behind it, and it never stores work item content. The [documentation](/documentation/configuration-monitor/overview/) covers the sections and the export, and there is a free trial on the [Marketplace listing](https://marketplace.atlassian.com/apps/3948220256/configuration-monitor-project-audit-log-for-jira?utm_source=numericoasis&utm_medium=site&utm_campaign=post-jira-audit-log&utm_content=closing).
