@@ -1,0 +1,95 @@
+---
+lang: en
+translationKey: atlassian-api-token-expiration
+title: "Jira API token expired? Why scripts stop and how to rotate Atlassian API tokens"
+metaTitle: "Jira API token expired: expiry rules and rotation"
+description: "Why a Jira API token expired and took a script down with it: Atlassian's one-year maximum, the 90-day inactivity rule, the other reasons a token stops working, how to create a scoped replacement, where admins see every token's expiry date, and a rotation routine without downtime."
+metaDescription: "Jira API token expired? Atlassian tokens last 1 to 365 days and unused personal ones are revoked after 90 days. How to check, replace and rotate them safely."
+pubDate: 2026-12-08
+tags: ["atlassian-cloud", "jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/atlassian-api-token-expiration.jpg
+heroImageAlt: 'Flat illustration: a cream background with a large gold key lying across a navy calendar page whose blank grid has one square circled in soft orange, a small teal hourglass beside it with most of its sand run through, a second teal key hanging above it, and a teal wave along the bottom.'
+draft: false
+---
+*The token behind your script has an end date, at most a year after it was created, and if it sits unused for 90 days it can be revoked even sooner. Here is how to tell which of the two stopped your script, and how to keep it from happening again.*
+
+If your Jira API token expired, every script, integration and automation web request that sends it stops authenticating at the same moment. The cause is rarely the script: API tokens for Atlassian accounts now get an expiry date of at most one year (new tokens since December 2024, older ones since 2025), and since late November 2026 Atlassian's documentation says it also revokes personal tokens that sit unused for 90 days. This guide covers both rules, the other reasons a token stops working, how to create a replacement with the right expiry and scopes, where admins can see every token's expiry date, and a rotation routine that avoids downtime.
+
+## Why did my Jira API token expire?
+
+Because API tokens for Atlassian accounts now get an expiry date of at most one year. Since December 15, 2024, new tokens expire in one year by default, and whoever creates one can choose anything from 1 to 365 days. Older tokens were given an end date too: tokens created before December 15, 2024 expired between March 14 and May 12, 2026.
+
+Atlassian's page on [managing API tokens for your Atlassian account](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) gives the reason plainly: "API tokens with an infinite lifespan pose a data security risk." The date is fixed when the token is created, and Atlassian's page on [inactive API tokens](https://support.atlassian.com/atlassian-account/docs/what-happens-to-inactive-api-tokens/) adds: "A token expires on the date set when it was created, however often you use it." A token created in early December 2025 with the full one-year term therefore stops working in early December 2026, no matter how busy the script that uses it.
+
+## The 90-day rule: unused tokens are revoked
+
+Expiry is not the only clock. Since late November 2026, Atlassian's page on [inactive API tokens](https://support.atlassian.com/atlassian-account/docs/what-happens-to-inactive-api-tokens/) states: "If an API token isn't used for 90 days, we revoke it automatically." A token counts as inactive when it "hasn't made a successful API call for 90 days". A token that is created and never used becomes inactive 90 days after it was created, and every successful call starts the 90 days again. The revocation applies "even if it has a later expiry date or no expiry date."
+
+The rule covers the tokens people create for their own Atlassian account, with or without scopes, for Jira, Confluence, Bitbucket Cloud and Jira Align. It does not apply to API tokens for service accounts or to OAuth 2.0 tokens. Atlassian emails the token owner 30 days before it revokes an inactive token, naming the token and the date; using the token before that date keeps it.
+
+The tokens at risk sit behind jobs that run rarely: a quarterly report, a yearly archive script, a recovery runbook nobody has needed. Atlassian's advice is direct: "If a script or integration runs less often than every 90 days, make sure it runs successfully at least once in each 90-day period." The page gives no start date for the rule, so check when each token was last accessed now rather than waiting for the email.
+
+## Jira API token expired, or something else? Check these first
+
+An authentication failure does not always mean the expiry date has passed. Before you create a new token, rule out the other ways a token stops working:
+
+- **It expired.** Your list at [id.atlassian.com](https://id.atlassian.com/manage-profile/security/api-tokens) shows each token's expiry date and when it was last accessed.
+- **It was revoked for inactivity**, under the 90-day rule above.
+- **Someone revoked it.** The owner can revoke one token or all of them. Any organization admin can revoke a managed account's token from [its profile](https://support.atlassian.com/user-management/docs/make-changes-to-a-managed-user-account/) (Directory, then Users, the Security tab), and with Atlassian Guard Standard an admin can also [revoke user API tokens](https://support.atlassian.com/organization-administration/docs/revoke-user-api-tokens/) centrally. A revoked token is permanently deleted.
+- **It leaked.** Atlassian [scans public repositories](https://support.atlassian.com/jira/kb/api-tokens-are-revoked-automatically-when-used-in-public-spaces/) for tokens from Atlassian accounts, revokes the ones it finds, and emails the owner.
+- **The account lost access.** Atlassian's [knowledge base on people who leave](https://support.atlassian.com/jira/kb/atlassian-api-token-key-status-of-api-tokens-keys-when-a-user-who-generated-the-token-key-has-left-the-organization/) explains that a user's tokens stay usable as long as the account still has access to the site, even after the person is deactivated or unsynced through SCIM, and stop once site access is removed or the account is suspended or deleted.
+- **External users are blocked.** With Atlassian Guard Standard, an organization admin can [block user API token access](https://support.atlassian.com/security-and-access-policies/docs/set-api-token-access/) for external users, who are then told that an admin blocked the token.
+- **A scoped token is calling the wrong address.** Tokens with scopes go through api.atlassian.com with your cloud ID, not your-site.atlassian.net. Atlassian's [article on 401 errors with service account tokens](https://support.atlassian.com/atlassian-cloud/kb/401-unauthorized-error-when-service-account-accesses-jira-or-confluence-api/) lists the wrong address and a missing scope among the typical causes of 401 Unauthorized.
+
+A quick call tells you which case you are in. Atlassian's [troubleshooting article](https://support.atlassian.com/atlassian-cloud/kb/401-unauthorized-error-when-service-account-accesses-jira-or-confluence-api/) confirms a token by calling `GET /rest/api/3/myself` with the account's email address and the token as basic authentication. Send it to your site address (your-site.atlassian.net) for a token without scopes, or to api.atlassian.com/ex/jira/ followed by your cloud ID for a token with scopes. For a scoped token, myself only succeeds if the token has the read:jira-user scope (or the granular read scopes Atlassian's [reference for the myself call](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-myself/) lists instead); otherwise test with an endpoint its scopes cover.
+
+In [Atlassian's words](https://support.atlassian.com/atlassian-cloud/kb/401-unauthorized-error-when-service-account-accesses-jira-or-confluence-api/), "A 200 response confirms the token, URL format, and scopes are all correct." To find your cloud ID, open your-site.atlassian.net/_edge/tenant_info in a browser, or in Atlassian Administration go to Apps, then Sites, select the site and read the ID after /s/ in the address bar, as Atlassian's [cloud ID article](https://support.atlassian.com/jira/kb/retrieve-my-atlassian-sites-cloud-id/) explains.
+
+## How do you create a Jira API token with an expiry and scopes?
+
+Go to id.atlassian.com/manage-profile/security/api-tokens and select Create API token with scopes, or Create API token for one without scopes. Give it a name that says which script uses it, choose an expiry of 1 to 365 days and, for a token with scopes, pick the app and the scopes. Then select Create and copy the token straight away: it cannot be shown again.
+
+A few details from Atlassian's [API token page](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) matter here:
+
+- **Identity check.** If you sign in with a password or a third-party login, Atlassian emails you a one-time passcode before you can create or manage tokens. With single sign-on you skip that step.
+- **Scopes are recommended.** "We recommend you create an API token with scopes because it's more secure." Scopes limit the token to the actions you select in Jira or Confluence.
+- **Scopes change the address.** A scoped token calls api.atlassian.com/ex/jira/ followed by your cloud ID instead of your site URL. If a tool you depend on does not support scoped tokens yet, Atlassian's answer is to create a token without scopes for it.
+- **Length varies.** Atlassian uses variable-length tokens, so a script that checks for a fixed token length needs to handle variable length.
+- **Copy it now.** The token cannot be recovered after the copy step, and Atlassian recommends a password manager.
+
+## Use a service account for integrations, not a person's token
+
+A token created by a person works only as long as that person's account keeps its access, which is why the [offboarding checklist](/blog/atlassian-cloud-offboarding-checklist/) moves integrations off personal tokens. Atlassian's alternative is the [service account](https://support.atlassian.com/user-management/docs/understand-service-accounts/): "an account that is not associated with a person". Service accounts are created in Atlassian Administration under Directory, then Service accounts, and do not count towards your Jira or Confluence user limit. Every organization can create up to five service accounts for free; more need Atlassian Guard.
+
+To give one a token, open Directory, then Service accounts, select the account, then Create credentials, API token. Name it, choose an expiry between 1 and 365 days, select the scopes, review and create. The [service account token page](https://support.atlassian.com/user-management/docs/manage-api-tokens-for-service-accounts/) adds three rules worth knowing:
+
+- Service account tokens always use scopes, so they call the api.atlassian.com gateway.
+- "Once you create an API token, you can't modify its scopes." Different scopes mean a new token.
+- Service accounts are subject to the same permission and scope requirements as user accounts, so give the account the space roles its script needs.
+
+Service account tokens still expire within 365 days, but the 90-day inactivity rule does not apply to them, which suits jobs that run a few times a year.
+
+## How can admins see which API tokens are about to expire?
+
+With Atlassian Guard Standard, an organization admin opens Atlassian Administration, then Insights, then API token activity. Atlassian's page on [user API tokens](https://support.atlassian.com/organization-administration/docs/understand-user-api-tokens/) says it shows how many active tokens exist, when they were created, when they expire and when each was last used, for the managed accounts in the organization.
+
+From the same screen an admin can revoke one token or select several and revoke them together, and Atlassian offers [APIs to list](https://support.atlassian.com/organization-administration/docs/view-user-api-tokens/) and delete tokens for automating the review. Service account tokens have [their own view](https://support.atlassian.com/user-management/docs/understand-service-accounts/): Directory, then Service accounts, then more actions (•••) on the account, then View API tokens, with the same created, expiry and last-used details.
+
+Organizations without Guard Standard have no central view: an organization admin can open one managed account at a time (Directory, then Users, the Security tab) to see and revoke its API tokens, and each person sees their own tokens' expiry dates at id.atlassian.com, so the owners of integrations need a reminder to look. Alerts to organization admins before a token expires are an open suggestion on Atlassian's tracker ([ID-8781](https://jira.atlassian.com/browse/ID-8781)), and so is a way to rotate tokens automatically ([ID-8077](https://jira.atlassian.com/browse/ID-8077)). Until either ships, the expiry date belongs in your own calendar.
+
+## How to rotate an Atlassian API token without downtime
+
+Rotation is creating the replacement before the old token lapses, not after the outage:
+
+1. **Keep an inventory.** One line per integration: the token's name, its owner (a person or a service account), its scopes, its expiry date and where the secret is stored. Name each token after what uses it, which is also Atlassian's advice.
+2. **Create the replacement early**, a week or two before the expiry date, with the same scopes and, for an integration, on a service account.
+3. **Swap it in and test it** with the myself call above (or, for a scoped token without read:jira-user, with an endpoint its scopes cover), then let the integration complete one real run.
+4. **Revoke the old token** at id.atlassian.com, or in the service account's Credentials. [Atlassian's page](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) says a revoked token "no longer works" and is permanently removed; for service accounts, revocation takes [up to 10 minutes](https://support.atlassian.com/user-management/docs/manage-api-tokens-for-service-accounts/).
+5. **Put the next expiry date in your calendar** with a reminder a few weeks ahead, and make sure every rarely run job succeeds at least once in each 90-day period.
+
+The failure to fear is the quiet one, an integration that stops and nobody notices for a week. The habit of [alerting on silence](/blog/integrations-that-survive-api-changes/) catches a lapsed token the same day.
+
+## The short version
+
+If your Jira API token expired, look at its expiry date first (at most a year after it was created), then at the 90-day inactivity rule that Atlassian's documentation describes for personal tokens since late November 2026. Check both dates at id.atlassian.com, test with a myself call, move integrations to scoped service account tokens, let Guard Standard admins watch API token activity, and rotate a week or two before the date.

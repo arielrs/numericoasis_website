@@ -1,0 +1,95 @@
+---
+lang: es
+translationKey: atlassian-api-token-expiration
+title: "Crear un API token en Jira: vencimiento, alcances y cómo rotarlo sin cortar integraciones"
+metaTitle: "Crear un API token en Jira: vencimiento y rotación"
+description: "Cómo crear un API token en Jira con el vencimiento y los alcances adecuados, y qué hacer cuando vence: el plazo máximo de un año, la regla de los 90 días sin uso, los otros motivos por los que un token deja de funcionar, dónde ven los administradores el vencimiento de todos los tokens y una rutina de rotación sin cortes."
+metaDescription: "Crear un API token en Jira: los tokens vencen en 1 a 365 días y los personales que no se usan se revocan a los 90. Cómo revisarlos, reemplazarlos y rotarlos."
+pubDate: 2026-12-08
+tags: ["atlassian-cloud", "jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/atlassian-api-token-expiration.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con una gran llave dorada apoyada sobre una hoja de calendario azul marino de cuadrícula vacía con un cuadro marcado con un círculo naranja suave, un pequeño reloj de arena verde azulado al lado con casi toda la arena ya caída, una segunda llave verde azulada colgada arriba, y una ola verde azulada en la base.'
+draft: false
+---
+*El token detrás de tu script tiene fecha de fin, como máximo un año después de crearlo, y si pasa 90 días sin usarse puede revocarse incluso antes. Así puedes crear el token como corresponde, saber qué detuvo tu script y evitar que vuelva a pasar.*
+
+Crear un API token en Jira lleva un minuto en id.atlassian.com/manage-profile/security/api-tokens, con Create API token with scopes, y la decisión que más pesa es el vencimiento. Los API tokens de las cuentas de Atlassian reciben ahora una fecha de vencimiento de un año como máximo (los nuevos desde diciembre de 2024, los antiguos desde 2025), y cuando llega, cada script, integración y petición web de automatización que usa el token deja de autenticarse en el mismo momento. Además, desde finales de noviembre de 2026 la documentación de Atlassian dice que los tokens personales que pasan 90 días sin usarse también se revocan. Esta guía muestra cómo crear el token con el vencimiento y los alcances adecuados y después cubre las dos reglas, los otros motivos por los que un token deja de funcionar, dónde ven los administradores el vencimiento de todos los tokens y una rutina de rotación sin cortes.
+
+## ¿Cómo crear un API token en Jira con vencimiento y alcances?
+
+Entra a id.atlassian.com/manage-profile/security/api-tokens y selecciona Create API token with scopes, o Create API token para uno sin alcances. Ponle un nombre que diga qué script lo usará, elige un vencimiento de 1 a 365 días y, si el token tiene alcances, selecciona la app y los alcances. Después haz clic en Create y copia el token en ese momento: solo se muestra una vez.
+
+Algunos detalles de la [página de API tokens de Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) importan aquí:
+
+- **Verificación de identidad.** Si inicias sesión con contraseña o con un inicio de sesión de terceros, Atlassian te envía por correo un código de un solo uso antes de crear o gestionar tokens. Con inicio de sesión único (SSO) ese paso no existe.
+- **Se recomiendan los alcances.** "We recommend you create an API token with scopes because it's more secure." Los alcances (scopes) limitan el token a las acciones que elijas en Jira o Confluence.
+- **Los alcances cambian la dirección.** Un token con alcances llama a api.atlassian.com/ex/jira/ seguido de tu cloud ID, en lugar de la URL de tu sitio. Si una herramienta de la que dependes aún no admite tokens con alcances, la respuesta de Atlassian es crear para ella un token sin alcances.
+- **La longitud varía.** Atlassian usa tokens de longitud variable, así que un script que espera una longitud fija debe aceptar longitud variable.
+- **Cópialo en ese momento.** El token no se puede recuperar después del paso de copia, y Atlassian recomienda un gestor de contraseñas.
+
+## ¿Por qué venció mi API token de Jira?
+
+Porque los API tokens de las cuentas de Atlassian reciben ahora un vencimiento de un año como máximo. Desde el 15 de diciembre de 2024, los tokens nuevos vencen al año por defecto, y quien crea uno puede elegir cualquier plazo de 1 a 365 días. Los tokens antiguos también recibieron fecha de fin: los creados antes del 15 de diciembre de 2024 vencieron entre el 14 de marzo y el 12 de mayo de 2026.
+
+La página de Atlassian sobre [gestionar los API tokens de tu cuenta de Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) da el motivo sin rodeos: "API tokens with an infinite lifespan pose a data security risk." La fecha se fija al crear el token, y la página de Atlassian sobre [API tokens inactivos](https://support.atlassian.com/atlassian-account/docs/what-happens-to-inactive-api-tokens/) añade: "A token expires on the date set when it was created, however often you use it." Un token creado a principios de diciembre de 2025 con el plazo máximo de un año deja de funcionar a principios de diciembre de 2026, por mucho que lo use el script.
+
+## La regla de los 90 días: los tokens sin uso se revocan
+
+El vencimiento no es el único reloj. Desde finales de noviembre de 2026, la página de Atlassian sobre [API tokens inactivos](https://support.atlassian.com/atlassian-account/docs/what-happens-to-inactive-api-tokens/) dice: "If an API token isn't used for 90 days, we revoke it automatically." Un token cuenta como inactivo cuando pasa 90 días sin ninguna llamada correcta a la API. Un token creado y nunca usado pasa a inactivo 90 días después de su creación, y cada llamada correcta reinicia la cuenta de 90 días. La revocación se aplica aunque el token tenga una fecha de vencimiento posterior, o ninguna.
+
+La regla cubre los tokens que cada persona crea en su propia cuenta de Atlassian, con o sin alcances, para Jira, Confluence, Bitbucket Cloud y Jira Align. No se aplica a los API tokens de cuentas de servicio ni a los tokens OAuth 2.0. Atlassian envía un correo al dueño del token 30 días antes de revocar un token inactivo, con el nombre del token y la fecha; usar el token antes de esa fecha lo conserva.
+
+Los tokens en riesgo están detrás de tareas que se ejecutan pocas veces: un informe trimestral, un script anual de archivado, un procedimiento de recuperación que nadie ha necesitado. El consejo de Atlassian es directo: "If a script or integration runs less often than every 90 days, make sure it runs successfully at least once in each 90-day period." La página no da una fecha de inicio para la regla, así que revisa ahora cuándo se usó por última vez cada token, sin esperar al correo.
+
+## ¿Venció el API token de Jira, o es otra cosa? Revisa esto primero
+
+Un fallo de autenticación no siempre significa que pasó la fecha de vencimiento. Antes de crear un token nuevo, descarta las otras formas en que un token deja de funcionar:
+
+- **Venció.** Tu lista en [id.atlassian.com](https://id.atlassian.com/manage-profile/security/api-tokens) muestra la fecha de vencimiento de cada token y cuándo se usó por última vez.
+- **Se revocó por inactividad**, por la regla de los 90 días.
+- **Alguien lo revocó.** El dueño puede revocar un token o todos. Cualquier administrador de la organización puede revocar el token de una cuenta gestionada [desde su perfil](https://support.atlassian.com/user-management/docs/make-changes-to-a-managed-user-account/) (Directory, luego Users, pestaña Security), y con Atlassian Guard Standard un administrador también puede [revocar API tokens de usuarios](https://support.atlassian.com/organization-administration/docs/revoke-user-api-tokens/) de forma centralizada. Un token revocado se elimina de forma permanente.
+- **Se filtró.** Atlassian [revisa los repositorios públicos](https://support.atlassian.com/jira/kb/api-tokens-are-revoked-automatically-when-used-in-public-spaces/) en busca de tokens de cuentas de Atlassian, revoca los que encuentra y avisa al dueño por correo.
+- **La cuenta perdió el acceso.** La [base de conocimientos de Atlassian sobre las personas que se van](https://support.atlassian.com/jira/kb/atlassian-api-token-key-status-of-api-tokens-keys-when-a-user-who-generated-the-token-key-has-left-the-organization/) explica que los tokens de un usuario siguen siendo utilizables mientras la cuenta tenga acceso al sitio, incluso después de que la persona se desactive o se desincronice por SCIM, y dejan de funcionar cuando se quita el acceso al sitio o la cuenta se suspende o se elimina.
+- **Los usuarios externos están bloqueados.** Con Atlassian Guard Standard, un administrador de la organización puede [bloquear el acceso con API token](https://support.atlassian.com/security-and-access-policies/docs/set-api-token-access/) de los usuarios externos, a quienes se les avisa de que un administrador bloqueó el token.
+- **Un token con alcances llama a la dirección equivocada.** Los tokens con alcances pasan por api.atlassian.com con tu cloud ID, no por tu-sitio.atlassian.net. El [artículo de Atlassian sobre errores 401 con tokens de cuentas de servicio](https://support.atlassian.com/atlassian-cloud/kb/401-unauthorized-error-when-service-account-accesses-jira-or-confluence-api/) incluye la dirección equivocada y la falta de un alcance entre las causas típicas de 401 Unauthorized.
+
+Una llamada rápida te dice en qué caso estás. El [artículo de diagnóstico de Atlassian](https://support.atlassian.com/atlassian-cloud/kb/401-unauthorized-error-when-service-account-accesses-jira-or-confluence-api/) comprueba un token llamando a `GET /rest/api/3/myself` con el correo de la cuenta y el token como autenticación básica. Envía la llamada a la dirección de tu sitio (tu-sitio.atlassian.net) si el token no tiene alcances, o a api.atlassian.com/ex/jira/ seguido de tu cloud ID si el token tiene alcances. Con un token con alcances, myself solo funciona si el token tiene el alcance read:jira-user (o los alcances granulares de lectura que la [referencia de la llamada myself](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-myself/) indica en su lugar); si no, prueba con un endpoint que cubran sus alcances.
+
+En [palabras de Atlassian](https://support.atlassian.com/atlassian-cloud/kb/401-unauthorized-error-when-service-account-accesses-jira-or-confluence-api/), "A 200 response confirms the token, URL format, and scopes are all correct." Para encontrar tu cloud ID, abre tu-sitio.atlassian.net/_edge/tenant_info en el navegador, o en Atlassian Administration ve a Apps, luego Sites, selecciona el sitio y lee el ID que sigue a /s/ en la barra de direcciones, como explica el [artículo de Atlassian sobre el cloud ID](https://support.atlassian.com/jira/kb/retrieve-my-atlassian-sites-cloud-id/).
+
+## Usa una cuenta de servicio para las integraciones, no el token de una persona
+
+Un token creado por una persona solo funciona mientras su cuenta conserve el acceso, y por eso el [checklist de offboarding](/es/blog/atlassian-cloud-offboarding-checklist/) saca las integraciones de los tokens personales. La alternativa de Atlassian es la [cuenta de servicio](https://support.atlassian.com/user-management/docs/understand-service-accounts/), una cuenta que no está asociada a ninguna persona. Las cuentas de servicio se crean en Atlassian Administration, en Directory y luego Service accounts, y no cuentan para el límite de usuarios de Jira o Confluence. Cada organización puede crear hasta cinco cuentas de servicio gratis; para más hace falta Atlassian Guard.
+
+Para darle un token a una, abre Directory, luego Service accounts, selecciona la cuenta y ve a Create credentials, API token. Ponle nombre, elige un vencimiento de entre 1 y 365 días, selecciona los alcances, revisa y créalo. La [página de tokens para cuentas de servicio](https://support.atlassian.com/user-management/docs/manage-api-tokens-for-service-accounts/) añade tres reglas que conviene conocer:
+
+- Los tokens de cuentas de servicio siempre usan alcances, así que llaman al gateway api.atlassian.com.
+- "Once you create an API token, you can't modify its scopes." Para otros alcances hace falta un token nuevo.
+- Las cuentas de servicio tienen los mismos requisitos de permisos y alcances que las cuentas de usuario, así que dale a la cuenta los roles de espacio que su script necesita.
+
+Los tokens de cuentas de servicio también vencen en 365 días como máximo, pero la regla de los 90 días sin uso no se les aplica, lo que encaja con tareas que se ejecutan pocas veces al año.
+
+## ¿Cómo ven los administradores qué API tokens están por vencer?
+
+Con Atlassian Guard Standard, un administrador de la organización abre Atlassian Administration, luego Insights y luego API token activity. La página de Atlassian sobre [API tokens de usuarios](https://support.atlassian.com/organization-administration/docs/understand-user-api-tokens/) indica que muestra cuántos tokens activos hay, cuándo se crearon, cuándo vencen y cuándo se usó cada uno por última vez, para las cuentas gestionadas de la organización.
+
+Desde la misma pantalla el administrador puede revocar un token o seleccionar varios y revocarlos juntos, y Atlassian ofrece [APIs para listar](https://support.atlassian.com/organization-administration/docs/view-user-api-tokens/) y eliminar tokens, lo que permite automatizar la revisión. Los tokens de cuentas de servicio tienen [su propia vista](https://support.atlassian.com/user-management/docs/understand-service-accounts/): Directory, luego Service accounts, luego más acciones (•••) en la cuenta y View API tokens, con los mismos datos de creación, vencimiento y último uso.
+
+Las organizaciones sin Guard Standard no tienen una vista central: un administrador de la organización puede abrir una cuenta gestionada cada vez (Directory, luego Users, pestaña Security) para ver y revocar sus API tokens, y cada persona ve el vencimiento de sus propios tokens en id.atlassian.com, así que los dueños de las integraciones necesitan un recordatorio para revisarlo. Las alertas a los administradores de la organización antes de que venza un token son una sugerencia abierta en el gestor de incidencias de Atlassian ([ID-8781](https://jira.atlassian.com/browse/ID-8781)), igual que una forma de rotar tokens automáticamente ([ID-8077](https://jira.atlassian.com/browse/ID-8077)). Hasta que llegue alguna de las dos, la fecha de vencimiento tiene que estar en tu propio calendario.
+
+## Cómo rotar un API token de Atlassian sin cortes
+
+Rotar es crear el reemplazo antes de que el token viejo venza, no después de la caída:
+
+1. **Lleva un inventario.** Una línea por integración: el nombre del token, su dueño (una persona o una cuenta de servicio), sus alcances, su fecha de vencimiento y dónde se guarda el secreto. Nombra cada token según lo que lo usa, que también es el consejo de Atlassian.
+2. **Crea el reemplazo con tiempo**, una o dos semanas antes del vencimiento, con los mismos alcances y, si es para una integración, en una cuenta de servicio.
+3. **Cámbialo y pruébalo** con la llamada myself de arriba (o, si es un token con alcances sin read:jira-user, con un endpoint que cubran sus alcances), y deja que la integración complete una ejecución real.
+4. **Revoca el token viejo** en id.atlassian.com, o en las Credentials de la cuenta de servicio. Según la [página de Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/), un token revocado deja de funcionar y se elimina de forma permanente; en cuentas de servicio, la revocación tarda [hasta 10 minutos](https://support.atlassian.com/user-management/docs/manage-api-tokens-for-service-accounts/).
+5. **Pon la próxima fecha de vencimiento en tu calendario** con un recordatorio unas semanas antes, y asegúrate de que toda tarea poco frecuente se ejecute bien al menos una vez cada 90 días.
+
+El fallo que hay que temer es el silencioso, una integración que se detiene y nadie lo nota en una semana. La costumbre de [alertar ante el silencio](/es/blog/integrations-that-survive-api-changes/) detecta un token vencido el mismo día.
+
+## En resumen
+
+Al crear un API token en Jira, elige el vencimiento y los alcances a propósito. Si un token deja de funcionar, mira primero su fecha de vencimiento (como máximo un año después de crearlo) y después la regla de los 90 días sin uso que la documentación de Atlassian describe para los tokens personales desde finales de noviembre de 2026. Revisa las dos fechas en id.atlassian.com, prueba con una llamada myself, pasa las integraciones a tokens con alcances de cuentas de servicio, deja que los administradores con Guard Standard sigan el API token activity y rota el token una o dos semanas antes de la fecha.
