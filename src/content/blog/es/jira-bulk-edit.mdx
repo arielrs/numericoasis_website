@@ -1,0 +1,96 @@
+---
+lang: es
+translationKey: jira-bulk-edit
+title: "Edición masiva en Jira: cómo hacer un bulk edit de muchos elementos de trabajo sin avisar a todos"
+metaTitle: "Edición masiva en Jira: límites y notificaciones"
+description: "Cómo funciona la edición masiva en Jira Cloud: el permiso Make bulk changes, el límite de 1.000 elementos de trabajo, qué se puede y qué no se puede cambiar en una sola operación, cómo desactivar las notificaciones por correo, qué se pierde al mover en masa y una rutina para ejecutar un cambio grande con seguridad."
+metaDescription: "Edición masiva en Jira Cloud: permisos, el límite de 1.000 elementos de trabajo, campos sin bulk edit, cómo desactivar notificaciones y una rutina segura."
+pubDate: 2026-12-09
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-bulk-edit.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con una cuadrícula ordenada de tarjetas claras, un gran rodillo de pintura azul marino pasando por ella, las tarjetas que dejó atrás cambiadas de gris a verde azulado, una pequeña campana dorada quieta junto a la cuadrícula, una tarjeta de checklist naranja suave en una esquina, y una ola verde azulada en la base.'
+draft: false
+---
+*Un cambio masivo puede arreglar mil elementos de trabajo o llenar mil bandejas de entrada. La diferencia está en los pasos antes de Confirm.*
+
+La edición masiva en Jira (el bulk edit) permite cambiar campos, estados, sprints, responsables y más en hasta 1.000 elementos de trabajo en una sola operación, desde una búsqueda, la vista de lista, el backlog o un tablero. También es la forma más rápida de enviar cientos de correos sin querer, o de perder datos al mover elementos. Esta guía explica dónde está el cambio masivo en Jira Cloud, qué permisos necesita, qué se puede y qué no se puede cambiar, cómo mantener las notificaciones en silencio y una rutina para ejecutar un cambio grande con seguridad.
+
+## ¿Cómo se hace una edición masiva en Jira Cloud?
+
+Busca los elementos de trabajo y abre el cambio masivo. En la búsqueda All work, selecciona More actions (•••), luego `Bulk change work items`, marca los elementos de trabajo y elige una operación: editar, hacer una transición, mover, eliminar, u observar y dejar de observar. Define los nuevos valores, decide sobre las notificaciones por correo, revisa el resumen y confirma.
+
+La guía de Atlassian sobre [editar varios elementos de trabajo a la vez](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) recorre cada operación. Los mismos cambios también empiezan desde otros lugares, como muestra su página sobre [editar varios elementos de trabajo](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/):
+
+- **Vista de lista.** Selecciona los elementos con las casillas (Shift selecciona un rango) y haz clic en Edit. La barra lateral de edición masiva ofrece, según el campo, Keep as is, Add new, Find and remove, Replace all y Remove all. Selecciona Next para revisar y luego Confirm.
+- **Backlog y tablero**, en espacios de software. Selecciona los elementos con Ctrl o Command, haz clic derecho o abre More actions (•••) y elige Bulk change. Desde el menú del backlog también puedes [cambiar el Parent](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-once-from-the-backlog/) de los elementos seleccionados, o su Assignee, Priority, Estimate y Labels, hasta 50 elementos de trabajo a la vez en esos cuatro.
+- **Solo el estado.** En la lista, selecciona los elementos de trabajo y elige [Change status](https://support.atlassian.com/jira-software-cloud/docs/change-the-status-of-multiple-issues/).
+
+Un detalle hace de la búsqueda un lugar seguro para trabajar. Según la página de Atlassian sobre [editar elementos de trabajo individuales y múltiples](https://support.atlassian.com/jira-software-cloud/docs/edit-individual-and-multiple-work-items/), la lista de elementos de trabajo se mantiene igual, aunque cambies un elemento de trabajo de modo que deje de cumplir los criterios de la búsqueda original. Un cambio que saca elementos de tu filtro no reordena la lista mientras trabajas.
+
+## Permisos para la edición masiva en Jira y el límite de 1.000 elementos de trabajo
+
+El cambio masivo desde la búsqueda necesita dos tipos de permiso. El primero es el permiso global **Make bulk changes**, que, según la página de Atlassian sobre [permisos globales](https://support.atlassian.com/jira-cloud-administration/docs/what-are-global-permissions-and-what-do-they-do/), permite editar, mover o eliminar varios elementos de trabajo a la vez y llevar varios elementos por un flujo de trabajo de una sola vez, siempre que la persona tenga los permisos de espacio necesarios. Un administrador de Jira lo concede en Configuración, luego Sistema, luego [Global permissions](https://support.atlassian.com/jira-cloud-administration/docs/view-grant-revoke-global-permissions-in-jira/). El segundo es el permiso de espacio de la propia operación: el ejemplo de Atlassian es que mover un grupo de elementos de trabajo necesita Make bulk changes y además el permiso `Move work items`. Las páginas de Atlassian sobre editar desde la vista de lista solo mencionan permisos de espacio, como [`Edit work items` y `Delete work items`](https://support.atlassian.com/jira-software-cloud/docs/manage-multiple-work-items-in-your-list/). La pantalla del esquema de permisos todavía puede mostrar `Move work items`, `Edit work items` y `Delete work items` como `Move Issues`, `Edit Issues` y `Delete Issues`.
+
+Si las ediciones masivas fallan con un error Not Found (404), la [base de conocimientos de Atlassian](https://support.atlassian.com/jira/kb/404-error-when-trying-to-perform-bulk-edits-in-jira-cloud/) señala una causa: el permiso se concedió a un grupo que después se eliminó. Quita el grupo eliminado del permiso y concédelo a un grupo que exista.
+
+Las condiciones por campo explican la mayoría de las preguntas del tipo "por qué no aparece este campo". La [tabla de campos que admiten edición masiva](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/) de Atlassian fija las reglas campo por campo:
+
+- **Assignee** exige que el campo esté visible en todas las configuraciones de campo que usan los elementos, y el permiso de asignar elementos de trabajo en todos ellos.
+- **Due date** exige los permisos de editar y de programar elementos de trabajo, y **Reporter** exige editar y modificar el informador.
+- **Security level** exige que todos los espacios seleccionados usen el mismo esquema de seguridad de elementos de trabajo, y el permiso de definir la seguridad de elementos de trabajo.
+- **Componentes y versiones** exigen que todos los elementos estén en un solo espacio que los tenga.
+- **Campos personalizados** solo aparecen si el campo es global, o está ligado a un tipo de trabajo que comparten todos los elementos seleccionados, o a un espacio al que pertenecen todos.
+
+La página de Atlassian sobre [editar varios elementos de trabajo a la vez](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) resume el límite de tamaño en una línea: solo se pueden editar 1.000 elementos de trabajo a la vez. Para un conjunto mayor, divide el JQL en lotes, por fecha de creación o por espacio, y ejecútalos uno tras otro.
+
+## ¿Qué se puede cambiar de forma masiva?
+
+El cambio masivo ofrece cinco operaciones:
+
+- **`Edit Work items`:** los campos de la tabla de Atlassian, del responsable y la prioridad al sprint y los campos personalizados.
+- **`Transition Work items`:** lleva los elementos por un flujo de trabajo. Los elementos con flujos distintos hacen la transición en grupos que comparten flujo, un grupo cada vez, y tú indicas cualquier valor que la transición exija.
+- **`Move Work items`:** a otro espacio, o a otro tipo de trabajo en el mismo espacio, que es una de las formas de [cambiar el tipo de trabajo](https://support.atlassian.com/jira-software-cloud/docs/change-the-issue-type-for-multiple-issues/) en masa. La [tabla de campos que admiten edición masiva](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/) de Atlassian también incluye Change Work Type en el paso de edición.
+- **`Delete Work items`:** hasta 1.000 de una vez desde la lista, el backlog o el tablero, según la página de Atlassian sobre [eliminar varios elementos de trabajo](https://support.atlassian.com/jira-software-cloud/docs/delete-multiple-issues/).
+- **Observar (Watch) o dejar de observar (Stop watching)** elementos de trabajo.
+
+Dos reglas sorprenden a mucha gente. Para los sprints, la [página de Atlassian sobre el cambio masivo](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) dice que hay que indicar el ID del sprint y que el cambio solo afecta a sprints activos y futuros: los sprints cerrados quedan fuera, así que los sprints cerrados ya registrados en un elemento de trabajo siguen ahí, y no se puede añadir ni quitar un sprint cerrado en masa. Para los elementos de trabajo cerrados, editar en masa necesita un flujo de trabajo que permita editar elementos cerrados. La base de conocimientos de Atlassian añade que los elementos cerrados en la selección [pueden bloquear la opción Edit para todo el conjunto](https://support.atlassian.com/jira/kb/cannot-perform-edit-in-bulk-change-operations/), y que un estado con la propiedad jira.issue.editable en false [oculta los campos personalizados en la edición masiva](https://support.atlassian.com/jira/kb/bulk-edit-option-not-present-for-custom-fields-when-issues-are-in-certain-status/). Lo más sencillo es dejar esos elementos fuera del JQL.
+
+## ¿Qué campos no se pueden editar en masa en Jira?
+
+Atlassian [indica que los siguientes campos del sistema no admiten edición masiva](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/): Attachments, Summary, Description, Environment, Space (usa un movimiento masivo), Resolution (usa una transición masiva) y los campos de control de tiempo Original Estimate, Remaining Estimate y Time Spent. Los tipos de campo personalizado Import Id y Read-only text también quedan fuera. Las pantallas de cambio masivo pueden no coincidir con esa lista: en un sitio de Jira Cloud en diciembre de 2026, el paso de edición ofrecía Change Environment, con un editor para el nuevo valor. Revisa qué campos ofrece tu propio paso de edición y prueba el cambio con dos o tres elementos de trabajo antes.
+
+![Cambio masivo de Jira Cloud, paso de edición: la opción Change Environment con un editor de texto enriquecido para el nuevo valor, entre Change Assignee y Change Due date](../../../assets/blog/screens/jira-bulk-edit-change-environment.webp)
+
+La resolución sorprende a mucha gente porque se fija con una transición, y la transición masiva pide el valor: según la [página de Atlassian](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/), para cerrar varios elementos de trabajo hay que indicar un valor para el campo Resolution, como Done, Fixed o Won't Fix. Editar la resolución directamente en masa es una sugerencia antigua y todavía abierta en el gestor de incidencias de Atlassian ([JRACLOUD-7302](https://jira.atlassian.com/browse/JRACLOUD-7302)). Las estimaciones original y restante son la excepción fuera de esas pantallas: Atlassian cerró [JRACLOUD-5034](https://jira.atlassian.com/browse/JRACLOUD-5034) como resuelto, y la nota del ticket dice que se pueden editar en masa desde el backlog, la vista de lista y la API REST de operaciones masivas, aunque no en las pantallas de cambio masivo. La corrección cubre solo esas dos estimaciones, no Time Spent.
+
+## ¿Cómo se desactivan las notificaciones de un cambio masivo en Jira?
+
+Desmarca la opción Send mail for this update en el paso en que defines los nuevos valores. [Según Atlassian](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/), la opción evita una sobrecarga de notificaciones para todos los que trabajan en los elementos editados, y las notificaciones, si se envían, probablemente lleguen a quien observe algún elemento afectado. La opción solo aparece cuando está disponible para ti. Si no aparece, el motivo probable es tu rol (mira los espacios de servicio más abajo), y una sugerencia abierta desde hace mucho tiempo ([JRACLOUD-10962](https://jira.atlassian.com/browse/JRACLOUD-10962)) pide que más roles puedan usar la opción sin correo.
+
+La excepción principal está en los espacios de servicio. La página de Atlassian dice: "By default, service agents (users who have the service project team role but not a project admin or Jira admin role) can bulk edit, but can't disable notifications." En un espacio de servicio, pide a un administrador del espacio o de Jira que ejecute un cambio grande.
+
+Los espacios de servicio también tienen un error conocido ([JRACLOUD-95788](https://jira.atlassian.com/browse/JRACLOUD-95788)): un comentario público añadido con una edición masiva notifica a los clientes aunque Send mail for this update esté desmarcado. La solución alternativa de Atlassian es desactivar la notificación de cliente Public Comment Added, en la configuración del espacio de servicio en Notifications y luego Customer notifications, antes de ejecutar la actualización. Después, vuelve a activarla.
+
+## Mover elementos de trabajo en masa: qué se puede perder
+
+Un movimiento masivo pide un espacio y un tipo de trabajo de destino, y después un mapeo de estados y valores de campos. El [aviso de Atlassian](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) es breve: al mover elementos de trabajo en masa, se pueden perder algunos datos. El caso documentado es entre tipos de espacio: la información de componentes y versiones de los elementos de trabajo no se conserva cuando mueves elementos de trabajo de espacios gestionados por la empresa a espacios gestionados por el equipo, y una vez movidos los elementos de trabajo, esa información se elimina de forma permanente. Si estás comparando los dos tipos, la guía sobre [espacios gestionados por el equipo y por la empresa](/es/blog/team-managed-vs-company-managed-spaces/) explica las diferencias.
+
+Tres detalles más de la misma página:
+
+- Si los elementos de trabajo tienen subtareas, las subtareas también tienen que moverse al destino.
+- Mapea los estados a categorías de estado parecidas, para que el equipo del espacio de destino no pierda de vista el trabajo en curso.
+- La opción Retain solo conserva el valor de un campo cuando los campos coinciden: tienen que ser del mismo tipo de campo personalizado y tener el mismo nombre.
+
+## Una rutina segura para un cambio masivo grande
+
+1. **Arma el conjunto exacto con JQL** y guárdalo como filtro. Las [consultas JQL para administradores de Jira](/es/blog/jira-jql-queries-for-administrators/) son un buen punto de partida y, como explica esa guía, statusCategory hace que una consulta funcione en espacios con nombres de estado distintos.
+2. **Revisa el número.** Si pasa de 1.000, divide la consulta en lotes. Deja fuera los elementos cerrados, salvo que el flujo permita editarlos.
+3. **Exporta antes.** En More actions (•••), elige Export y luego Export Excel CSV (all fields), y guarda el archivo como registro de cada valor antes del cambio. La página de Atlassian sobre [exportar resultados de búsqueda](https://support.atlassian.com/jira-software-cloud/docs/export-search-results/) recomienda ver los resultados con los iconos Open in Microsoft Excel u Open in Google Sheets en lugar de subir el CSV a esas apps, porque el archivo puede ejecutar macros.
+4. **Prueba con dos o tres elementos de trabajo** con las notificaciones desactivadas y revisa el resultado en los propios elementos.
+5. **Ejecuta el cambio completo.** Desmarca Send mail for this update (y, si vas a añadir un comentario público en un espacio de servicio, desactiva antes la notificación de cliente Public Comment Added), lee la pantalla de confirmación, selecciona Confirm y, al terminar, Acknowledge.
+6. **Vuelve a ejecutar el JQL** y compáralo con la exportación.
+
+## En resumen
+
+La edición masiva en Jira desde la búsqueda necesita el permiso global Make bulk changes más el permiso de espacio de la operación, y admite hasta 1.000 elementos de trabajo a la vez. Edita la mayoría de los campos, pero no el resumen, la descripción, los adjuntos, la resolución ni el control de tiempo; las estimaciones original y restante se pueden editar en masa desde el backlog o la vista de lista. La resolución cambia con una transición masiva. Desmarca Send mail for this update para mantener las bandejas en silencio (en espacios de servicio, cuidado con los comentarios públicos), revisa qué descarta un movimiento entre tipos de espacio y exporta el conjunto antes de confirmar.

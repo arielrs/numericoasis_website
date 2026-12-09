@@ -1,0 +1,96 @@
+---
+lang: en
+translationKey: jira-bulk-edit
+title: "Jira bulk edit: change many work items at once without notifying everyone"
+metaTitle: "Jira bulk edit: limits, permissions, notifications"
+description: "How Jira bulk edit works in Jira Cloud: the Make bulk changes permission, the 1,000 work item limit, what you can and cannot change in one operation, how to turn off email notifications, what a bulk move loses, and a routine that makes a large change safe to run."
+metaDescription: "Jira bulk edit in Jira Cloud: permissions, the 1,000 work item limit, fields you can't bulk edit, turning off notifications, and a safe routine for big changes."
+pubDate: 2026-12-09
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-bulk-edit.jpg
+heroImageAlt: 'Flat illustration: a cream background with a neat grid of pale cards, a large navy paint roller rolling across it, the cards behind it turned from grey to teal, a small gold bell sitting still beside the grid, a soft orange checklist card in one corner, and a teal wave along the bottom.'
+draft: false
+---
+*One bulk change can fix a thousand work items or fill a thousand inboxes. The difference is in the steps before Confirm.*
+
+Jira bulk edit lets you change fields, statuses, sprints, assignees and more on up to 1,000 work items in one operation, from a search, the list view, the backlog or a board. It is also the quickest way to send hundreds of emails by accident, or to lose data in a move. This guide covers where bulk change lives in Jira Cloud, the permissions it needs, what can and cannot be changed, how to keep notifications quiet, and a routine for running a large change safely.
+
+## How do you bulk edit in Jira Cloud?
+
+Search for the work items, then open bulk change. In the All work search, select More actions (•••), then Bulk change work items, tick the work items you want, and choose an operation: edit, transition, move, delete, or watch and stop watching. Set the new values, decide on email notifications, review the summary and confirm.
+
+Atlassian's guide to [editing multiple work items at the same time](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) walks through each operation. The same changes start from other places too, as its page on [editing multiple work items](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/) shows:
+
+- **List view.** Select work items with the checkboxes (Shift selects a range), then Edit. The bulk edit sidebar offers, depending on the field, Keep as is, Add new, Find and remove, Replace all and Remove all. Select Next to review, then Confirm.
+- **Backlog and board**, in software spaces. Select work items with Ctrl or Command, right-click or open More actions (•••), then Bulk change. From the backlog's menu you can also [change the Parent](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-once-from-the-backlog/) of the selected work items, or their Assignee, Priority, Estimate and Labels, up to 50 work items at a time for those four.
+- **Status only.** In the list, select the work items and choose [Change status](https://support.atlassian.com/jira-software-cloud/docs/change-the-status-of-multiple-issues/).
+
+One detail makes the search a safe place to work. Atlassian's page on [editing individual and multiple work items](https://support.atlassian.com/jira-software-cloud/docs/edit-individual-and-multiple-work-items/) says: "The list of work items will remain constant, even if you change a work item so that it doesn't meet the original search criteria." A change that removes work items from your filter does not shuffle the list under you.
+
+## Jira bulk edit permissions and the 1,000 work item limit
+
+Bulk change from search needs two kinds of permission. The first is the global **Make bulk changes** permission, which Atlassian's page on [global permissions](https://support.atlassian.com/jira-cloud-administration/docs/what-are-global-permissions-and-what-do-they-do/) describes as letting people "edit, move, or delete multiple work items at the same time" and "transition multiple work items at one time through a workflow", provided they have the necessary space permissions. A Jira admin grants it under Settings, then System, then [Global permissions](https://support.atlassian.com/jira-cloud-administration/docs/view-grant-revoke-global-permissions-in-jira/). The second is the space permission for the operation itself: Atlassian's example is that moving a group of work items needs both Make bulk changes and the Move work items permission. Atlassian's pages on editing from the list view mention only space permissions, such as [Edit work items and Delete work items](https://support.atlassian.com/jira-software-cloud/docs/manage-multiple-work-items-in-your-list/). The permission scheme screen can still show Move work items, Edit work items and Delete work items as Move Issues, Edit Issues and Delete Issues.
+
+If bulk edits fail with a Not Found (404) error, Atlassian's [knowledge base](https://support.atlassian.com/jira/kb/404-error-when-trying-to-perform-bulk-edits-in-jira-cloud/) names one cause: the permission was granted to a group that has since been deleted. Remove the deleted group from the permission and grant it to an existing one.
+
+Field conditions explain most "why is this field missing" questions. Atlassian's [table of fields that can be bulk edited](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/) sets the rules per field:
+
+- **Assignee** needs the field to be visible in every field configuration the work items use, and the assign work item permission on all of them.
+- **Due date** needs the edit and schedule work item permissions, and **Reporter** needs edit and modify reporter.
+- **Security level** needs every selected space on the same work item security scheme, and the set work item security permission.
+- **Components and versions** need all work items in one space that has them.
+- **Custom fields** appear only if the field is global, or tied to a work type that all the selected work items share, or tied to a space they all belong to.
+
+Atlassian's page on [editing multiple work items at the same time](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) states the size limit in one line: "You can only edit 1000 work items at once." For a larger set, split the JQL into batches, by created date or by space, and run them one after another.
+
+## What can you change in bulk?
+
+Bulk change offers five operations:
+
+- **Edit work items:** the fields in Atlassian's table, from assignee and priority to sprint and custom fields.
+- **Transition work items:** move them through a workflow. Work items with different workflows transition in groups that share a workflow, one group at a time, and you supply any value the transition requires.
+- **Move work items:** to another space, or to another work type in the same space, which is one way to [change the work type](https://support.atlassian.com/jira-software-cloud/docs/change-the-issue-type-for-multiple-issues/) in bulk. Atlassian's [table of fields that can be bulk edited](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/) also lists Change Work Type in the edit step.
+- **Delete work items:** up to 1,000 at once from the list, backlog or board, according to Atlassian's page on [deleting multiple work items](https://support.atlassian.com/jira-software-cloud/docs/delete-multiple-issues/).
+- **Watch or stop watching** work items.
+
+Two rules catch people out. For sprints, [Atlassian's bulk change page](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) says "You need to specify the sprint ID", and that the change "only affects active and future sprints": closed sprints are not included, so the closed sprints already recorded on a work item stay there, and you can't add or remove a closed sprint in bulk. For closed work items, editing in bulk needs a workflow that allows editing closed work items. Atlassian's knowledge base adds that closed work items in the selection [can block the Edit option for the whole set](https://support.atlassian.com/jira/kb/cannot-perform-edit-in-bulk-change-operations/), and that a status whose jira.issue.editable property is set to false [hides custom fields from bulk edit](https://support.atlassian.com/jira/kb/bulk-edit-option-not-present-for-custom-fields-when-issues-are-in-certain-status/). The simplest fix is to leave those work items out of the JQL.
+
+## Which fields can't you bulk edit in Jira?
+
+Atlassian [lists these system fields as unavailable for bulk editing](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/): Attachments, Summary, Description, Environment, Space (use a bulk move instead), Resolution (use a bulk transition) and the time tracking fields Original Estimate, Remaining Estimate and Time Spent. The custom field types Import Id and Read-only text are excluded as well. The bulk change screens can differ from that list: on a Jira Cloud site in December 2026, the edit step offered Change Environment, with an editor for the new value. Check which fields your own edit step offers, and test the change on two or three work items first.
+
+![Jira Cloud bulk change, edit step: the Change Environment option with a rich text editor for the new value, between Change Assignee and Change Due date](../../../assets/blog/screens/jira-bulk-edit-change-environment.webp)
+
+Resolution catches people out because it is set through a transition, and the bulk transition asks for it: in [Atlassian's words](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/), "to close multiple work items, you will need to provide a value for the Resolution field, such as Done, Fixed, or Won't Fix." Editing the resolution directly in bulk is a long-standing open suggestion on Atlassian's tracker ([JRACLOUD-7302](https://jira.atlassian.com/browse/JRACLOUD-7302)). Original and remaining estimates are the exception outside those screens: Atlassian closed [JRACLOUD-5034](https://jira.atlassian.com/browse/JRACLOUD-5034) as fixed, and its note says they can be bulk edited from the backlog, the list view and the bulk operations REST API, though not in the bulk change screens. The fix covers those two estimates only, not Time Spent.
+
+## How do you turn off notifications for a Jira bulk change?
+
+Clear the Send mail for this update option on the step where you set the new values. [Atlassian says](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) the choice avoids "notification overload for everyone working on the work items being edited", and warns that "Notifications, if sent, will likely go to anyone watching an affected work item." The option appears only where it is available to you. If it is missing, the likely reason is your role (see service spaces below), and a long-open suggestion ([JRACLOUD-10962](https://jira.atlassian.com/browse/JRACLOUD-10962)) asks to let more roles use the no-email option.
+
+The main exception is in service spaces. Atlassian's page states: "By default, service agents (users who have the service project team role but not a project admin or Jira admin role) can bulk edit, but can't disable notifications." In a service space, ask a space admin or Jira admin to run a large change.
+
+Service spaces also have a known bug ([JRACLOUD-95788](https://jira.atlassian.com/browse/JRACLOUD-95788)): a public comment added through a bulk Edit notifies customers even when Send mail for this update is unchecked. Atlassian's workaround is to turn off the customer notification Public Comment Added, in the service space's settings under Notifications, then Customer notifications, before you run the update. Turn it back on afterwards.
+
+## Moving work items in bulk: what can be lost
+
+A bulk move asks for a destination space and work type, then for a status mapping and field values. [Atlassian's warning](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/) is short: "While bulk moving work items, some data may be lost." The documented case is between space types: "Work item component and version Information isn't retained when you move work items from company-managed to team-managed projects. Once you move the work items, this information is permanently removed." If you are weighing the two types, the guide to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) covers the differences.
+
+Three more details from the same page:
+
+- If the work items have sub-tasks, the sub-tasks have to move to the destination as well.
+- Map statuses to similar status categories, so the team in the destination space does not lose track of work in progress.
+- Choosing Retain keeps a field's value only when the fields match: "the fields need to be of the same custom field type and they need to be named the same."
+
+## A safe routine for a large bulk change
+
+1. **Build the exact set with JQL** and save it as a filter. The [JQL queries for Jira admins](/blog/jira-jql-queries-for-administrators/) are a good starting point, and as that guide explains, statusCategory keeps a query working across spaces with different status names.
+2. **Check the count.** Over 1,000, split the query into batches. Leave out closed work items unless the workflow lets you edit them.
+3. **Export first.** From More actions (•••), choose Export, then Export Excel CSV (all fields), and keep the file as a record of every value before the change. Atlassian's page on [exporting search results](https://support.atlassian.com/jira-software-cloud/docs/export-search-results/) recommends viewing results with the Open in Microsoft Excel or Open in Google Sheets icons rather than uploading the CSV into those apps, because the file may execute macros.
+4. **Try it on two or three work items** with notifications off, and check the result on the work items themselves.
+5. **Run the full change.** Clear Send mail for this update (and, if you add a public comment in a service space, turn off the Public Comment Added customer notification first), read the confirmation screen, select Confirm, and Acknowledge when it finishes.
+6. **Run the JQL again** and compare with the export.
+
+## The short version
+
+Jira bulk change from search needs the Make bulk changes global permission plus the space permission for the operation, and handles up to 1,000 work items at a time. It edits most fields, but not summary, description, attachments, resolution or time tracking; original and remaining estimates can be bulk edited from the backlog or list view instead. Resolution changes through a bulk transition. Clear Send mail for this update to keep inboxes quiet (in service spaces, mind public comments), watch what a move between space types drops, and export the set before you confirm.
