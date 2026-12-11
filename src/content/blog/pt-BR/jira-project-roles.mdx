@@ -1,0 +1,101 @@
+---
+lang: pt-BR
+translationKey: jira-project-roles
+title: "Papéis do projeto no Jira: como funcionam as funções de espaço e por que usá-las no lugar de grupos"
+metaTitle: "Papéis do projeto no Jira: funções vs grupos"
+description: "Os papéis do projeto no Jira, que a Atlassian chama em português de funções de espaço (antes funções de projeto), deixam um esquema de permissões servir a muitos espaços enquanto cada espaço escolhe as próprias pessoas. O que são, como diferem dos grupos, quais vêm com o Jira, como adicionar pessoas, como usá-las no esquema de permissões e como criar uma nova."
+metaDescription: "Papéis do projeto no Jira (funções de espaço): funções vs grupos, as que vêm com o Jira, como adicionar pessoas, usá-las em esquemas e criar novas."
+pubDate: 2026-12-11
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-project-roles.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com um cabideiro azul-marinho segurando três chapéus, verde-azulado, laranja suave e dourado, três cadeiras azul-marinho iguais enfileiradas ao lado, e uma onda verde-azulada na base.'
+draft: false
+---
+*O esquema de permissões decide o que uma função pode fazer. Cada espaço decide quem está na função. Manter essas duas tarefas separadas é o que faz as funções valerem a pena.*
+
+Papéis do projeto no Jira, que a Atlassian chama em português de [funções de espaço (antes funções de projeto)](https://www.atlassian.com/br/software/jira/guides/permissions/overview) e em inglês de space roles, são vagas com nome, como Administrators, que recebem permissões num esquema e que cada espaço preenche com as próprias pessoas. Assim, um esquema serve a muitos espaços, e os admins de cada espaço decidem quem ocupa cada função sem pedir nada ao administrador do Jira. A Atlassian chama a troca de projetos por espaços de ["purely a terminology change"](https://community.atlassian.com/forums/discussion/3034977/evolving-jira-terminology-projects-will-soon-be-spaces), então as respostas antigas sobre funções de projeto continuam valendo.
+
+## O que são os papéis do projeto no Jira?
+
+As funções de espaço ligam usuários, grupos e agentes a uma responsabilidade num espaço, como administrá-lo ou cuidar das sprints. Em espaços gerenciados pela empresa, o administrador do Jira define as funções e concede permissões a elas num esquema; os admins de espaço decidem quem ocupa cada função no próprio espaço. Como os membros são definidos espaço por espaço, um esquema dá acesso a pessoas diferentes em espaços diferentes.
+
+Nas palavras da Atlassian, "Membership in a space role is assigned on a space-by-space basis. This allows Jira admins to use the same permission schemes or workflow configurations across multiple spaces, while giving space admins the flexibility to manage who has access to their space" ([como usar funções de espaço](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/)).
+
+As funções vão além das permissões. A mesma página lista cinco usos: conceder permissões em esquemas de permissão, montar esquemas de notificação por e-mail, montar níveis de segurança de itens de trabalho, acionar condições de fluxo de trabalho e dar acesso a filtros e dashboards. Um limite logo de saída: segundo a mesma página, esquemas de permissão de espaço, funções de espaço e esquemas de segurança de itens de trabalho não estão disponíveis em sites do Jira no plano Free.
+
+## Funções de espaço vs grupos: quem decide quem entra?
+
+A diferença está em quem controla a lista. Os grupos são gerenciados pelos admins da organização no Atlassian Administration e valem igual em todos os espaços. Os membros de uma função são escolhidos dentro de cada espaço pelos admins dele. Conceda uma permissão a um grupo num esquema compartilhado e todos os membros do grupo a recebem em todos os espaços que usam o esquema.
+
+A página da Atlassian sobre [concessão de permissões](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/) diz isso diretamente: "Group - these groups are managed by your Organization admin." O [guia de configuração do espaço](https://support.atlassian.com/jira-cloud-administration/docs/configure-a-space/) acrescenta que dá para conceder acesso "to specific users, or groups, or roles (note that roles are often the easiest to manage)."
+
+O exemplo da própria Atlassian mostra o porquê. Um administrador do Jira quer que só uma pessoa gerencie sprints num espaço que divide o esquema com outros. Se ela for citada no esquema, poderá gerenciar sprints em todos os espaços daquele esquema; a alternativa é um esquema separado por espaço. Nos dois casos, toda mudança futura depende do administrador do Jira. Com uma função chamada Lead Developer que recebe a Manage sprints, cada admin de espaço indica o próprio lead developer, e a permissão vale "but only in that space" ([como usar funções de espaço](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/)).
+
+Os grupos continuam tendo seu lugar. Permissões globais, como a Administer Jira, valem para o site inteiro e são concedidas a grupos ou usuários em Configurações, depois Sistema, depois Permissões globais ([permissões globais](https://support.atlassian.com/jira-cloud-administration/docs/view-grant-revoke-global-permissions-in-jira/)). E as duas coisas se combinam: o admin de espaço pode colocar um grupo inteiro numa função do seu espaço, como o [guia para adicionar pessoas](https://support.atlassian.com/jira-software-cloud/docs/add-users-to-space-roles-in-your-space/) da Atlassian aponta para a função Administrators.
+
+## Quais funções de espaço vêm com o Jira?
+
+Depende do tipo de espaço. Espaços gerenciados pela equipe vêm com três funções, Administrator, Member e Viewer, que existem dentro de cada espaço. Espaços gerenciados pela empresa usam funções definidas uma vez para o site inteiro, entre elas Administrators e uma função própria que permite a apps e integrações agir num espaço. O Jira Service Management acrescenta Service Desk Team e Service Desk Customers.
+
+**Espaços gerenciados pela equipe.** O [guia de acesso desses espaços](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/) descreve as três padrão. Quem tem a função Administrator "can do most things, like update settings and add other admins to the space"; os membros "can create work items, edit them, comment on them, move them into different statuses"; os viewers "can search and view work items in your space, but not much else". O nível de acesso também distribui funções: num espaço Aberto todos do site recebem a função Member, num espaço Limitado todos recebem a função Viewer, e num espaço Privado só os administradores do Jira e as pessoas que você adicionar têm função. Não dá para editar nem excluir as funções padrão, mas dá para duplicá-las como ponto de partida para as suas.
+
+**Espaços gerenciados pela empresa.** Aqui as funções formam uma lista do site inteiro que os administradores do Jira mantêm em Configurações, depois Sistema, depois Funções de espaço ([criar uma função de espaço](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-space-role/)). Uma delas merece cuidado: para que os usuários possam "perform actions in Jira from apps or integrations (like Slack)", a Atlassian orienta adicionar a função de espaço dedicada a apps ao esquema de permissões correspondente. O nome exato da função está na página [como usar funções de espaço](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/) da Atlassian, em "Grant permissions to apps and integrations". Mantenha essa função nos esquemas em que apps precisam agir.
+
+**Espaços do Jira Service Management.** A Atlassian lista três [funções pré-configuradas](https://support.atlassian.com/jira-service-management-cloud/docs/what-users-and-roles-are-there-in-jira-service-management/): Administrators, que montam e mantêm o espaço; Service Desk Team, os agentes que trabalham nas solicitações; e Service Desk Customers, quem abre solicitações pelo portal, por e-mail ou pelo widget.
+
+**Convidados.** As listas de funções dos espaços gerenciados pela equipe e pela empresa também podem incluir Guest - Collaborator, uma função do sistema que, segundo a própria tela, só permite acessar um espaço atribuído. A página da Atlassian sobre [acesso de convidados (guest access) no Jira](https://support.atlassian.com/jira-cloud-administration/docs/invite-guests-to-jira/) explica para que serve: convidar colaboradores externos para um único espaço do Jira, como convidados, com permissões limitadas.
+
+## Como adicionar pessoas a uma função de projeto no Jira?
+
+Abra as configurações do espaço, vá em Pessoas num espaço gerenciado pela empresa ou Acesso num espaço gerenciado pela equipe, selecione Adicionar pessoas, escolha a pessoa e a função e selecione Adicionar. É preciso ser admin de espaço. Os mesmos passos adicionam um grupo ou um agente de IA com conta própria, e valem também para a função Administrators.
+
+Os passos, do [guia da Atlassian para adicionar pessoas a funções](https://support.atlassian.com/jira-software-cloud/docs/add-users-to-space-roles-in-your-space/):
+
+1. Ao lado do nome do espaço na barra lateral, selecione Mais ações e depois Configurações do espaço.
+2. Selecione Pessoas num espaço gerenciado pela empresa, ou Acesso num espaço gerenciado pela equipe.
+3. Selecione Adicionar pessoas (ou Adicionar agentes, para um agente).
+4. Informe nomes ou endereços de e-mail e escolha a função de espaço.
+5. Selecione Adicionar.
+
+Se alguém precisa de um acesso mais restrito do que qualquer função existente, por exemplo para que só veja os itens de trabalho atribuídos a essa pessoa, a mesma página orienta pedir ao administrador que crie uma nova função de espaço. Para um colaborador de fora, peça ao admin que o adicione como convidado (guest).
+
+## Como usar funções no esquema de permissões?
+
+O administrador do Jira abre o esquema de permissões, seleciona Atualizar ao lado de uma permissão, escolhe Funções de espaço como destinatário, escolhe a função e salva. A partir daí, quem o admin de espaço colocar nessa função tem a permissão só naquele espaço. Conceder permissões num esquema exige a permissão Administer Jira.
+
+O caminho, do [guia de concessão de permissões](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/) da Atlassian:
+
+1. Selecione Configurações, depois Itens de trabalho.
+2. Em Atributos de itens de trabalho, selecione Esquemas de permissão (fica no fim da lista).
+3. Selecione o nome do esquema, ou Permissões na coluna de ações.
+4. Encontre a permissão e selecione Atualizar.
+5. Escolha Funções de espaço, selecione a função e depois Atualizar.
+
+Dois cuidados. O destinatário Space lead "is not the same as the Administer spaces permission" ([concessão de permissões](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/)), então ser líder do espaço não dá nada além do que o esquema concede a esse destinatário. E um esquema compartilhado por muitos espaços leva cada concessão a todos eles, então um usuário ou grupo citado nele alcança todos os espaços do esquema. Quem deve ser admin de espaço, para começar, está em [administrador do projeto vs administrador do Jira](/pt-BR/blog/jira-project-admin-vs-jira-admin/).
+
+## Como criar uma nova função de espaço?
+
+Para espaços gerenciados pela empresa, o administrador do Jira vai em Configurações, depois Sistema, depois Funções de espaço, informa nome e descrição em Add Space roles e salva. Uma função nova não concede permissão nenhuma até que um esquema de permissões a use. Num espaço gerenciado pela equipe, o admin de espaço cria a função em Acesso, depois Gerenciar funções, e escolhe as permissões ali.
+
+Para espaços gerenciados pela empresa, os [passos da Atlassian](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-space-role/) terminam com: "Once created, include it in your permission scheme." A mesma tela tem mais duas ferramentas:
+
+- **Manage Default Members** adiciona usuários ou grupos a uma função automaticamente, e a Atlassian avisa que isso "only adds users to a role in new spaces", não nos existentes.
+- **View Usage** mostra, segundo a Atlassian, os esquemas de permissão, os esquemas de notificação por e-mail, os níveis de segurança de itens de trabalho e as condições de fluxo de trabalho que usam essa função de espaço ([uso das funções de espaço](https://support.atlassian.com/jira-cloud-administration/docs/view-space-role-usage/)). Confira antes de renomear ou aposentar uma função.
+
+Para espaços gerenciados pela equipe, o [guia de acesso desses espaços](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/) traz os passos: Configurações do espaço, depois Acesso, depois Gerenciar funções, depois Criar função; dê nome e descrição, selecione as permissões e selecione Criar. Essas funções pertencem só àquele espaço.
+
+## O que dá errado com os papéis do projeto no Jira?
+
+Vale procurar quatro erros: membros padrão que entram em silêncio em todo espaço novo gerenciado pela empresa, nomes e grupos colocados direto em esquemas compartilhados, membros de funções sem acesso ao próprio Jira, e planos Free, em que funções não podem ser atribuídas. Cada um se confere rápido.
+
+- **Membros padrão.** A [base de conhecimento](https://support.atlassian.com/jira/kb/users-automatically-granted-project-roles-when-project-is-created-in-jira/) da Atlassian explica que, se um grupo está na lista de membros padrão de uma função, "all users in that group will automatically gain access the moment a project is created." Revise a lista em Funções de espaço, depois Manage Default Members.
+- **Nomes em esquemas compartilhados.** Troque usuários e grupos avulsos nos esquemas compartilhados por funções, como no exemplo do Lead Developer acima.
+- **Funções sem acesso ao Jira.** Em espaços gerenciados pela equipe, algumas permissões de função exigem acesso ao app Jira, e a Atlassian lembra que "Only your site admin can grant individuals app access to Jira" ([acesso em espaços da equipe](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/)).
+- **Planos Free.** Sites Free não conseguem atribuir funções de espaço, e esquemas e funções trazidos de um plano pago são preservados, mas não podem ser editados ([limites do plano Free](https://support.atlassian.com/jira-cloud-administration/docs/permissions-limitations-in-free-jira-sites/)).
+
+Mudanças em funções deixam rastro: o log de auditoria do Jira "records when users are added to or removed from projects, groups, or roles" ([auditoria no Jira](https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications/)), mas lê-lo exige a permissão Administer Jira, como explica o guia [onde fica o log de auditoria do Jira](/pt-BR/blog/jira-audit-log/).
+
+## Em resumo
+
+Use grupos para dizer quem faz parte da organização e funções para dizer quem faz o quê em cada espaço. Nos esquemas, conceda permissões a funções, não a pessoas ou grupos, e deixe os admins de espaço preencherem as funções em Pessoas ou Acesso, nas configurações do espaço. Confira os membros padrão e o uso de uma função antes de mudá-la, e audite o resultado com os passos da [auditoria de permissões do Jira](/pt-BR/blog/jira-cloud-permission-audit/).

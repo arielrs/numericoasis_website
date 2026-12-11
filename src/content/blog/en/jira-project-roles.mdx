@@ -1,0 +1,101 @@
+---
+lang: en
+translationKey: jira-project-roles
+title: "Jira project roles explained: space roles vs groups in permission schemes"
+metaTitle: "Jira project roles: space roles vs groups"
+description: "Jira project roles, now called space roles, let one permission scheme serve many spaces while each space picks its own people. What roles are, how they differ from groups, which roles come with Jira, how to add people to a role, how to use roles in a permission scheme, and how to create a new one."
+metaDescription: "Jira project roles (space roles) explained: roles vs groups, the roles Jira ships with, adding people, using roles in permission schemes, creating new ones."
+pubDate: 2026-12-11
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-project-roles.jpg
+heroImageAlt: 'Flat illustration: a cream background with a navy coat rack holding three hats in teal, soft orange and gold, three identical navy chairs standing in a row beside it, and a teal wave along the bottom.'
+draft: false
+---
+*A permission scheme decides what a role may do. Each space decides who is in the role. Keeping those two jobs apart is what makes roles worth using.*
+
+Jira project roles, called space roles since Jira Cloud renamed projects to spaces, are named slots such as Administrators that a permission scheme grants permissions to, and that each space fills with its own people. One scheme can then serve many spaces, and the admins of each space decide who sits in each role without asking a Jira admin. Atlassian calls the rename ["purely a terminology change"](https://community.atlassian.com/forums/discussion/3034977/evolving-jira-terminology-projects-will-soon-be-spaces), so older answers about project roles still apply.
+
+## What are Jira project roles?
+
+Space roles associate users, groups and agents with a function in a space, such as administering it or managing its sprints. In company-managed spaces, a Jira admin defines the roles and grants them permissions in a scheme; space admins decide who fills each role in their own space. Because membership is set space by space, one scheme gives different people access in different spaces.
+
+In Atlassian's words, "Membership in a space role is assigned on a space-by-space basis. This allows Jira admins to use the same permission schemes or workflow configurations across multiple spaces, while giving space admins the flexibility to manage who has access to their space" ([how to use space roles](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/)).
+
+Roles reach further than permissions. The same page lists five uses: granting permissions in permission schemes, setting up email notification schemes, setting up work item security levels, triggering workflow conditions, and granting access to filters and dashboards. One limit up front: "Space permission schemes, space roles, and work item security schemes aren't available on Free Jira sites."
+
+## Space roles vs groups: who decides membership?
+
+The difference is who controls the list. Groups are managed by organization admins in Atlassian Administration and mean the same thing in every space. Role members are chosen inside each space by its space admins. Grant a permission to a group in a shared scheme, and every member of that group gets it in every space using the scheme.
+
+Atlassian's page on [granting permissions](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/) says it directly: "Group - these groups are managed by your Organization admin." Its [space configuration guide](https://support.atlassian.com/jira-cloud-administration/docs/configure-a-space/) adds that you can grant access "to specific users, or groups, or roles (note that roles are often the easiest to manage)."
+
+The example Atlassian uses makes the case. A Jira admin wants only one person to manage sprints in a space that shares its scheme with others. Named in the scheme, that person can manage sprints in every space on the scheme; the alternative is a separate scheme per space. Either way, every later change needs a Jira admin. With a role called Lead Developer granted Manage sprints, each space admin nominates their own lead developer, and the permission applies "but only in that space" ([how to use space roles](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/)).
+
+Groups still have their place. Global permissions, such as Administer Jira, apply to the whole site and are granted to groups or users from Settings, then System, then Global permissions ([global permissions](https://support.atlassian.com/jira-cloud-administration/docs/view-grant-revoke-global-permissions-in-jira/)). And the two combine: a space admin can add a whole group to a role in their space, as Atlassian's [guide to adding people](https://support.atlassian.com/jira-software-cloud/docs/add-users-to-space-roles-in-your-space/) notes for the Administrators role.
+
+## Which space roles come with Jira?
+
+It depends on the space type. Team-managed spaces come with three roles, Administrator, Member and Viewer, that live in each space. Company-managed spaces use roles defined once for the whole site, including Administrators and a dedicated role that lets apps and integrations act in a space. Jira Service Management adds Service Desk Team and Service Desk Customers.
+
+**Team-managed spaces.** Atlassian's [team-managed access guide](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/) describes the three defaults. People in the Administrator role "can do most things, like update settings and add other admins to the space"; members "can create work items, edit them, comment on them, move them into different statuses"; viewers "can search and view work items in your space, but not much else". The access level hands out roles too: in an Open space everyone on the site gets the Member role, in a Limited space everyone gets the Viewer role, and in a Private space only Jira admins and the people you add have a role. You cannot edit or delete the default roles, but you can duplicate them as a starting point for your own.
+
+**Company-managed spaces.** Roles here are a site-wide list that Jira admins manage under Settings, then System, then Space roles ([create a new space role](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-space-role/)). One of them deserves care: to let users "perform actions in Jira from apps or integrations (like Slack)", Atlassian says to add its dedicated apps space role to the relevant permission scheme. The role's exact name is on Atlassian's [how to use space roles](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/) page, under "Grant permissions to apps and integrations". Keep that role in schemes where apps need to act.
+
+**Jira Service Management spaces.** Atlassian lists three [preconfigured roles](https://support.atlassian.com/jira-service-management-cloud/docs/what-users-and-roles-are-there-in-jira-service-management/): Administrators, who set up and maintain the space; Service Desk Team, the agents who work on requests; and Service Desk Customers, the people who raise requests through the portal, email or widget.
+
+**Guests.** The role lists of team-managed and company-managed spaces can also include Guest - Collaborator, a system role that, in the screen's words, can "only access one assigned space". Atlassian's page on [guest access in Jira](https://support.atlassian.com/jira-cloud-administration/docs/invite-guests-to-jira/) explains the purpose: "Use guest access to invite external collaborators to a single Jira space as a guest with limited permissions."
+
+## How do you add people to a project role in Jira?
+
+Open the space's settings, go to People in a company-managed space or Access in a team-managed one, select Add people, pick the person and the role, and select Add. You need to be a space admin. The same steps add a group or an AI agent with its own account, and they work for the Administrators role too.
+
+The steps, from Atlassian's [guide to adding people to roles](https://support.atlassian.com/jira-software-cloud/docs/add-users-to-space-roles-in-your-space/):
+
+1. Next to the name of your space in the sidebar, select More actions, then Space settings.
+2. Select People in a company-managed space, or Access in a team-managed space.
+3. Select Add people (or Add agents for an agent).
+4. Add names or email addresses, then choose the space role.
+5. Select Add.
+
+If someone needs narrower access than any existing role gives, "so they can only view work items they're assigned to, for example", the same page says to ask your administrator to create a new space role. For an outside collaborator, ask your admin to invite them as a guest instead.
+
+## How do you use roles in a permission scheme?
+
+A Jira admin opens the permission scheme, selects Update next to a permission, chooses Space roles as the grantee, picks the role and saves. From then on, anyone a space admin adds to that role holds the permission in that space only. Granting permissions in a scheme requires the Administer Jira permission.
+
+The path, from Atlassian's [guide to granting permissions](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/):
+
+1. Select Settings, then Work items.
+2. Under Work item attributes, select Permission Schemes (it is at the bottom of the list).
+3. Select the scheme's name, or Permissions in its actions column.
+4. Find the permission and select Update.
+5. Choose Space roles, pick the role, and select Update.
+
+Two cautions. The Space lead grantee "is not the same as the Administer spaces permission" ([granting permissions](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/)), so being space lead grants nothing beyond what the scheme gives that grantee. And a scheme shared by many spaces carries every grant to all of them, so a named user or group in it reaches every space on the scheme. Who should be space admin in the first place is covered in [Jira project admin vs Jira admin](/blog/jira-project-admin-vs-jira-admin/).
+
+## How do you create a new space role?
+
+For company-managed spaces, a Jira admin goes to Settings, then System, then Space roles, enters a name and description under Add Space roles and saves. A new role grants no permissions until a permission scheme uses it. In a team-managed space, the space admin creates the role from Access, then Manage roles, and picks its permissions there.
+
+For company-managed spaces, Atlassian's [steps](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-space-role/) end with: "Once created, include it in your permission scheme." The same screen has two more tools:
+
+- **Manage Default Members** adds users or groups to a role automatically, and Atlassian notes that it "only adds users to a role in new spaces", not existing ones.
+- **View Usage** shows "the permission schemes, email notification schemes, work item security levels, and workflow conditions that use this space role" ([view space role usage](https://support.atlassian.com/jira-cloud-administration/docs/view-space-role-usage/)). Check it before renaming or retiring a role.
+
+For team-managed spaces, the [team-managed access guide](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/) has the steps: Space settings, then Access, then Manage roles, then Create role; give it a name and description, select its permissions, and select Create. These roles belong to that space alone.
+
+## What goes wrong with Jira project roles?
+
+Four mistakes are worth checking for: default members that quietly join every new company-managed space, names and groups placed straight into shared schemes, role members who lack access to Jira itself, and Free plans, where roles cannot be assigned at all. Each one is quick to check.
+
+- **Default members.** Atlassian's [knowledge base](https://support.atlassian.com/jira/kb/users-automatically-granted-project-roles-when-project-is-created-in-jira/) explains that if a group is on a role's default members list, "all users in that group will automatically gain access the moment a project is created." Review the list under Space roles, then Manage Default Members.
+- **Names in shared schemes.** Replace single users and groups in shared schemes with roles, as in the Lead Developer example above.
+- **Roles without Jira access.** In team-managed spaces, some role permissions require app access to Jira, and Atlassian notes that "Only your site admin can grant individuals app access to Jira" ([team-managed access](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/)).
+- **Free plans.** Free sites cannot assign space roles, and schemes and roles carried over from a paid plan are preserved but cannot be edited ([Free plan limits](https://support.atlassian.com/jira-cloud-administration/docs/permissions-limitations-in-free-jira-sites/)).
+
+Role changes leave a trace: the Jira audit log "records when users are added to or removed from projects, groups, or roles" ([auditing in Jira](https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications/)), though reading it takes the Administer Jira permission, as [where to find the Jira audit log](/blog/jira-audit-log/) explains.
+
+## The short version
+
+Use groups for who belongs to the organization and roles for who does what in each space. Grant permissions in schemes to roles, not to people or groups, and let space admins fill the roles from People or Access in space settings. Check default members and role usage before changing a role, and audit the result with the steps in the [Jira permission scheme audit](/blog/jira-cloud-permission-audit/).

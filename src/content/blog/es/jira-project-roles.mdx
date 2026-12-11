@@ -1,0 +1,101 @@
+---
+lang: es
+translationKey: jira-project-roles
+title: "Jira roles: cómo funcionan los roles de espacio (antes roles de proyecto) frente a los grupos"
+metaTitle: "Jira roles: roles de espacio frente a grupos"
+description: "Los Jira roles, los roles de proyecto que Jira Cloud ahora llama roles de espacio, permiten que un esquema de permisos sirva a muchos espacios mientras cada espacio elige a su gente. Qué son, en qué se diferencian de los grupos, cuáles vienen con Jira, cómo añadir personas, cómo usarlos en un esquema de permisos y cómo crear uno nuevo."
+metaDescription: "Jira roles (roles de espacio): roles frente a grupos, los roles que trae Jira, cómo añadir personas, usar roles en esquemas de permisos y crear roles nuevos."
+pubDate: 2026-12-11
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-project-roles.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con un perchero azul marino que sostiene tres sombreros, verde azulado, naranja suave y dorado, tres sillas azul marino iguales en fila a su lado, y una ola verde azulada en la base.'
+draft: false
+---
+*El esquema de permisos decide qué puede hacer un rol. Cada espacio decide quién está en el rol. Mantener separadas esas dos tareas es lo que hace que los roles valgan la pena.*
+
+Jira roles, los roles de proyecto que Atlassian ahora llama [roles de espacio](https://www.atlassian.com/es/software/jira/guides/permissions/overview) y en inglés space roles, son puestos con nombre, como Administrators, a los que un esquema de permisos concede permisos y que cada espacio llena con su propia gente. Así un esquema sirve a muchos espacios, y los admins de cada espacio deciden quién ocupa cada rol sin pedírselo al administrador de Jira. Atlassian llama al cambio de nombre ["purely a terminology change"](https://community.atlassian.com/forums/discussion/3034977/evolving-jira-terminology-projects-will-soon-be-spaces), así que las respuestas antiguas sobre roles de proyecto siguen valiendo.
+
+## Jira roles: ¿qué son los roles de proyecto?
+
+Los roles de espacio asocian usuarios, grupos y agentes a una función en un espacio, como administrarlo o gestionar sus sprints. En los espacios gestionados por la empresa, el administrador de Jira define los roles y les concede permisos en un esquema; los admins de espacio deciden quién ocupa cada rol en su propio espacio. Como los miembros se definen espacio por espacio, un esquema da acceso a personas distintas en espacios distintos.
+
+En palabras de Atlassian, "Membership in a space role is assigned on a space-by-space basis. This allows Jira admins to use the same permission schemes or workflow configurations across multiple spaces, while giving space admins the flexibility to manage who has access to their space" ([cómo usar los roles de espacio](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/)).
+
+Los roles van más allá de los permisos. La misma página enumera cinco usos: conceder permisos en esquemas de permisos, configurar esquemas de notificación por correo, configurar niveles de seguridad de elementos de trabajo, activar condiciones de flujo de trabajo y dar acceso a filtros y dashboards. Un límite desde el principio: según la misma página, los esquemas de permisos de espacio, los roles de espacio y los esquemas de seguridad de elementos de trabajo no están disponibles en los sitios de Jira del plan Free.
+
+## Roles de espacio frente a grupos: ¿quién decide quién entra?
+
+La diferencia está en quién controla la lista. Los grupos los gestionan los admins de la organización en Atlassian Administration y significan lo mismo en todos los espacios. Los miembros de un rol se eligen dentro de cada espacio, por sus admins. Concede un permiso a un grupo en un esquema compartido y todos sus miembros lo reciben en todos los espacios que usan ese esquema.
+
+La página de Atlassian sobre [conceder permisos](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/) lo dice directamente: "Group - these groups are managed by your Organization admin." Su [guía de configuración del espacio](https://support.atlassian.com/jira-cloud-administration/docs/configure-a-space/) añade que puedes conceder acceso "to specific users, or groups, or roles (note that roles are often the easiest to manage)."
+
+El ejemplo de la propia Atlassian muestra por qué. Un administrador de Jira quiere que solo una persona gestione los sprints en un espacio que comparte su esquema con otros. Si la nombra en el esquema, esa persona podrá gestionar sprints en todos los espacios del esquema; la alternativa es un esquema distinto por espacio. En ambos casos, cada cambio futuro depende del administrador de Jira. Con un rol llamado Lead Developer que recibe Manage sprints, cada admin de espacio nombra a su propio lead developer, y el permiso vale "but only in that space" ([cómo usar los roles de espacio](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/)).
+
+Los grupos siguen teniendo su lugar. Los permisos globales, como Administer Jira, se aplican a todo el sitio y se conceden a grupos o usuarios en Configuración, luego Sistema, luego Permisos globales ([permisos globales](https://support.atlassian.com/jira-cloud-administration/docs/view-grant-revoke-global-permissions-in-jira/)). Y ambas cosas se combinan: un admin de espacio puede meter un grupo entero en un rol de su espacio, como señala la [guía para añadir personas](https://support.atlassian.com/jira-software-cloud/docs/add-users-to-space-roles-in-your-space/) de Atlassian para el rol Administrators.
+
+## ¿Qué roles de espacio vienen con Jira?
+
+Depende del tipo de espacio. Los espacios gestionados por el equipo traen tres roles, Administrator, Member y Viewer, que viven dentro de cada espacio. Los espacios gestionados por la empresa usan roles definidos una vez para todo el sitio, entre ellos Administrators y un rol propio que permite a apps e integraciones actuar en un espacio. Jira Service Management añade Service Desk Team y Service Desk Customers.
+
+**Espacios gestionados por el equipo.** La [guía de acceso de estos espacios](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/) describe los tres predeterminados. Quien tiene el rol Administrator "can do most things, like update settings and add other admins to the space"; los miembros "can create work items, edit them, comment on them, move them into different statuses"; los viewers "can search and view work items in your space, but not much else". El nivel de acceso también reparte roles: en un espacio Abierto todo el sitio recibe el rol Member, en uno Limitado todo el sitio recibe el rol Viewer, y en uno Privado solo los administradores de Jira y las personas que añadas tienen rol. No puedes editar ni eliminar los roles predeterminados, pero sí duplicarlos como punto de partida para los tuyos.
+
+**Espacios gestionados por la empresa.** Aquí los roles son una lista de todo el sitio que los administradores de Jira mantienen en Configuración, luego Sistema, luego Roles de espacio ([crear un rol de espacio](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-space-role/)). Uno de ellos merece cuidado: para que los usuarios puedan "perform actions in Jira from apps or integrations (like Slack)", Atlassian indica añadir el rol de espacio dedicado a las apps al esquema de permisos correspondiente. El nombre exacto del rol está en la página [cómo usar los roles de espacio](https://support.atlassian.com/jira-cloud-administration/docs/how-to-use-space-roles/) de Atlassian, en "Grant permissions to apps and integrations". Mantén ese rol en los esquemas donde las apps necesitan actuar.
+
+**Espacios de Jira Service Management.** Atlassian enumera tres [roles preconfigurados](https://support.atlassian.com/jira-service-management-cloud/docs/what-users-and-roles-are-there-in-jira-service-management/): Administrators, que configuran y mantienen el espacio; Service Desk Team, los agentes que trabajan en las solicitudes; y Service Desk Customers, quienes envían solicitudes por el portal, el correo o el widget.
+
+**Invitados.** Las listas de roles de los espacios gestionados por el equipo y por la empresa también pueden incluir Guest - Collaborator, un rol del sistema que, según la propia pantalla, solo permite acceder a un espacio asignado. La página de Atlassian sobre [el acceso de invitados (guest access) en Jira](https://support.atlassian.com/jira-cloud-administration/docs/invite-guests-to-jira/) explica para qué sirve: invitar a colaboradores externos a un único espacio de Jira, como invitados, con permisos limitados.
+
+## ¿Cómo se añaden personas a un rol de proyecto en Jira?
+
+Abre la configuración del espacio, ve a Personas en un espacio gestionado por la empresa o a Acceso en uno gestionado por el equipo, selecciona Añadir personas, elige a la persona y el rol, y selecciona Añadir. Tienes que ser admin de espacio. Los mismos pasos añaden un grupo o un agente de IA con cuenta propia, y sirven también para el rol Administrators.
+
+Los pasos, de la [guía de Atlassian para añadir personas a roles](https://support.atlassian.com/jira-software-cloud/docs/add-users-to-space-roles-in-your-space/):
+
+1. Junto al nombre del espacio en la barra lateral, selecciona Más acciones y luego Configuración del espacio.
+2. Selecciona Personas en un espacio gestionado por la empresa, o Acceso en uno gestionado por el equipo.
+3. Selecciona Añadir personas (o Añadir agentes, para un agente).
+4. Escribe nombres o direcciones de correo y elige el rol de espacio.
+5. Selecciona Añadir.
+
+Si alguien necesita un acceso más restringido que cualquier rol existente, por ejemplo para que solo vea los elementos de trabajo que tiene asignados, la misma página indica pedir al administrador que cree un rol de espacio nuevo. Para un colaborador externo, pide a tu admin que lo agregue como invitado (guest).
+
+## ¿Cómo se usan los roles en un esquema de permisos?
+
+El administrador de Jira abre el esquema de permisos, selecciona Actualizar junto a un permiso, elige Roles de espacio como destinatario, elige el rol y guarda. Desde entonces, quien el admin de espacio ponga en ese rol tiene el permiso solo en ese espacio. Conceder permisos en un esquema requiere el permiso Administer Jira.
+
+La ruta, de la [guía de Atlassian para conceder permisos](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/):
+
+1. Selecciona Configuración, luego Elementos de trabajo.
+2. En Atributos de elementos de trabajo, selecciona Esquemas de permisos (está al final de la lista).
+3. Selecciona el nombre del esquema, o Permisos en su columna de acciones.
+4. Busca el permiso y selecciona Actualizar.
+5. Elige Roles de espacio, selecciona el rol y luego Actualizar.
+
+Dos precauciones. El destinatario Space lead "is not the same as the Administer spaces permission" ([conceder permisos](https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/)), así que ser responsable del espacio no da nada más allá de lo que el esquema concede a ese destinatario. Y un esquema compartido por muchos espacios lleva cada concesión a todos ellos, así que un usuario o grupo nombrado en él llega a todos los espacios del esquema. Quién debería ser admin de espacio, para empezar, se explica en [administrador de proyectos vs administrador de Jira](/es/blog/jira-project-admin-vs-jira-admin/).
+
+## ¿Cómo se crea un rol de espacio nuevo?
+
+Para los espacios gestionados por la empresa, el administrador de Jira va a Configuración, luego Sistema, luego Roles de espacio, escribe nombre y descripción en Add Space roles y guarda. Un rol nuevo no concede ningún permiso hasta que un esquema de permisos lo usa. En un espacio gestionado por el equipo, el admin de espacio crea el rol desde Acceso, luego Gestionar roles, y elige ahí sus permisos.
+
+Para los espacios gestionados por la empresa, los [pasos de Atlassian](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-space-role/) terminan con: "Once created, include it in your permission scheme." La misma pantalla tiene dos herramientas más:
+
+- **Manage Default Members** añade usuarios o grupos a un rol de forma automática, y Atlassian advierte que "only adds users to a role in new spaces", no en los existentes.
+- **View Usage** muestra, según Atlassian, los esquemas de permisos, los esquemas de notificación por correo, los niveles de seguridad de elementos de trabajo y las condiciones de flujo de trabajo que usan este rol de espacio ([uso de los roles de espacio](https://support.atlassian.com/jira-cloud-administration/docs/view-space-role-usage/)). Revísalo antes de renombrar o retirar un rol.
+
+Para los espacios gestionados por el equipo, la [guía de acceso de estos espacios](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/) da los pasos: Configuración del espacio, luego Acceso, luego Gestionar roles, luego Crear rol; ponle nombre y descripción, selecciona sus permisos y selecciona Crear. Esos roles pertenecen solo a ese espacio.
+
+## ¿Qué sale mal con los roles de proyecto en Jira?
+
+Conviene buscar cuatro errores: miembros predeterminados que entran sin avisar en cada espacio nuevo gestionado por la empresa, nombres y grupos puestos directamente en esquemas compartidos, miembros de roles sin acceso a Jira, y planes Free, donde no se pueden asignar roles. Cada uno se comprueba rápido.
+
+- **Miembros predeterminados.** La [base de conocimiento](https://support.atlassian.com/jira/kb/users-automatically-granted-project-roles-when-project-is-created-in-jira/) de Atlassian explica que, si un grupo está en la lista de miembros predeterminados de un rol, "all users in that group will automatically gain access the moment a project is created." Revisa la lista en Roles de espacio, luego Manage Default Members.
+- **Nombres en esquemas compartidos.** Sustituye los usuarios y grupos sueltos de los esquemas compartidos por roles, como en el ejemplo del Lead Developer.
+- **Roles sin acceso a Jira.** En los espacios gestionados por el equipo, algunos permisos de rol requieren acceso a la app Jira, y Atlassian recuerda que "Only your site admin can grant individuals app access to Jira" ([acceso en espacios del equipo](https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/)).
+- **Planes Free.** Los sitios Free no pueden asignar roles de espacio, y los esquemas y roles que vienen de un plan de pago se conservan, pero no se pueden editar ([límites del plan Free](https://support.atlassian.com/jira-cloud-administration/docs/permissions-limitations-in-free-jira-sites/)).
+
+Los cambios en los roles dejan rastro: el registro de auditoría de Jira "records when users are added to or removed from projects, groups, or roles" ([auditoría en Jira](https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications/)), aunque leerlo requiere el permiso Administer Jira, como explica la guía [dónde está el registro de auditoría de Jira](/es/blog/jira-audit-log/).
+
+## En resumen
+
+Usa los grupos para decir quién pertenece a la organización y los roles para decir quién hace qué en cada espacio. En los esquemas, concede permisos a roles, no a personas ni a grupos, y deja que los admins de espacio llenen los roles desde Personas o Acceso, en la configuración del espacio. Revisa los miembros predeterminados y el uso de un rol antes de cambiarlo, y audita el resultado con los pasos de la [auditoría de permisos de Jira](/es/blog/jira-cloud-permission-audit/).
