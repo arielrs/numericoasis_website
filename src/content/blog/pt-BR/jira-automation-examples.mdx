@@ -1,0 +1,138 @@
+---
+lang: pt-BR
+translationKey: jira-automation-examples
+title: "Automação Jira: 6 exemplos de regras para copiar e quanto cada uma custa em etapas"
+metaTitle: "Automação Jira: 6 exemplos de regras prontas"
+description: "Seis exemplos de automação do Jira que os admins configuram primeiro: atribuir bugs novos por carga de trabalho, fechar o item pai quando a última subtarefa termina, copiar versões de correção para as subtarefas, enviar um resumo diário de prazos, reabrir quando o relator comenta e cobrar trabalho parado. Cada um com gatilho, condições e ações, como testar e quanto custa em etapas de automação, que o Jira mede a partir de 3 de dezembro de 2026."
+metaDescription: "Seis exemplos de automação do Jira com gatilho, condições e ações, como testar cada regra e quanto ela custa em etapas a partir de 3 de dezembro de 2026."
+pubDate: 2026-12-12
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-automation-examples.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com um trilho verde-azulado que corre da esquerda para a direita por três estações, um sino azul-marinho, um funil dourado e um braço mecânico azul-marinho colocando um cartão laranja suave numa bandeja, o trilho seguindo depois de uma junção para um segundo trecho curto, e uma onda verde-azulada na base.'
+draft: false
+---
+*Quase todo site Jira precisa das mesmas poucas regras primeiro. Desde 3 de dezembro de 2026, cada uma delas também tem um custo em etapas de automação.*
+
+Exemplos de automação Jira são mais fáceis de copiar quando você enxerga todas as partes: o gatilho que inicia a regra, as condições que a interrompem cedo e as ações que mudam alguma coisa. As seis regras abaixo cobrem o que os admins costumam automatizar primeiro (atribuir, fechar itens pai, sincronizar campos, lembretes, reabrir e cobrar trabalho parado). Cada uma usa apenas gatilhos, condições, ações e smart values da documentação atual da Atlassian, e cada uma vem com o número de etapas de automação que uma execução consome.
+
+## Do que é feita uma regra de automação do Jira?
+
+Uma regra é um gatilho, condições opcionais e pelo menos uma ação, com ramificações opcionais para itens de trabalho relacionados. O guia da Atlassian para [criar fluxos de automação](https://support.atlassian.com/cloud-automation/docs/create-and-edit-jira-automation-rules/) resume assim: os fluxos são feitos de gatilhos que os iniciam, condições que os refinam e ações que executam tarefas no seu site. A documentação da Atlassian agora diz fluxos (flows) onde a maioria das pessoas ainda busca regras, então este guia usa as duas palavras.
+
+Vale a pena conhecer quatro partes antes dos exemplos. Os nomes dos componentes e dos menus aparecem em inglês, como na documentação da Atlassian:
+
+- **Gatilhos (triggers)** escutam um evento, como um item de trabalho criado, transicionado ou comentado, ou rodam num agendamento ([gatilhos](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)).
+- **Condições** decidem se a regra continua: se uma condição falha, nenhuma ação depois dela é executada ([condições](https://support.atlassian.com/cloud-automation/docs/jira-automation-conditions/)).
+- **Ações** fazem o trabalho: atribuir, transicionar, editar, comentar, enviar email ([ações](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)).
+- **Ramificações (branches)** executam os próximos passos em itens de trabalho relacionados, como o item pai ou as subtarefas. Dentro de uma ramificação, `{{issue}}` aponta para o item relacionado e `{{triggerIssue}}` para o item que iniciou a regra ([ramificações](https://support.atlassian.com/cloud-automation/docs/branch-automation-rules-to-perform-actions-on-related-issues/)).
+
+Para criar uma regra, o admin do espaço abre Space settings, depois Automation, depois Create flow, e começa do zero, de um modelo ou com o Rovo. Fluxos novos começam como rascunho e não rodam até você ativá-los. Por padrão, admins de espaço gerenciam as regras dos próprios espaços; regras que cobrem vários espaços ou o Jira inteiro ficam na automação global, que exige a permissão global Administer Jira ([permissões da automação](https://support.atlassian.com/cloud-automation/docs/permissions-required-for-jira-cloud-automation-rules/)). Um detalhe de nome: os smart values ainda dizem "issue", e a [referência de smart values](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-issues/) da Atlassian avisa que "issue" se refere a um item de trabalho.
+
+## Seis exemplos de automação Jira para copiar
+
+Cada exemplo lista gatilho, condições e ações na ordem. Nomes de status como Done e In Progress representam os status do seu próprio fluxo de trabalho, e uma ação `Transition work item` só funciona onde o fluxo tem essa transição ([transições com automação](https://support.atlassian.com/cloud-automation/docs/transition-an-issue-with-automation/)).
+
+### 1. Atribuir bugs novos por carga de trabalho
+
+- **Gatilho:** `Work item created`.
+- **Condição:** o tipo de trabalho é igual a Bug.
+- **Ação:** `Assign work item`, para um usuário de uma lista definida, com o método `Balanced workload`.
+
+A ação escolhe numa lista por `Balanced workload`, `Random` ou `Round-robin`; com `Balanced workload`, cada usuário fica com o mesmo número de itens de trabalho ([ações](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)). Tire a condição se todo item de trabalho novo do espaço tiver que ser atribuído assim.
+
+### 2. Fechar o item pai quando a última subtarefa termina
+
+Esta vem direto dos [tutoriais de automação](https://www.atlassian.com/software/jira/guides/automation/tutorials) da Atlassian:
+
+- **Gatilho:** `Work item transitioned`, para Done.
+- **Condição:** o tipo de trabalho é Sub-task.
+- **Ramificação:** itens relacionados, `Parent`.
+- **Condição dentro da ramificação:** `Related work items`, `Sub-tasks`, `All match specified JQL`, com `status = Done`.
+- **Ação:** `Transition work item`, para Done.
+
+A condição dentro da ramificação é o que faz a regra esperar a última subtarefa: ela verifica que todas as subtarefas do item pai estão em Done antes de mover o pai.
+
+### 3. Copiar as versões de correção do item pai para as subtarefas
+
+Também dos tutoriais da Atlassian:
+
+- **Gatilho:** `Field value changed`, monitorando `Fix versions`.
+- **Ramificação:** itens relacionados, `Sub-tasks`.
+- **Ação:** `Edit work item`, definindo `Fix versions` com o valor copiado do item pai.
+
+`Field value changed` permite escolher os campos monitorados, então a regra ignora qualquer outra edição. Já o `Work item updated` roda sempre que os detalhes de um item de trabalho são atualizados ([gatilhos](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)), o que acontece com muito mais frequência do que você quer quando cada etapa conta.
+
+### 4. Enviar um único resumo diário dos itens que vencem logo
+
+- **Gatilho:** `Scheduled`, todo dia.
+- **Ação:** `Lookup work items`, com o JQL `due <= "2d" AND status != Done`.
+- **Condição:** a condição `{{smart values}}`, `{{lookupIssues.size}}` maior que `0`.
+- **Ação:** `Send customized email` para o grupo do time, com um corpo como:
+
+```
+Vencem nos próximos dois dias, ou já venceram:
+{{#lookupIssues}}
+* {{key}} {{summary}} ({{assignee.displayName}}) {{url}}
+{{/}}
+```
+
+O `Lookup work items` encontra até 100 itens de trabalho e os coloca no smart value `{{lookupIssues}}` ([ações](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)). O JQL aceita datas relativas a hoje, como `"2d"` entre aspas ([campos do JQL](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/)), e `.size` devolve o tamanho de uma lista ([smart values de listas](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-lists/)). Use o `Send customized email`: a ação antiga `Send email` está descontinuada.
+
+### 5. Reabrir um item concluído quando o relator comenta
+
+A [referência de condições](https://support.atlassian.com/cloud-automation/docs/jira-automation-conditions/) da Atlassian usa esta regra como exemplo:
+
+- **Gatilho:** `Work item commented`.
+- **Condição:** a condição `{{smart values}}`, `{{comment.author.accountId}}` igual a `{{reporter.accountId}}`.
+- **Condição:** o status é igual a Done.
+- **Ação:** `Transition work item`, para In Progress.
+
+Tanto `{{comment.author}}` quanto `{{reporter}}` são smart values de usuário documentados, e todo smart value de usuário tem a propriedade `accountId` ([smart values de usuários](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-users/)). Comentários de outras pessoas, ou em trabalho ainda aberto, param numa condição.
+
+### 6. Cobrar trabalho que ficou parado
+
+- **Gatilho:** `Scheduled`, uma vez por semana, com o JQL `status = "In Progress" AND updated < "-2w"`.
+- **Ação:** `Comment on work item`: "Sem atualização há duas semanas. Isso ainda está em andamento?"
+
+Quando um gatilho agendado tem uma consulta JQL, as ações do fluxo rodam sobre os itens de trabalho que a consulta encontra ([gatilhos](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)). Para times de atendimento, os tutoriais da Atlassian vão um passo além: comentar numa solicitação que o cliente não respondeu e depois transicioná-la para Resolved.
+
+## Como testar uma regra de automação do Jira antes que ela rode em trabalho real?
+
+Crie a regra primeiro com o `Manual trigger from work item` e rode-a pelo menu Actions de um item de trabalho de teste. O [guia de testes](https://support.atlassian.com/cloud-automation/docs/test-a-jira-automation-rule-using-the-manual-trigger/) da Atlassian é direto: não existe uma função de teste na automação do Atlassian Cloud, mas dá para testar os fluxos manualmente com o Manual trigger. Quando as etapas se comportarem, troque pelo gatilho real.
+
+Mais três ferramentas ajudam:
+
+- **`Log action`** grava um valor no log de auditoria, o jeito mais rápido de ver o que um smart value devolve ([ações](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)). Não conta como etapa.
+- **O log de auditoria** registra cada execução com o status e os detalhes de cada etapa. Ele guarda a atividade dos últimos 90 dias, e as entradas mais antigas são apagadas ([log de auditoria da automação](https://support.atlassian.com/cloud-automation/docs/what-is-the-automation-audit-log/)).
+- **Fluxos em rascunho** não rodam até você ativá-los, então uma regra pela metade não dispara em trabalho real.
+
+## Quanto custa cada exemplo de automação do Jira em etapas?
+
+Quando agem, estes exemplos usam de 3 a 5 etapas por execução, exceto os dois que agem sobre vários itens de trabalho, que usam 1 ou 2 mais uma por item; uma execução que uma condição interrompe antes de qualquer ação não usa nenhuma, com uma ressalva para o resumo diário, abaixo. A partir de 3 de dezembro de 2026, como definiu o [anúncio de preços](https://www.atlassian.com/blog/company-news/expanded-usage-based-pricing) da Atlassian, a automação do Jira é cobrada em etapas (steps); a cota é [somada em toda a organização](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/). Uma etapa é "a single executed part of an automation flow, including triggers, conditions, actions, branches, and loops", ou seja, cada parte de um fluxo que é executada: gatilhos, condições, ações, ramificações e loops ([como o uso é calculado](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/)).
+
+Estas contagens seguem as regras de contagem da Atlassian; o log de auditoria de cada execução mostra as etapas que ela de fato usou.
+
+| Exemplo | Etapas quando age | Etapas quando uma condição para |
+| --- | --- | --- |
+| 1. Atribuir bugs novos | 3 | 0 |
+| 2. Fechar o item pai | 5 | 0 |
+| 3. Copiar versões de correção | 2, mais 1 por subtarefa | sem condição |
+| 4. Resumo diário | 3 por dia | 2 no máximo (gatilho e condição) |
+| 5. Reabrir com comentário | 4 | 0 |
+| 6. Cobrar trabalho parado | 1, mais 1 por comentário | sem condição |
+
+As regras de contagem por trás da tabela, todas do mesmo artigo:
+
+- Uma condição configurada dentro do gatilho, como "para Done" no exemplo 2, faz parte da única etapa do gatilho.
+- Uma ramificação conta uma vez, mais as etapas que rodam dentro dela para cada item de trabalho, então o exemplo 3 custa mais num item pai com muitas subtarefas.
+- Desde 5 de novembro de 2026, execuções com o status NO_ACTIONS_PERFORMED não são cobradas. Por isso vale pôr as condições cedo: uma execução que para antes de qualquer ação sai de graça.
+- `Lookup work items`, `Log action`, `Create variable`, `Create lookup table` e `Re-fetch work item data` nunca contam. Assim, o exemplo 4 custa o mesmo listando um item ou 100, enquanto um email por item custaria uma etapa para cada um. A Atlassian não diz se uma execução cuja única ação foi o `Lookup work items` conta como execução sem ações, então reserve até duas etapas para os dias sem prazos.
+
+As cotas mensais do Jira são 150 etapas por assinatura no Free, 400 por usuário no Standard, 750 por usuário no Premium e 1.000 por usuário no Enterprise, somadas às cotas dos seus outros apps num único pool da organização. Se o [pay as you go](https://support.atlassian.com/subscriptions-and-billing/docs/manage-pay-as-you-go-usage-for-a-meter/) estiver desligado e o pool acabar, os fluxos param de rodar até o uso ser renovado ([como o uso é calculado](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/)). Para achar as regras que mais consomem, abra Settings, depois System, depois Global automation, depois Usage, e selecione uma regra para ver as etapas de cada execução no log de auditoria dela ([como o uso é calculado](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/)).
+
+Para saber onde acompanhar o uso e como cortar desperdício num conjunto de regras, veja o guia de [limites de automação do Jira](/pt-BR/blog/jira-automation-usage-limits/).
+
+## Exemplos de automação do Jira, em resumo
+
+Comece pelos seis: atribuir bugs novos por carga de trabalho, fechar o item pai depois da última subtarefa, copiar versões de correção para as subtarefas, enviar um resumo diário, reabrir quando o relator comenta e cobrar trabalho parado. Teste cada um com o gatilho manual e o log de auditoria, ponha as condições cedo para que execuções que não mudam nada não consumam etapas, e prefira um resumo a uma mensagem por item de trabalho. Para mais regras prontas, a [biblioteca de modelos de automação](https://www.atlassian.com/software/jira/automation-template-library) da Atlassian as agrupa por categoria, e as [consultas JQL de higiene para admins](/pt-BR/blog/jira-jql-queries-for-administrators/) são uma boa fonte de buscas para regras agendadas.

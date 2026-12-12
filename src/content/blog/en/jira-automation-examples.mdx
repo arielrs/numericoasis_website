@@ -1,0 +1,138 @@
+---
+lang: en
+translationKey: jira-automation-examples
+title: "Jira automation examples: six rules to copy, and what each one costs in steps"
+metaTitle: "Jira automation examples: six rules to copy"
+description: "Six Jira automation examples admins set up first: assign new bugs by workload, close the parent when the last sub-task is done, copy fix versions to sub-tasks, send one daily due-date digest, reopen on the reporter's comment and nudge stale work. Each with its trigger, conditions and actions, how to test it, and what it costs in automation steps, which Jira meters from December 3, 2026."
+metaDescription: "Six Jira automation examples with trigger, conditions and actions, how to test them, and what each costs in automation steps from December 3, 2026."
+pubDate: 2026-12-12
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-automation-examples.jpg
+heroImageAlt: 'Flat illustration: a cream background with a teal track running left to right through three stations, a navy bell, a gold funnel and a navy mechanical arm placing a soft orange card onto a tray, the track continuing past a joint into a short second section, and a teal wave along the bottom.'
+draft: false
+---
+*Most Jira sites need the same handful of rules first. Since December 3, 2026, each of them also has a cost in automation steps.*
+
+Jira automation examples are easiest to copy when you can see every part: the trigger that starts the rule, the conditions that stop it early, and the actions that change something. The six rules below cover what admins usually automate first (assigning, closing parents, syncing fields, reminders, reopening and chasing stale work). Each one uses only triggers, conditions, actions and smart values from Atlassian's current documentation, and each comes with the number of automation steps a run uses.
+
+## What is a Jira automation rule made of?
+
+A rule is a trigger, optional conditions and at least one action, with optional branches for related work items. Atlassian's guide to [creating automation flows](https://support.atlassian.com/cloud-automation/docs/create-and-edit-jira-automation-rules/) puts it this way: "Automation flows are made up of three steps: triggers that kick off the flow, conditions that refine the flow, and actions that perform tasks in your site." Atlassian's documentation now says flows where most people still search for rules, so this guide uses both words.
+
+Four parts are worth knowing before the examples:
+
+- **Triggers** listen for an event, such as a work item being created, transitioned or commented on, or run on a schedule ([triggers](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)).
+- **Conditions** decide whether the rule keeps going: "If a condition fails, no actions following it will be performed" ([conditions](https://support.atlassian.com/cloud-automation/docs/jira-automation-conditions/)).
+- **Actions** do the work: assign, transition, edit, comment, email ([actions](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)).
+- **Branches** run the next steps on related work items, such as the parent or the sub-tasks. Inside a branch, `{{issue}}` points to the related work item and `{{triggerIssue}}` to the one that started the rule ([branching](https://support.atlassian.com/cloud-automation/docs/branch-automation-rules-to-perform-actions-on-related-issues/)).
+
+To build one, a space admin opens Space settings, then Automation, then Create flow, and starts from scratch, from a template or with Rovo. New flows start as drafts and do not run until you enable them. By default, space admins manage rules for their own spaces; rules that cover several spaces or all of Jira live in global automation, which needs the Administer Jira global permission ([permissions for automation](https://support.atlassian.com/cloud-automation/docs/permissions-required-for-jira-cloud-automation-rules/)). One naming quirk: smart values still say "issue", and Atlassian's [smart value reference](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-issues/) notes that "'issue' refers to a work item."
+
+## Six Jira automation examples to copy
+
+Each example lists its trigger, conditions and actions in order. Status names such as Done and In Progress stand for your own workflow's statuses, and a Transition work item action only works where the workflow has that transition ([transitioning with automation](https://support.atlassian.com/cloud-automation/docs/transition-an-issue-with-automation/)).
+
+### 1. Assign new bugs by workload
+
+- **Trigger:** Work item created.
+- **Condition:** the work type equals Bug.
+- **Action:** Assign work item, to a user in a defined list, with the Balanced workload method.
+
+The action can pick from a list by Balanced workload, Random or Round-robin; with Balanced workload, "each user has an equal number of work items" ([actions](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)). Drop the condition if every new work item in the space should be assigned this way.
+
+### 2. Close the parent when its last sub-task is done
+
+This one comes straight from Atlassian's [automation tutorials](https://www.atlassian.com/software/jira/guides/automation/tutorials):
+
+- **Trigger:** Work item transitioned, to Done.
+- **Condition:** the work type is Sub-task.
+- **Branch:** related work items, Parent.
+- **Condition inside the branch:** Related work items, Sub-tasks, All match specified JQL, with `status = Done`.
+- **Action:** Transition work item, to Done.
+
+The condition inside the branch is what makes the rule wait for the last sub-task: it checks that every sub-task of the parent is Done before the parent moves.
+
+### 3. Copy fix versions from the parent to its sub-tasks
+
+Also from Atlassian's tutorials:
+
+- **Trigger:** Field value changed, watching Fix versions.
+- **Branch:** related work items, Sub-tasks.
+- **Action:** Edit work item, setting Fix versions by copying the value from the parent.
+
+Field value changed lets you choose the fields to monitor, so the rule ignores every other edit. Work item updated, by contrast, runs "when the details on a work item are updated" ([triggers](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)), which is far more often than you want once every step counts.
+
+### 4. Send one daily digest of work items due soon
+
+- **Trigger:** Scheduled, every day.
+- **Action:** Lookup work items, with the JQL `due <= "2d" AND status != Done`.
+- **Condition:** the `{{smart values}}` condition, `{{lookupIssues.size}}` greater than `0`.
+- **Action:** Send customized email to your team's group, with a body such as:
+
+```
+Due in the next two days, or overdue:
+{{#lookupIssues}}
+* {{key}} {{summary}} ({{assignee.displayName}}) {{url}}
+{{/}}
+```
+
+Lookup work items finds up to 100 work items and puts them in the `{{lookupIssues}}` smart value ([actions](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)). JQL accepts dates relative to today, such as `"2d"` in quotes ([JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/)), and `.size` returns the length of a list ([list smart values](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-lists/)). Use Send customized email: the older Send email action is deprecated.
+
+### 5. Reopen a done work item when the reporter comments
+
+Atlassian's [conditions reference](https://support.atlassian.com/cloud-automation/docs/jira-automation-conditions/) uses this rule as its own example:
+
+- **Trigger:** Work item commented.
+- **Condition:** the `{{smart values}}` condition, `{{comment.author.accountId}}` equals `{{reporter.accountId}}`.
+- **Condition:** the status equals Done.
+- **Action:** Transition work item, to In Progress.
+
+Both `{{comment.author}}` and `{{reporter}}` are documented user smart values, and every user smart value has an `accountId` property ([user smart values](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-users/)). Comments from anyone else, or on work that is still open, stop at a condition.
+
+### 6. Nudge work that has gone quiet
+
+- **Trigger:** Scheduled, once a week, with the JQL `status = "In Progress" AND updated < "-2w"`.
+- **Action:** Comment on work item: "No update for two weeks. Is this still in progress?"
+
+When a scheduled trigger has a JQL query, "actions in this flow will execute on the work items included in the query" ([triggers](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)). For service teams, Atlassian's tutorials take the idea one step further: comment on a request the customer has not answered, then transition it to Resolved.
+
+## How do you test a Jira automation rule before it runs on real work?
+
+Build it first with the Manual trigger from work item, then run it from the Actions menu of a test work item. Atlassian's [testing guide](https://support.atlassian.com/cloud-automation/docs/test-a-jira-automation-rule-using-the-manual-trigger/) is direct about it: "While there's no 'test' function in Atlassian Cloud automation, you can test your flows manually using the Manual trigger". When the steps behave, swap in the real trigger.
+
+Three more tools help:
+
+- **Log action** writes a value to the audit log, which is the quickest way to see what a smart value returns ([actions](https://support.atlassian.com/cloud-automation/docs/jira-automation-actions/)). It does not count as a step.
+- **The audit log** records each run with its status and the details of every step. It keeps "activity from the past 90 days", and older entries are deleted ([automation audit log](https://support.atlassian.com/cloud-automation/docs/what-is-the-automation-audit-log/)).
+- **Draft flows** do not run until you enable them, so a half-built rule cannot fire on live work.
+
+## What does each Jira automation example cost in steps?
+
+When they act, these examples use 3 to 5 steps per run, except the two that act on several work items, which use 1 or 2 plus one per work item; a run that a condition stops before any action uses none, with one caveat for the digest below. From December 3, 2026, as Atlassian's [pricing announcement](https://www.atlassian.com/blog/company-news/expanded-usage-based-pricing) set out, Jira automation is billed in steps; the allowance is [pooled across your organization](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/). A step is "a single executed part of an automation flow, including triggers, conditions, actions, branches, and loops" ([how usage is calculated](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/)).
+
+These counts follow Atlassian's counting rules; each run's audit log shows the steps it actually used.
+
+| Example | Steps when it acts | Steps when a condition stops it |
+| --- | --- | --- |
+| 1. Assign new bugs | 3 | 0 |
+| 2. Close the parent | 5 | 0 |
+| 3. Copy fix versions | 2, plus 1 per sub-task | no condition |
+| 4. Daily digest | 3 a day | 2 at most (trigger and condition) |
+| 5. Reopen on comment | 4 | 0 |
+| 6. Nudge stale work | 1, plus 1 per comment | no condition |
+
+The counting rules behind the table, all from the same article:
+
+- A condition set inside the trigger, such as "to Done" in example 2, is part of the trigger's one step.
+- A branch counts once, plus the steps that run inside it for each work item, so example 3 costs more on a parent with many sub-tasks.
+- Since November 5, 2026, runs with the status NO_ACTIONS_PERFORMED are not charged. That is why putting conditions early pays: a run that stops before any action is free.
+- Lookup work items, Log action, Create variable, Create lookup table and Re-fetch work item data never count. Example 4 therefore costs the same whether it lists one work item or 100, while one email per work item would cost a step for each. Atlassian does not say whether a run whose only action was Lookup work items counts as one with no actions, so budget up to two steps on quiet days.
+
+Monthly allowances for Jira are 150 steps per subscription on Free, 400 per user on Standard, 750 per user on Premium and 1,000 per user on Enterprise, added to the allowances of your other apps in one organization pool. If [pay as you go](https://support.atlassian.com/subscriptions-and-billing/docs/manage-pay-as-you-go-usage-for-a-meter/) is turned off and the pool runs out, "your automation flows will stop running until usage resets" ([how usage is calculated](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/)). To find the rules that use the most, open Settings, then System, then Global automation, then Usage, and select a rule to see the steps of each run in its audit log ([how usage is calculated](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/)).
+
+For where to see usage and how to cut waste across a rule set, see the guide to [Jira automation limits](/blog/jira-automation-usage-limits/).
+
+## Jira automation examples in short
+
+Start with the six: assign new bugs by workload, close the parent after its last sub-task, copy fix versions down to sub-tasks, send one daily digest, reopen on the reporter's comment and nudge work that has gone quiet. Test each one with the manual trigger and the audit log, put conditions early so runs that change nothing use no steps, and prefer one digest to one message per work item. For more ready-made rules, Atlassian's [automation template library](https://www.atlassian.com/software/jira/automation-template-library) groups them by category, and the [JQL hygiene queries for admins](/blog/jira-jql-queries-for-administrators/) are a good source of searches for scheduled rules.
