@@ -1,0 +1,78 @@
+---
+lang: es
+translationKey: confluence-data-classification
+title: "Clasificación de datos en Confluence: cómo funciona, qué plan exige y qué no protege un nivel"
+metaTitle: "Clasificación de datos en Confluence: guía"
+description: "Cómo funciona la clasificación de datos en Confluence: el plan Atlassian Guard Premium que exige, los niveles de clasificación que los admins de la organización crean y publican, los valores por defecto de cada espacio, cómo clasificar una página, las reglas automáticas y por qué un nivel solo protege contenido mediante políticas de seguridad de datos. Y qué pueden hacer los equipos sin Guard Premium."
+metaDescription: "La clasificación de datos en Confluence exige Atlassian Guard Premium. Cómo funcionan los niveles, los valores por espacio y la clasificación de páginas."
+pubDate: 2026-12-13
+tags: ["confluence-governance", "atlassian-cloud", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-data-classification.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con una pila de páginas claras en abanico, el borde superior de cada una marcado por una franja de color verde azulado, dorado o naranja suave, un gran escudo azul marino de pie junto a la pila, una pequeña etiqueta dorada colgada de la página del frente con un hilo fino, y una ola verde azulada en la base.'
+draft: false
+---
+*Un nivel de clasificación le dice a la gente qué tan sensible es una página. Que impida algo depende de tu plan y de las políticas que tenga detrás.*
+
+La clasificación de datos en Confluence permite que una organización defina niveles de sensibilidad, como Interno o Confidencial, que su política ya usa, y los aplique a las páginas para que los lectores sepan qué tienen entre manos. La función nativa exige Atlassian Guard Premium y la configuran los admins de la organización en Atlassian Administration. Por sí solo, un nivel es una etiqueta: protege contenido solo donde una política de seguridad de datos lo usa. Así funciona cada parte, según la documentación de Atlassian, y esto es lo que pueden hacer los equipos sin Guard Premium. Los nombres de menús y botones aparecen en inglés, como en la documentación de Atlassian.
+
+## ¿Qué es la clasificación de datos en Confluence?
+
+Es la forma de Atlassian de etiquetar contenido por sensibilidad. Los admins de la organización crean niveles de clasificación para toda la organización, luego las personas o los valores por defecto de cada espacio los aplican a páginas, entradas de blog, bases de datos y pizarras, y el contenido clasificado muestra una insignia de clasificación. Los mismos niveles funcionan en Jira y Jira Service Management, como explica la [introducción a la clasificación de datos](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) de Atlassian.
+
+Atlassian la define como el proceso de etiquetar la información de una organización ([introducción a la clasificación de datos](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/)), la base de una estrategia de gobierno de datos en muchas organizaciones, sobre todo las reguladas. Los niveles pertenecen a la organización, no a una app: no se pueden crear niveles distintos para apps distintas, así que el mismo conjunto cubre páginas de Confluence, elementos de trabajo de Jira y solicitudes de servicio ([qué pueden clasificar los usuarios](https://support.atlassian.com/security-and-access-policies/docs/what-can-users-classify/), [crear un nivel](https://support.atlassian.com/security-and-access-policies/docs/create-a-classification-level/)).
+
+## ¿Qué plan exige la clasificación de datos en Confluence?
+
+Atlassian Guard Premium. Las páginas de clasificación de datos de Atlassian lo indican en "Who can do this?", y Atlassian describe Guard Premium como algo que ofrece "everything in Atlassian Guard Standard, and capabilities such as data classification, sensitive data detection, threat detection, and extended audit logs" (todo lo de Guard Standard, más clasificación de datos, detección de datos sensibles, detección de amenazas y registros de auditoría extendidos), según la página [conoce Atlassian Guard](https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-guard/). Un plan de Confluence por sí solo no lo incluye.
+
+Eso vale también en Enterprise. La [página de precios de Guard](https://www.atlassian.com/software/guard/pricing) dice que Cloud Enterprise incluye Guard Standard sin coste adicional y presenta Guard Premium como algo que se agrega encima. Hoy Guard Premium es compatible con Jira y Confluence Cloud, y un admin de la organización puede iniciar una prueba de 30 días. Las políticas de seguridad de datos también existen en Guard Standard, pero la [tabla de disponibilidad por plan](https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/) de Atlassian es explícita: "Classification level coverage is only available through Atlassian Guard Premium" (la cobertura por nivel de clasificación solo existe en Guard Premium). Para el lado de identidad de Guard, consulta la guía de [SSO y SCIM en Atlassian Guard](/es/blog/atlassian-guard-sso-and-provisioning/).
+
+## Cómo configurar los niveles de clasificación
+
+Un admin de la organización los configura en Atlassian Administration ([crear un nivel de clasificación](https://support.atlassian.com/security-and-access-policies/docs/create-a-classification-level/)):
+
+1. Selecciona Security, luego Data protection, luego Data classification.
+2. Selecciona Use a template, que empieza con cuatro de los niveles de clasificación más usados, o Create classification level para seguir tu propia política, con un nombre y, si quieres, un color, una definición y pautas.
+3. Publica. Los niveles siempre se crean y se guardan como borrador, y la gente solo los ve después de que publicas un nivel, o todos, desde el menú More actions ([publicar un nivel](https://support.atlassian.com/security-and-access-policies/docs/publish-a-classification-level/)).
+
+Una organización puede tener hasta 10 niveles; para crear otro, archiva uno antes. La pestaña Settings define cómo se comportan los niveles ([configuración de la clasificación](https://support.atlassian.com/security-and-access-policies/docs/understand-default-classification-levels/)):
+
+- **Valor por defecto de la organización:** la base para el contenido nuevo o sin clasificar en todas partes. De fábrica, viene sin clasificación.
+- **Controles del admin de espacio:** si los admins de espacio pueden fijar un valor por defecto menos sensible que el de la organización. Por defecto, pueden elegir cualquier nivel.
+- **Quién puede clasificar manualmente:** cualquiera con acceso de edición (lo predeterminado), solo los admins de espacio, o nadie.
+- **Reglas de clasificación:** clasificación automática, desactivada por defecto (más abajo).
+
+## ¿Cómo se clasifica una página en Confluence?
+
+Abre la página, selecciona Show details (o presiona Ctrl + I), selecciona el ícono junto a Classification, elige un nivel y selecciona Assign. Para cambiar el nivel, selecciona la insignia de clasificación debajo del título y luego Update classification level, si tu configuración lo permite. La guía de Confluence para [clasificar contenido](https://support.atlassian.com/confluence-cloud/docs/classify-a-page-or-blogpost/) tiene los mismos pasos.
+
+Los admins de espacio pueden fijar un valor por defecto para todo el espacio: Space Settings, luego Data classification en la tarjeta Data protection, luego el nivel y Save ([valor por defecto del espacio](https://support.atlassian.com/confluence-cloud/docs/set-a-default-classification-level-for-content/)). Ese valor se aplica al contenido nuevo y al existente de ese espacio.
+
+Los niveles forman una jerarquía, según la [introducción a la clasificación de datos](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/). El nivel propio de una página no puede ser menos sensible que el valor por defecto del espacio o de la organización. Solo se aplica a ese contenido, no a las páginas hijas, así que clasificar una página padre no clasifica a sus hijas. Y se actualiza solo cuando el valor del espacio se vuelve más sensible: si el valor del espacio supera el nivel de la página, la página sube con él.
+
+### Reglas automáticas de clasificación
+
+Con las reglas activadas, Guard Detect se encarga del etiquetado: una regla de clasificación aplica automáticamente un nivel a contenidos de Jira y Confluence según lo que se detecta en ellos ([reglas de clasificación](https://support.atlassian.com/security-and-access-policies/docs/what-are-classification-rules/)). En el ejemplo de Atlassian, una página sube a Highly confidential cuando alguien agrega un número de tarjeta de crédito, y una política de seguridad de datos impide entonces exportarla. Las reglas no se aplican a los borradores hasta que se publican.
+
+## ¿La clasificación de datos restringe el acceso a una página?
+
+Por sí sola, no. Un nivel es una etiqueta y una insignia, que existe para ayudar a la gente a reconocer qué tan sensible es la información que está viendo o editando ([clasificar contenido](https://support.atlassian.com/confluence-cloud/docs/classify-a-page-or-blogpost/)). Para las personas que iniciaron sesión, quién puede abrir una página lo siguen decidiendo el acceso al espacio y las restricciones de página. Un nivel cambia lo que la gente puede hacer solo mediante una política de seguridad de datos que lo use ([políticas de seguridad de datos](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/)).
+
+Una política de seguridad de datos puede permitir o bloquear acciones sobre el contenido según sus atributos, como el lugar donde está o el nivel de clasificación que recibió. Los controles que enumera Atlassian cubren el acceso anónimo, la exportación de datos, la descarga de adjuntos, los enlaces públicos, el acceso de apps del Marketplace y personalizadas, y el servidor MCP de Atlassian. El nivel de clasificación aparece como opción de cobertura solo en Guard Premium, y no para el acceso de apps. Ninguno de estos controles impide que una persona que inició sesión y puede ver el espacio abra la página: los permisos de Confluence son abiertos por defecto, así que una página marcada como Confidencial sigue visible para todos los que pueden ver su espacio (o su página padre restringida) hasta que alguien [la restrinja](https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/). En Guard Premium, una política todavía puede mantenerla fuera del alcance de visitantes anónimos y enlaces públicos (bloquear el acceso anónimo también puede dejar fuera a personas que iniciaron sesión y solo llegan a un espacio por el acceso anónimo), y bloquear su exportación y la descarga de sus adjuntos: la [tabla de políticas](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/) de Atlassian lista la cobertura por nivel de clasificación en esos controles. La guía de [permisos de Confluence](/es/blog/confluence-cloud-permissions-explained/) recorre esas capas.
+
+Dos carencias siguen abiertas como sugerencias en el tracker de Atlassian, ambas en Gathering Interest: el nivel de clasificación como campo de CQL, para filtrar contenido por él ([CONFCLOUD-84214](https://jira.atlassian.com/browse/CONFCLOUD-84214)), y que los admins puedan hacer obligatorio un nivel al crear o editar una página ([CONFCLOUD-84933](https://jira.atlassian.com/browse/CONFCLOUD-84933)).
+
+## ¿Qué pueden hacer los equipos sin Guard Premium?
+
+Sin Guard Premium no hay niveles de clasificación nativos, así que las opciones son una marca visible más los controles de acceso que Confluence ya tiene. Las etiquetas (labels) son palabras clave que agregas a páginas, live docs y adjuntos para agruparlos y encontrarlos con más facilidad ([etiquetas](https://support.atlassian.com/confluence-cloud/docs/use-labels-to-organize-your-content/)), así que una etiqueta confidencial facilita listar las páginas sensibles, pero no protege nada.
+
+La protección viene de otro lado:
+
+- **Las restricciones de página** fijan el acceso de visualización y edición de cada contenido, y no están disponibles en el plan Free ([restricciones](https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/)).
+- **Incluso sin ningún plan de Guard**, una política de seguridad de datos puede controlar el acceso de apps del Marketplace y personalizadas al contenido, con excepciones por espacio que valen para todas las apps o para ninguna ([políticas de seguridad de datos](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/)).
+- **Guard Standard** agrega los demás controles de política (exportación, descarga de adjuntos, enlaces públicos, acceso anónimo y acceso al servidor MCP de Atlassian) con excepciones por espacio, así que se pueden bloquear en un espacio sensible, solo que no por nivel de clasificación ([políticas de seguridad de datos](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/)).
+
+## Un banner de clasificación sin Guard Premium
+
+Si tu política pide una marca de sensibilidad que la gente vea en la página y en los archivos exportados, y Guard Premium no está en los planes, ahí es donde entra [Expanded Macro Collection](/es/apps/expanded-macro-collection/), una app que desarrollamos. Su Page Classification Banner es una de 13 macros para Confluence, y sus banners de clasificación se mantienen en PDF y Word. Una clasificación guarda el ID de cuenta de quien la fijó, cada macro lee Confluence con los permisos de quien está viendo, y la app está hecha en Forge sin llamadas externas, solo para Confluence Cloud. Que quede claro qué es: un banner es una etiqueta, como un nivel nativo sin política detrás. No restringe quién abre la página, no bloquea exportaciones ni detecta contenido sensible, así que combínalo con restricciones de página para todo lo confidencial. La [documentación](/documentation/expanded-macro-collection/overview/) (en inglés) cubre las macros, y hay una prueba gratuita de 30 días en la [página del Marketplace](https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-data-classification&utm_content=closing).

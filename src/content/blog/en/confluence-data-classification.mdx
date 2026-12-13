@@ -1,0 +1,78 @@
+---
+lang: en
+translationKey: confluence-data-classification
+title: "Confluence data classification: how it works, the plan it needs, and what a level does not protect"
+metaTitle: "Confluence data classification: setup and limits"
+description: "How Confluence data classification works: the Atlassian Guard Premium plan it needs, classification levels that organization admins create and publish, space defaults, classifying a page, automatic rules, and why a level protects content only through data security policies. Plus what teams without Guard Premium can do instead."
+metaDescription: "Confluence data classification needs Atlassian Guard Premium. How levels, space defaults and page classification work, and what a level does not do."
+pubDate: 2026-12-13
+tags: ["confluence-governance", "atlassian-cloud", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-data-classification.jpg
+heroImageAlt: 'Flat illustration: a cream background with a fanned stack of pale pages, the top edge of each marked by a colored band in teal, gold or soft orange, a large navy shield standing beside the stack, a small gold tag hanging from the front page on a thin string, and a teal wave along the bottom.'
+draft: false
+---
+*A classification level tells people how sensitive a page is. Whether it stops anything depends on your plan and on the policies behind it.*
+
+Confluence data classification lets an organization define sensitivity levels, such as the Internal or Confidential levels its policy already uses, and put them on pages so readers can see what they are handling. The native feature needs Atlassian Guard Premium and is set up by organization admins in Atlassian Administration. On its own, a level is a label: it protects content only where a data security policy uses it. Here is how each part works, from Atlassian's documentation, and what teams without Guard Premium can do instead.
+
+## What is Confluence data classification?
+
+It is Atlassian's way to label content by sensitivity. Organization admins create classification levels for the whole organization, then people or space defaults apply them to pages, blog posts, databases and whiteboards, and "content that is classified displays a classification badge." The same levels work in Jira and Jira Service Management, as Atlassian's [overview of data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) explains.
+
+Atlassian calls it "the process of labeling information in an organization" ([data classification overview](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/)), the base of a data governance strategy in many organizations, especially regulated ones. Levels belong to the organization, not to one app: "it's not possible to create different classification levels for separate apps", so the same set covers Confluence pages, Jira work items and service requests ([what users can classify](https://support.atlassian.com/security-and-access-policies/docs/what-can-users-classify/), [creating a level](https://support.atlassian.com/security-and-access-policies/docs/create-a-classification-level/)).
+
+## Which plan does Confluence data classification need?
+
+Atlassian Guard Premium. Atlassian's data classification pages list it under "Who can do this?", and Atlassian describes Guard Premium as providing "everything in Atlassian Guard Standard, and capabilities such as data classification, sensitive data detection, threat detection, and extended audit logs" ([understand Atlassian Guard](https://support.atlassian.com/security-and-access-policies/docs/understand-atlassian-guard/)). A Confluence plan alone does not include it.
+
+That holds on Enterprise too. Atlassian's [Guard pricing page](https://www.atlassian.com/software/guard/pricing) says Cloud Enterprise "includes Atlassian Guard Standard at no additional cost" and presents Guard Premium as something you add on top of it. Guard Premium currently supports Jira and Confluence Cloud, and an organization admin can start a 30-day trial. Data security policies exist on Guard Standard as well, but Atlassian's [plan availability table](https://support.atlassian.com/security-and-access-policies/docs/atlassian-guard-product-and-plan-availability/) is explicit: "Classification level coverage is only available through Atlassian Guard Premium." For the identity side of Guard, see the guide to [Atlassian Guard SSO and SCIM](/blog/atlassian-guard-sso-and-provisioning/).
+
+## How to set up classification levels
+
+An organization admin sets them up in Atlassian Administration ([create a classification level](https://support.atlassian.com/security-and-access-policies/docs/create-a-classification-level/)):
+
+1. Select Security, then Data protection, then Data classification.
+2. Select Use a template, which starts you with "four of the most commonly used classification levels", or Create classification level to match your own policy, with a name and, optionally, a color, a definition and guidelines.
+3. Publish. Levels "are always created and saved as drafts", and people see them only after you publish one level, or all of them, from the More actions menu ([publish a classification level](https://support.atlassian.com/security-and-access-policies/docs/publish-a-classification-level/)).
+
+An organization can have up to 10 levels; to add another, archive one first. The Settings tab then decides how the levels behave ([data classification settings](https://support.atlassian.com/security-and-access-policies/docs/understand-default-classification-levels/)):
+
+- **Organization default:** the baseline for new or unclassified content everywhere. Out of the box it is set to no classification.
+- **Space admin controls:** whether space admins may set a space default less sensitive than the organization default. The default lets them pick any level.
+- **Who can manually classify content:** anyone with edit access (the default), space admins only, or no one.
+- **Classification rules:** automatic classification, off by default (more below).
+
+## How do you classify a page in Confluence?
+
+Open the page, select Show details (or press Ctrl + I), select the icon next to Classification, choose a level and select Assign. To change a level, select the classification badge under the title, then Update classification level, if your settings allow it. Atlassian's Confluence guide to [classifying content](https://support.atlassian.com/confluence-cloud/docs/classify-a-page-or-blogpost/) has the same steps.
+
+Space admins can set a default for a whole space: Space Settings, then Data classification on the Data protection card, then the level and Save ([space default](https://support.atlassian.com/confluence-cloud/docs/set-a-default-classification-level-for-content/)). A space default applies to new and existing content in that space.
+
+The levels form a hierarchy, per the [data classification overview](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/). A page's own level "can't be less sensitive than the space or organization default." It "only applies to that specific content object, and not to child pages", so classifying a parent does not classify its children. And it is "automatically updated if the space default becomes more sensitive": if the space default rises above a page's level, the page is raised to match.
+
+### Automatic classification rules
+
+With rules turned on, Guard Detect does the labeling: "A classification rule automatically applies a data classification level to content objects in Jira and Confluence based on detected content" ([classification rules](https://support.atlassian.com/security-and-access-policies/docs/what-are-classification-rules/)). Atlassian's example raises a page to Highly confidential when someone adds a credit card number, and a data security policy then prevents exporting it. Rules do not apply to draft pages until they are published.
+
+## Does data classification restrict access to a page?
+
+Not by itself. A level is a label and a badge, there "to help people recognize the sensitivity of information they're viewing or working on" ([classifying content](https://support.atlassian.com/confluence-cloud/docs/classify-a-page-or-blogpost/)). For signed-in people, who can open a page is still decided by space access and page restrictions. A level changes what people can do only through a data security policy that uses it ([data security policies](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/)).
+
+A data security policy can "allow or block content actions based on content-specific attributes, such as where the content is located, or what classification level has been assigned to it." The controls Atlassian lists cover anonymous access, data export, attachment downloads, public links, Marketplace and custom app access, and the Atlassian MCP server. Classification level appears as a coverage option on Guard Premium only, and not for app access. None of these controls stops a signed-in person who can see the space from opening the page: Confluence permissions are "open by default", so a page marked Confidential stays visible to everyone who can view its space (or its restricted parent) until someone [restricts it](https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/). On Guard Premium, a policy can still keep it from anonymous visitors and public links (blocking anonymous access can also shut out signed-in people who reach a space only through anonymous access), and block its export and attachment downloads: Atlassian's [policy table](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/) lists classification level coverage for these controls. The guide to [Confluence permissions](/blog/confluence-cloud-permissions-explained/) walks through those layers.
+
+Two gaps are still open as suggestions on Atlassian's tracker, both Gathering Interest: classification level as a CQL field, to filter content by it ([CONFCLOUD-84214](https://jira.atlassian.com/browse/CONFCLOUD-84214)), and letting admins make a level mandatory when people create or edit a page ([CONFCLOUD-84933](https://jira.atlassian.com/browse/CONFCLOUD-84933)).
+
+## What can teams without Guard Premium do?
+
+Without Guard Premium there are no native classification levels, so the options are a visible marking plus the access controls Confluence already has. Labels are "key words that you can add to pages, live docs, and attachments to make them easier to group and find" ([labels](https://support.atlassian.com/confluence-cloud/docs/use-labels-to-organize-your-content/)), so a confidential label makes sensitive pages easy to list, but it protects nothing.
+
+Protection comes from elsewhere:
+
+- **Page restrictions** set view and edit access on individual content. "You can't restrict access to content on the free plan" ([restrictions](https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/)).
+- **Without any Guard plan**, a data security policy can still control Marketplace and custom app access to content, with overrides by space that apply to all apps or none ([data security policies](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/)).
+- **Guard Standard** adds the other policy controls (export, attachment download, public links, anonymous access and Atlassian MCP server access) with overrides by space, so they can be blocked for a sensitive space, just not by classification level ([data security policies](https://support.atlassian.com/security-and-access-policies/docs/what-is-a-data-security-policy/)).
+
+## A classification banner without Guard Premium
+
+If your policy asks for a sensitivity marking people can see on the page and in exported files, and Guard Premium is not on the table, this is where [Expanded Macro Collection](/apps/expanded-macro-collection/), an app we build, fits. Its Page Classification Banner is one of 13 Confluence macros, and its classification banners carry into PDF and Word. A classification keeps the account ID of whoever set it, every macro reads Confluence with the viewer's own permissions, and the app is built on Forge with no outbound calls, for Confluence Cloud only. To be clear about what it is: a banner is a label, like a native level with no policy behind it. It does not restrict who can open the page, block an export or detect sensitive content, so pair it with page restrictions for anything confidential. The [documentation](/documentation/expanded-macro-collection/overview/) covers the macros, and there is a 30-day free trial on the [Marketplace listing](https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-data-classification&utm_content=closing).
