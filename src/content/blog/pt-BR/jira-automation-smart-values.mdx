@@ -1,0 +1,75 @@
+---
+lang: pt-BR
+translationKey: jira-automation-smart-values
+title: "Smart values no Jira: a sintaxe da automação para campos, datas, listas e condições"
+metaTitle: "Smart values no Jira: campos, datas, listas e if"
+description: "Como funcionam os smart values no Jira automation: a notação de ponto entre chaves duplas, ler um campo pelo nome ou pelo ID, formatar datas com now e plusDays, iterar e juntar listas, escrever condições if e equals, e testar um valor com uma Log action no audit log."
+metaDescription: "Smart values no Jira: sintaxe de chaves duplas, campos por nome ou ID, datas com now e plusDays, listas com join, condições if e teste com Log action."
+pubDate: 2026-12-14
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-automation-smart-values.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com um grande campo de entrada arredondado em azul-marinho com brilho laranja suave por dentro, um trilho verde-azulado entrando pela esquerda que leva três pequenas fichas verde-azuladas (um calendário, um gráfico de barras e um garfo), um pequeno ponto dourado e um ponto laranja acima, e uma onda verde-azulada na base.'
+draft: false
+---
+*Um smart value vale o que vale a sintaxe ao redor dele. Uma chave fora do lugar e a regra escreve o texto literal em vez do dado que você queria.*
+
+Os smart values no Jira são as variáveis que você coloca em uma regra de automação para trazer dados ao vivo: a chave do item de trabalho, uma data de entrega, os nomes de um campo de múltipla escolha, o resultado de uma condição. Este guia cobre a sintaxe que todos compartilham, como ler um campo pelo nome ou pelo ID, as funções de data e de lista que mais aparecem, como escrever condições `if` e `equals`, e como testar um valor com uma Log action antes de confiar nele em uma regra.
+
+## O que são smart values no Jira?
+
+Um smart value é uma variável dinâmica escrita em uma sintaxe específica. A página da Atlassian sobre [o que são smart values](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) descreve a sintaxe como notação de ponto dentro de chaves duplas, escrita como uma hierarquia que começa por um objeto de nível superior e segue por propriedades desse objeto, como em `{{object.property.subProperty}}`. Assim, `{{issue}}` é o objeto de nível superior, `{{issue.summary}}` é uma propriedade e `{{issue.assignee.displayName}}` é uma subpropriedade. Encadear propriedades desse jeito se chama chaining.
+
+Duas regras poupam a maior parte do tempo que se perde aqui. Primeiro, a mesma página observa que propriedades com mais de uma palavra usam a capitalização camelCase, então é `{{issue.issueType.name}}`, e não `issue.issue type`. Segundo, as funções vêm sempre seguidas de parênteses, e é por isso que você distingue uma função de uma propriedade: `{{now.plusDays(5)}}` pega a data e a hora atuais (`{{now}}`) e soma cinco dias, e `{{issue.summary.toLowerCase()}}` deixa o resumo em minúsculas. Os parênteses podem estar vazios, mas estão sempre lá.
+
+Os smart values vivem dentro das regras de automação, e as regras consomem uma cota mensal de uso. Como essa cota é contada, e o que a gasta, é um assunto à parte no nosso guia sobre [os limites da automação no Jira](/pt-BR/blog/jira-automation-usage-limits/).
+
+## Onde entram os smart values, e como testar um?
+
+Os smart values entram em qualquer campo de regra que aceite texto, como o corpo de um comentário ou de um e-mail. A página da Atlassian sobre [o que são smart values](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) diz que um campo mostra chaves duplas ao lado quando aceita smart values, e que você só vê os valores válidos para a regra que está editando, conforme o gatilho e os passos dela. Para inserir um, selecione o botão `{}` no campo de texto para abrir a lista de smart values compatíveis e copie o que quiser. Para checar sua entrada antes de salvar, os passos da Atlassian são abrir More actions e "select Check for errors".
+
+Testar importa porque um smart value errado não gera erro: ele não imprime nada, ou imprime o texto literal. A página da Atlassian sobre [encontrar o smart value de um campo](https://support.atlassian.com/cloud-automation/docs/find-the-smart-value-for-a-field/) dá o teste mais rápido: "use the Manual trigger with Log action. The result displays in the audit log." Monte uma regra descartável com um Manual trigger e uma Log action, ponha o smart value na mensagem de log, rode e leia o resultado no audit log. Quando estiver certo, leve-o para a regra de verdade.
+
+## Ler um campo: pelo nome ou pelo ID
+
+Os campos podem ser alcançados de duas formas. A página da Atlassian sobre [encontrar smart values de um item de trabalho do Jira](https://support.atlassian.com/cloud-automation/docs/find-the-smart-value-for-a-field/) mostra que a forma completa do campo de prioridade é `{{issue.fields.priority.name}}`, e que o trecho `fields` não é obrigatório, então dá para encurtar para `{{issue.priority.name}}`. O mesmo vale para campos personalizados: você pode escrever o ID, `{{customfield_10034.value}}`, ou substituir pelo nome do campo, `{{Cascade List.value}}`, o que, segundo a Atlassian, deixa o smart value mais fácil de ler.
+
+Essas duas formas não são iguais quando um campo é renomeado. A [referência de smart values de item de trabalho](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-issues/) da Atlassian é explícita sobre `{{issue.[Custom Field].id}}`: "returns the unique id for the field assigned by Jira. It is better to use this than name as it cannot be changed." Se alguém renomeia o campo, uma regra que o referenciava pelo nome para de corresponder; a que usava o ID continua funcionando. Para regras que precisam durar, use o ID.
+
+Quando um smart value não está no seletor, você pode ler o nome e o ID exatos do campo no JSON do item de trabalho. Os passos da Atlassian são abrir `https://<yourinstanceurl>/rest/api/2/issue/<issuekey>?expand=names`, em que o parâmetro `?expand=names` adiciona um dicionário de nomes no topo do JSON que lista cada id `customfield_` ao lado do seu rótulo, para você casar o id com o campo que quer. Os campos principais dispensam a busca: `{{issue.key}}` devolve a chave do item de trabalho, `{{issue.summary}}` o resumo e `{{issue.status.name}}` o status.
+
+## Smart values de datas: now, plusDays e format
+
+As datas são onde formatação e aritmética se encontram. A página de [exemplos com datas](https://support.atlassian.com/cloud-automation/docs/examples-of-using-smart-values-with-dates/) da Atlassian cobre as datas de criação, atualização, entrega e resolução, e as mesmas funções valem para um campo de data personalizado, como `{{issue.MyDateFieldName}}`.
+
+Para remodelar uma data, ponha o formato no final. Você pode usar um formato embutido, como `{{issue.created.jqlDateTime}}`, ou especificar o seu: `{{issue.dueDate.format("dd/MM/yyyy")}}`. Para fazer contas, a página mostra `{{now.plusDays(7)}}` para somar sete dias ao momento atual, e as funções se encadeiam, como em `{{issue.created.withDayOfMonth(1).withMonth(11)}}`, que move a data de criação para o dia 1º de novembro. Para contas de dias úteis existe `{{now.plusBusinessDays(6)}}`, e a Atlassian define dias úteis como de segunda a sexta, das 9h às 18h. Para medir um intervalo, o método `diff` recebe outra data e uma unidade: `{{now.diff(issue.created).days}}` devolve o número de dias entre duas datas.
+
+Um padrão pega muita gente. A página da Atlassian afirma: "by default, dates are displayed in the 'UTC' time zone." Se uma data aparece com um dia de diferença, costuma ser por isso; a página mostra `{{issue.created.convertToTimeZone("Australia/Sydney")}}` para movê-la e `{{issue.created.convertToTimeZone(issue.reporter.timeZone)}}` para imprimi-la no fuso do próprio relator.
+
+## Smart values de listas: iterar e juntar
+
+Alguns campos guardam mais de um valor, como um campo de múltipla escolha, os componentes ou os comentários. A página de [exemplos com listas](https://support.atlassian.com/cloud-automation/docs/examples-of-using-smart-values-with-lists/) da Atlassian mostra primeiro a forma mais simples: para um campo de caixas de seleção, `{{issue.Sydney attractions.value}}` imprime uma lista separada por vírgulas, `Harbour Bridge, Opera House, Bondi Beach`. Para trocar o separador, a página usa `{{issue.Sydney attractions.value.join(" ")}}` para juntar os valores com um espaço.
+
+Para controle total, itere. A sintaxe envolve a lista em `{{#...}}` e `{{/}}`, aplicando o texto interno a cada item. A página da Atlassian sobre [o que são smart values](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) traz um exemplo claro com comentários: `{{#issue.comments}}Author: {{author.displayName}}{{/}}`, e alerta que, ao usar `#`, você "must close the expression with `{{/}}`". A [referência de item de trabalho](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-issues/) acrescenta os modificadores que você usa dentro ou fora de um laço: `{{issue.comments.size}}` devolve o número de comentários e `{{issue.comments.last.body}}` devolve o corpo do último.
+
+## Lógica condicional: if, equals, and, or
+
+Para imprimir texto só quando algo é verdadeiro, use uma condição. A página da Atlassian sobre [lógica condicional](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-conditional-logic/) diz que esses smart values servem em ações que envolvem campos de texto, como as ações Add comment ou Send email, para imprimir saídas com base em lógica condicional.
+
+Os blocos de construção são pequenos. `{{if(smartValue, "value if true", "value if false")}}` escolhe entre duas strings: essa é a forma em linha. Há também a forma de bloco, `{{#if(condition)}}...{{/}}`, que usa o mesmo `#` e o mesmo `{{/}}` de fechamento de um laço de lista e inclui o texto envolvido só quando a condição é verdadeira. Sobre `{{equals("string1", "string2")}}`, a Atlassian diz: "returns true if the two inputs are equal, and false if they aren't." E `and`, `or`, `not` e `exists` combinam ou invertem condições. O exemplo pronto da Atlassian usa a forma de bloco e compara números com `gt` e `lt`:
+
+```
+{{#if(and(issue.Votes.gt(100),issue.Votes.lt(150)))}}
+Moderately Popular issue
+{{/}}
+```
+
+Esse comentário só é adicionado quando o campo Votes está acima de 100 e abaixo de 150. Os exemplos dessa mesma página costumam partir de uma ação `Lookup work items` que já reuniu um conjunto de itens de trabalho para a regra tratar um a um. Montar bem esse conjunto é tarefa de JQL; nosso guia de [JQL para admins do Jira](/pt-BR/blog/jira-jql-queries-for-administrators/) cobre como escrever a consulta.
+
+## Depurar smart values
+
+Dois hábitos impedem que uma regra imprima vazios. O primeiro é o teste com Log action acima: comprove o valor no audit log antes de ele chegar a um comentário ou e-mail que o cliente vê. O segundo é um valor padrão. A página da Atlassian sobre [o que são smart values](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) observa que um campo ausente devolve um valor vazio, e mostra como dar uma alternativa: `{{invalid reference|"Hello world"}}` imprime `Hello world` quando a referência está vazia. Dar um padrão a um smart value transforma um vazio silencioso em um texto que você escolheu.
+
+## A versão curta
+
+Um smart value do Jira é notação de ponto entre chaves duplas, com camelCase para propriedades de mais de uma palavra e parênteses em toda função. Leia um campo como `{{issue.priority.name}}`, ou pelo ID com `{{customfield_10034.value}}` quando o campo puder ser renomeado. Formate e desloque datas com `format(...)`, `plusDays(...)` e `convertToTimeZone(...)`, lembrando do padrão UTC. Itere listas com `{{#...}}{{/}}` e combine-as com `join`. Controle o texto com `if`, `equals`, `and` e `or`. E, antes que qualquer coisa vá ao ar, passe por um Manual trigger e uma Log action e leia o resultado no audit log.

@@ -1,0 +1,75 @@
+---
+lang: en
+translationKey: jira-automation-smart-values
+title: "Jira smart values: the automation syntax for fields, dates, lists and conditions"
+metaTitle: "Jira smart values: fields, dates, lists and logic"
+description: "How Jira smart values work in automation rules: the double-brace dot notation, reading a field by name or by ID, formatting dates with now and plusDays, iterating and joining lists, writing if and equals conditions, and testing a value with a Log action in the audit log."
+metaDescription: "Jira smart values explained: double-brace syntax, fields by name or ID, dates with now and plusDays, lists with join, if conditions, testing with a Log action."
+pubDate: 2026-12-14
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-automation-smart-values.jpg
+heroImageAlt: 'Flat illustration: a cream background with a large navy rounded input field glowing soft orange inside, a teal rail entering from the left that carries three small teal chips (a calendar, a bar chart and a fork), a small gold dot and an orange dot above, and a teal wave along the bottom.'
+draft: false
+---
+*A smart value is only as good as the syntax around it. One wrong brace and the rule writes the text literally instead of the data you meant.*
+
+Jira smart values are the variables you drop into an automation rule to pull in live data: the work item's key, a due date, the names in a multi-select, the result of a condition. This guide covers the syntax they share, how to read a field by name or by ID, the date and list functions that come up most, how to write `if` and `equals` conditions, and how to test a value with a Log action before you trust it in a rule.
+
+## What are Jira smart values?
+
+A smart value is a dynamic variable written in a specific syntax. Atlassian's page on [what smart values are](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) describes it as "dot notation inside double mustache brackets", written as a hierarchy "starting with a top-level object and followed by properties of that object", as in `{{object.property.subProperty}}`. So `{{issue}}` is the top-level object, `{{issue.summary}}` is a property, and `{{issue.assignee.displayName}}` is a sub-property. Connecting properties this way is called chaining.
+
+Two rules save most of the time people lose here. First, the same page notes that "multiword properties use camelCase capitalization", so it is `{{issue.issueType.name}}`, not `issue.issue type`. Second, functions are "always followed by parentheses", which is how you tell a function from a property: `{{now.plusDays(5)}}` takes the current date and time (`{{now}}`) and adds five days, and `{{issue.summary.toLowerCase()}}` lower-cases the summary. The parentheses may be empty, but they are always there.
+
+Smart values live inside automation rules, and rules draw on a monthly usage allowance. How that allowance is counted, and what burns it, is a topic of its own in our guide to [Jira automation limits](/blog/jira-automation-usage-limits/).
+
+## Where do smart values go, and how do you test one?
+
+Smart values go in rule fields that accept text, such as the comment body or an email. Atlassian's page on [what smart values are](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) says a field "will have double mustache brackets next to it" when it supports them, and that you only see the values valid for the rule you are editing, based on its trigger and steps. To insert one, select the `{}` button in the text field to open the list of compatible smart values, then copy the one you want. To check your input before saving, Atlassian's steps are to open More actions and "select Check for errors".
+
+Testing matters because a smart value that is wrong does not error: it prints nothing, or prints the literal text. Atlassian's page on [finding the smart value for a field](https://support.atlassian.com/cloud-automation/docs/find-the-smart-value-for-a-field/) gives the quickest test: "use the Manual trigger with Log action. The result displays in the audit log." Build a throwaway rule with a Manual trigger and a Log action, put the smart value in the log message, run it, and read the result in the audit log. When it looks right, move it into the real rule.
+
+## Reading a field: by name or by ID
+
+Fields can be reached two ways. Atlassian's page on [finding smart values for a Jira work item](https://support.atlassian.com/cloud-automation/docs/find-the-smart-value-for-a-field/) shows that the priority field's full form is `{{issue.fields.priority.name}}`, and that "the fields section is not required", so you can shorten it to `{{issue.priority.name}}`. The same holds for custom fields: you can write the ID, `{{customfield_10034.value}}`, or substitute the field's name, `{{Cascade List.value}}`, which Atlassian says makes the smart value "easier to read".
+
+Those two forms are not equal when a field gets renamed. Atlassian's [work item smart values reference](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-issues/) is explicit: `{{issue.[Custom Field].id}}` "returns the unique id for the field assigned by Jira. It is better to use this than name as it cannot be changed." If someone renames the field, a rule that referenced it by name stops matching; one that referenced it by ID keeps working. For rules that have to last, use the ID.
+
+When a smart value is not in the picker, you can read the field's exact name and ID from the work item's JSON. Atlassian's steps are to open `https://<yourinstanceurl>/rest/api/2/issue/<issuekey>?expand=names`, where the `?expand=names` parameter adds a names dictionary at the top of the JSON that lists each `customfield_` id next to its label, so you can match the id to the field you mean. The core fields need no lookup: `{{issue.key}}` returns the work item's key, `{{issue.summary}}` its summary, and `{{issue.status.name}}` its status.
+
+## Smart values for dates: now, plusDays and format
+
+Dates are where formatting and arithmetic come together. Atlassian's page of [date examples](https://support.atlassian.com/cloud-automation/docs/examples-of-using-smart-values-with-dates/) covers the created, updated, due date and resolution dates, and the same functions work on a date-picker custom field such as `{{issue.MyDateFieldName}}`.
+
+To reshape a date, add the format at the end. You can use a built-in format such as `{{issue.created.jqlDateTime}}`, or specify your own: `{{issue.dueDate.format("dd/MM/yyyy")}}`. To do arithmetic, the page shows `{{now.plusDays(7)}}` to add seven days to the current time, and functions chain, as in `{{issue.created.withDayOfMonth(1).withMonth(11)}}`, which shifts the created date to the 1st of November. For working-day math there is `{{now.plusBusinessDays(6)}}`, where Atlassian defines business days as "Monday through Friday, 9am to 6pm". To measure a gap, the `diff` method takes another date and a unit: `{{now.diff(issue.created).days}}` returns the number of days between two dates.
+
+One default catches people out. Atlassian's page states that "by default, dates are displayed in the 'UTC' time zone". If a date lands a day off, that is usually why; the page shows `{{issue.created.convertToTimeZone("Australia/Sydney")}}` to move it, and `{{issue.created.convertToTimeZone(issue.reporter.timeZone)}}` to print it in the reporter's own time zone.
+
+## Smart values for lists: iterate and join
+
+Some fields hold more than one value, such as a multi-select, the components, or the comments. Atlassian's page of [list examples](https://support.atlassian.com/cloud-automation/docs/examples-of-using-smart-values-with-lists/) shows the simplest form first: for a checkbox field, `{{issue.Sydney attractions.value}}` prints a comma-separated list, `Harbour Bridge, Opera House, Bondi Beach`. To change the separator, Atlassian's page uses `{{issue.Sydney attractions.value.join(" ")}}` to join the values with a space.
+
+For full control, iterate. The syntax wraps the list in `{{#...}}` and `{{/}}`, applying the inner text to each item. Atlassian's page on [what smart values are](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) gives a clear example on comments: `{{#issue.comments}}Author: {{author.displayName}}{{/}}`, and warns that when you use `#` you "must close the expression with `{{/}}`". The [work item reference](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-issues/) adds the modifiers you reach for inside or outside a loop: `{{issue.comments.size}}` returns the number of comments, and `{{issue.comments.last.body}}` returns the body of the last one.
+
+## Conditional logic: if, equals, and, or
+
+To print text only when something is true, use a condition. Atlassian's page on [conditional logic](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-conditional-logic/) says these smart values "can be used with actions where text fields are involved, such as the Add comment or Send email actions", to "print outputs based on conditional logic".
+
+The building blocks are small. `{{if(smartValue, "value if true", "value if false")}}` picks between two strings: that is the inline form. There is also a block form, `{{#if(condition)}}...{{/}}`, which uses the same `#` and closing `{{/}}` as a list loop and includes the wrapped text only when the condition is true. `{{equals("string1", "string2")}}` "returns true if the two inputs are equal, and false if they aren't". And `and`, `or`, `not` and `exists` combine or invert conditions. Atlassian's worked example uses the block form and compares numbers with `gt` and `lt`:
+
+```
+{{#if(and(issue.Votes.gt(100),issue.Votes.lt(150)))}}
+Moderately Popular issue
+{{/}}
+```
+
+That comment is added only when the Votes field is above 100 and below 150. The same page's examples often start from a Lookup work items action that has already gathered a set of work items for the rule to act on one by one. Building that set well is a JQL task; our guide to [JQL for Jira admins](/blog/jira-jql-queries-for-administrators/) covers writing the query.
+
+## Debugging smart values
+
+Two habits keep a rule from printing blanks. The first is the Log-action test above: prove the value in the audit log before it reaches a customer-facing comment or email. The second is a default. Atlassian's page on [what smart values are](https://support.atlassian.com/cloud-automation/docs/what-are-smart-values/) notes that a missing field "will return an empty value", and shows how to supply a fallback: `{{invalid reference|"Hello world"}}` prints `Hello world` when the reference is empty. Giving a smart value a default turns a silent blank into text you chose.
+
+## The short version
+
+A Jira smart value is dot notation inside double braces, with camelCase for multiword properties and parentheses on every function. Read a field as `{{issue.priority.name}}`, or by ID with `{{customfield_10034.value}}` when the field might be renamed. Format and shift dates with `format(...)`, `plusDays(...)` and `convertToTimeZone(...)`, remembering the UTC default. Iterate lists with `{{#...}}{{/}}` and combine them with `join`. Gate text with `if`, `equals`, `and` and `or`. And before any of it goes live, run it through a Manual trigger and a Log action and read the result in the audit log.
