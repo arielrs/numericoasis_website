@@ -1,0 +1,69 @@
+---
+lang: en
+translationKey: jira-import-csv
+title: "Jira import CSV: load work items into an existing space without duplicates"
+metaTitle: "Jira import CSV: existing space, no duplicates"
+description: "How to import a CSV into Jira: the one required column, the External System Import wizard, mapping columns to fields and values, linking parents and subtasks in one file, updating existing work items instead of creating duplicates, and the date and value errors that stop an import."
+metaDescription: "Jira import CSV explained: the required Summary column, import wizard, field and value mapping, parents and subtasks, updating by Work item Key, date errors."
+pubDate: 2026-12-15
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-import-csv.jpg
+heroImageAlt: 'Flat illustration: a cream background with a navy spreadsheet grid on the left, three pale rounded row chips leaving its right edge along three teal rails that arc into a shallow navy tray on the right holding stacked rounded rows glowing soft orange, a small gold dot and an orange dot floating above, and a teal wave along the bottom.'
+draft: false
+---
+*The importer does exactly what you map it to. Point it at the wrong date format, or forget the Summary column, and it fails before the first work item lands.*
+
+To import a CSV into Jira is to move a list from a spreadsheet or another tool into a space you already have, without retyping it. This guide covers preparing the file, running the External System Import wizard, mapping columns to fields and values, linking parents and subtasks in one pass, updating work items you already have instead of creating duplicates, and the errors that stop an import. Every step here comes from Atlassian's own CSV import documentation.
+
+## How do you import a CSV into Jira?
+
+The importer lives in the admin area. Atlassian's guide to [importing work into an existing space using CSV](https://support.atlassian.com/jira-software-cloud/docs/import-issues-into-an-existing-space-in-jira-using-csv/) gives the path: open Settings, then System, then "select External system import", "Select CSV as the import source", and "Select the existing Space you want to import work items into." There is a limit worth knowing first: that same page says "Jira Service Management spaces aren't supported. You can only import into existing Jira Software and Jira Work Management spaces."
+
+Who can run it depends on the space. Atlassian states that "Site and organization admins can import content into both company-managed and team-managed spaces. Other users can import content only into team-managed spaces." If you are not an admin, the same page offers a second route: "hover over Spaces in the sidebar and select Create space, then select Import data."
+
+Deciding what to carry across from another tool is a separate job; our guide to [moving Smartsheet into Jira and Confluence](/blog/smartsheet-to-jira-and-confluence/) covers choosing what to move before any of this.
+
+## Prepare the CSV file
+
+The file has one hard requirement and a few formatting rules. Atlassian's page on [importing data from a CSV file](https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/) says "The header row must contain a column for Summary data", and lists Summary as "the only required field". The header row is what drives the mapping: "The CSV file import wizard uses the CSV file header row to determine how to map data from the file's 2nd row and beyond to fields in Jira", so "make sure every column header in your CSV matches a field key that exists in your Jira space", and the header row "should avoid containing any punctuation (apart from the commas separating each column)."
+
+The content rules are standard CSV. "All fields are separated by commas", and "Any piece of content (including commas and new lines) is enclosed in quotes" (Excel and OpenOffice quote for you). To keep text that runs across lines, wrap it in double-quote marks, which Atlassian uses "to capture data that spans multiple lines." To keep a literal double quote, you double it: the page's example `"Clicking the ""Add"" button results in a page not found error"` is stored as `Clicking the "Add" button`.
+
+To put several values in one field (components, labels, Fix Version), repeat the header: "your CSV file must specify the same column name for each value you wish to import to the same field", and "the number of column names specified must match the maximum number of values to be aggregated into the mapped field."
+
+Size matters for speed. Atlassian's recommended number of work items per file is 1500, and for anything large it advises "splitting data in large CSV files into smaller batches and importing them separately."
+
+## Import into an existing space and map the columns
+
+With the file ready, start the wizard. In Settings, open System; in the Import and Export section Atlassian says to "click External System Import and then click CSV", and "If you see the new import experience, select switch to the old experience to go to the CSV file import wizard." Leave the existing-configuration-file option unchecked for a first run: "At the end of the CSV import process, Jira will create a configuration file that you can use for subsequent CSV imports." Under Advanced you "change the file encoding (UTF-8 by default) and CSV delimiter", and if your separator is not a comma you "specify that character in the CSV Delimiter field."
+
+The next screen sets the space and the date format. You pick "Select a space" for a single target or "Defined in CSV" for many, enter an "Email Suffix for New Users" for anyone the import has to create, and set the "Date format in import file", which Atlassian says you specify "using syntax that complies with the Java SimpleDateFormat." Getting this field right is what prevents the date errors below.
+
+Then you map. In the field-mapping step you tick each column to import and choose the Jira field it feeds, and "You must select the Summary field in order to proceed to the next step." To change values on the way in, "select the Map field value checkboxes next to the appropriate fields." In the value-mapping step you "specify the Jira field values for each CSV file field value", and you "leave a field blank if you want to import the value as is"; new Priority or Resolution values can be created with "Add new", but statuses cannot: the existing-space guide says "You can only map to existing statuses and priorities. New ones can't be created." When everything is mapped you "Begin Import", and you "can download a detailed log" and "save the configuration of this import" for next time.
+
+Two mismatches fail an import outright. "Status and Priority values in your CSV must match existing values configured in your space; unmapped or invalid values will lead to import failures", and more broadly "No new configuration elements can be added during import." Company-managed and team-managed spaces differ here: in a company-managed space "you can create new work types, custom fields, and custom field options, if required", while in a team-managed space "all fields, statuses, work types, and custom fields must already exist in the space." Our guide to [team-managed vs company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) explains which one you are in.
+
+## Import parents and subtasks in one file
+
+A hierarchy comes from three extra columns. Add a Work item ID column, a Work type column and a Parent column; give every row a unique sequential number in its Work item ID column, and in a child row put the parent's Work item ID number in the Parent column. Order counts: Atlassian's page lists the parent rows before their subtasks or child rows, and tells you to check that any parent keys you reference already exist in the same file or in the space. During mapping, "select the appropriate hierarchy level from the dropdowns." If you import into several spaces at once, the same columns can "create cross-space parent and child relationships in your CSV file." This Work item ID is only a sequential number that links rows inside the one file; it is not the real work item key that drives updates in the next section.
+
+## Update work items instead of creating duplicates
+
+Run the same import twice and you get duplicates, unless you tell Jira which rows are updates. The existing-space guide: "To update existing work items, make sure your CSV contains an Work item Key column populated with the keys of the work items you want to update (for example, PROJ-123), and map this column to the Work item Key field in Jira." The behaviour is then split: "Rows matching existing issues in your space will update supported fields on those issues. Any other rows such as those without a work item key or with unmatched rows will be created as new work items." So a key column turns a re-import into an update rather than a second copy.
+
+Some fields will not update this way. Atlassian lists them: "you can't update some fields through CSV import: Reporter, Resolution, Resolved date, Watchers, Voters, and Security level." To empty a field instead of setting it, the admin page shows a marker: `<<!clear!>>` in a value cell "removes labels" (and other values) on an update row.
+
+## Save the configuration and test a small batch first
+
+Because an import cannot add configuration and fails on the first bad value, prove it on a few rows before the whole file. Import a handful of work items, let Jira "save the configuration of this import", check the result, then reuse that saved configuration for the full file. This is also why Atlassian recommends "splitting data in large CSV files into smaller batches": a small batch surfaces a date or status problem in seconds instead of after an hour-long run.
+
+## Common CSV import errors
+
+The error Atlassian's [common CSV questions and known issues](https://support.atlassian.com/jira-cloud-administration/docs/common-csv-file-questions-and-known-issues/) page answers first is about dates. It shows the typical message, "Invalid date format. Please enter the date in the format MMM/dd/yy", and explains the two formats in play: "The date format for custom fields must match the Date format in input file which has a default format of yyyyMMddHHmmss", while "Jira system date fields such as Created, Updated and Due Date use yyyy-MM-dd HH:mm:ss." So set the "Date format in import file" field to the format you used for your custom date columns, and write any Created, Updated or Due Date column in yyyy-MM-dd HH:mm:ss, the format those system fields expect.
+
+The other frequent question is about value mapping. Atlassian: "Why does the importer always ask me to map values to column (at Step 3 of 5)? It is because you have selected Map Field Value for the particular columns. To use the values from the CSV, you need just to map the column to the Corresponding Jira field." Untick Map field value for any column you want to import as-is, and that extra step disappears.
+
+## The short version
+
+Give the file a Summary column and headers that match your space's fields, and a consistent date format in your custom date columns. Run System, External System Import, CSV, pick the existing space, set the date format to match those columns, map columns to fields and values, and Begin Import. For a hierarchy, add Work item ID, Work type and Parent columns with parents listed first. To update instead of duplicate, include a Work item Key column and map it; rows that match a key update, rows that do not become new work items. Statuses and priorities must already exist, so test a small batch, save the configuration, and only then run the whole file.

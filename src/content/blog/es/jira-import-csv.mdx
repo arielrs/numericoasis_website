@@ -1,0 +1,69 @@
+---
+lang: es
+translationKey: jira-import-csv
+title: "Importar CSV en Jira: cargar elementos de trabajo en un espacio existente sin duplicados"
+metaTitle: "Importar CSV en Jira: a un espacio existente"
+description: "Cómo importar un CSV en Jira: la única columna obligatoria, el asistente External System Import, la asignación de columnas a campos y valores, enlazar padres y subtareas en un solo archivo, actualizar elementos de trabajo en lugar de crear duplicados, y los errores de fecha y de valor que detienen una importación."
+metaDescription: "Importar CSV en Jira: Summary obligatorio, External System Import, asignar campos y valores, padres y subtareas, errores de fecha y actualizar por clave."
+pubDate: 2026-12-15
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-import-csv.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con una cuadrícula de hoja de cálculo azul marino a la izquierda, tres pequeñas fichas de fila redondeadas y claras saliendo por su borde derecho por tres rieles verde azulados que se curvan hasta una bandeja baja azul marino a la derecha con filas redondeadas apiladas brillando en naranja suave, un pequeño punto dorado y un punto naranja flotando encima, y una onda verde azulada en la base.'
+draft: false
+---
+*El importador hace exactamente lo que le asignas. Apúntalo al formato de fecha equivocado, u olvida la columna Summary, y falla antes de que entre el primer elemento de trabajo.*
+
+Importar un CSV en Jira es mover una lista desde una hoja de cálculo u otra herramienta a un espacio que ya tienes, sin volver a escribirla. Esta guía cubre preparar el archivo, ejecutar el asistente External System Import, asignar columnas a campos y valores, enlazar padres y subtareas en una sola pasada, actualizar elementos de trabajo que ya tienes en lugar de crear duplicados, y los errores que detienen una importación. Cada paso aquí viene de la propia documentación de importación de CSV de Atlassian.
+
+## ¿Cómo importar un CSV en Jira?
+
+El importador está en el área de administración. La guía de Atlassian sobre [importar trabajo a un espacio existente con CSV](https://support.atlassian.com/jira-software-cloud/docs/import-issues-into-an-existing-space-in-jira-using-csv/) da la ruta: abre Settings, luego System, y después "select External system import", "Select CSV as the import source", y selecciona el espacio existente al que quieres importar los elementos de trabajo. Hay un límite que conviene saber antes: esa misma página dice "Jira Service Management spaces aren't supported. You can only import into existing Jira Software and Jira Work Management spaces."
+
+Quién puede ejecutarlo depende del espacio. Atlassian afirma que "Site and organization admins can import content into both company-managed and team-managed spaces. Other users can import content only into team-managed spaces." Si no eres admin, la misma página ofrece una segunda vía: "hover over Spaces in the sidebar and select Create space, then select Import data."
+
+Decidir qué traer de otra herramienta es un trabajo aparte; nuestra guía sobre [mover Smartsheet a Jira y Confluence](/es/blog/smartsheet-to-jira-and-confluence/) cubre elegir qué mover antes de todo esto.
+
+## Prepara el archivo CSV
+
+El archivo tiene un requisito firme y unas pocas reglas de formato. La página de Atlassian sobre [importar datos desde un archivo CSV](https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/) dice "The header row must contain a column for Summary data", y enumera Summary como "the only required field". La fila de encabezado es lo que guía la asignación: "The CSV file import wizard uses the CSV file header row to determine how to map data from the file's 2nd row and beyond to fields in Jira", así que "make sure every column header in your CSV matches a field key that exists in your Jira space", y la fila de encabezado "should avoid containing any punctuation (apart from the commas separating each column)."
+
+Las reglas de contenido son las del CSV estándar. "All fields are separated by commas", y "Any piece of content (including commas and new lines) is enclosed in quotes" (Excel y OpenOffice ponen las comillas por ti). Para conservar texto que cruza líneas, enciérralo en comillas dobles, que Atlassian usa "to capture data that spans multiple lines." Para conservar una comilla doble literal, la duplicas: el ejemplo de la página `"Clicking the ""Add"" button results in a page not found error"` se guarda como `Clicking the "Add" button`.
+
+Para poner varios valores en un mismo campo (componentes, labels, Fix Version), repite el encabezado: "your CSV file must specify the same column name for each value you wish to import to the same field", y "the number of column names specified must match the maximum number of values to be aggregated into the mapped field."
+
+El tamaño importa para la velocidad. El número de elementos de trabajo por archivo recomendado por Atlassian es 1500, y para cualquier archivo grande aconseja "splitting data in large CSV files into smaller batches and importing them separately."
+
+## Importa a un espacio existente y asigna las columnas
+
+Con el archivo listo, inicia el asistente. En Settings, abre System; en la sección Import and Export Atlassian dice que hagas "click External System Import and then click CSV", y "If you see the new import experience, select switch to the old experience to go to the CSV file import wizard." Deja sin marcar la opción de archivo de configuración existente en la primera vez: "At the end of the CSV import process, Jira will create a configuration file that you can use for subsequent CSV imports." En Advanced "change the file encoding (UTF-8 by default) and CSV delimiter", y si el separador no es una coma "specify that character in the CSV Delimiter field."
+
+La pantalla siguiente define el espacio y el formato de fecha. Eliges "Select a space" para un destino único o "Defined in CSV" para varios, indicas un "Email Suffix for New Users" para quien la importación tenga que crear, y defines el "Date format in import file", que Atlassian pide especificar "using syntax that complies with the Java SimpleDateFormat." Acertar ese campo es lo que evita los errores de fecha más abajo.
+
+Luego asignas. En el paso de asignación de campos marcas cada columna a importar y eliges el campo de Jira que alimenta, y "You must select the Summary field in order to proceed to the next step." Para cambiar valores a la entrada, "select the Map field value checkboxes next to the appropriate fields." En el paso de asignación de valores "specify the Jira field values for each CSV file field value", y "leave a field blank if you want to import the value as is"; los valores nuevos de Priority o Resolution se crean con "Add new", pero los estados no: la guía del espacio existente dice "You can only map to existing statuses and priorities. New ones can't be created." Con todo asignado haces "Begin Import", y "can download a detailed log" y "save the configuration of this import" para la próxima vez.
+
+Dos desajustes hacen fallar la importación de inmediato. "Status and Priority values in your CSV must match existing values configured in your space; unmapped or invalid values will lead to import failures", y, de forma más amplia, "No new configuration elements can be added during import." Los espacios company-managed y team-managed difieren aquí: en un espacio company-managed "you can create new work types, custom fields, and custom field options, if required", mientras que en un espacio team-managed "all fields, statuses, work types, and custom fields must already exist in the space." Nuestra guía sobre [espacios team-managed y company-managed](/es/blog/team-managed-vs-company-managed-spaces/) explica en cuál estás.
+
+## Importa padres y subtareas en un solo archivo
+
+Una jerarquía viene de tres columnas extra. Añade una columna `Work item ID`, una columna `Work type` y una columna `Parent`; dale a cada fila un número secuencial único en su columna `Work item ID` y, en una fila hija, pon el número `Work item ID` del padre en la columna `Parent`. El orden cuenta: la página de Atlassian lista las filas de los padres antes de sus subtareas o filas hijas, y pide comprobar que cualquier clave de padre que referencies ya exista en el mismo archivo o en el espacio. En la asignación, "select the appropriate hierarchy level from the dropdowns." Si importas a varios espacios a la vez, las mismas columnas pueden "create cross-space parent and child relationships in your CSV file." Este `Work item ID` es solo un número secuencial que enlaza filas dentro del mismo archivo; no es la clave real del elemento de trabajo que impulsa las actualizaciones en la sección siguiente.
+
+## Actualiza elementos de trabajo en lugar de crear duplicados
+
+Ejecuta la misma importación dos veces y obtienes duplicados, a menos que le digas a Jira qué filas son actualizaciones. Según la guía del espacio existente, para actualizar elementos de trabajo existentes, comprueba que tu CSV tenga una columna `Work item Key` rellenada con las claves de los elementos de trabajo que quieres actualizar (por ejemplo, PROJ-123) y asigna esa columna al campo `Work item Key` de Jira. El comportamiento se divide entonces, según la misma guía: las filas que coinciden con elementos de trabajo existentes en tu espacio actualizan los campos admitidos en esos elementos, y cualquier otra fila, como las que no tienen clave de elemento de trabajo o no encuentran coincidencia, se crea como un elemento de trabajo nuevo. Así, una columna de clave convierte una reimportación en una actualización, y no en una segunda copia.
+
+Algunos campos no se actualizan por esta vía. Atlassian los enumera: "you can't update some fields through CSV import: Reporter, Resolution, Resolved date, Watchers, Voters, and Security level." Para vaciar un campo en lugar de rellenarlo, la página de administración muestra un marcador: `<<!clear!>>` en una celda de valor "removes labels" (y otros valores) en una fila de actualización.
+
+## Guarda la configuración y prueba un lote pequeño primero
+
+Como una importación no puede añadir configuración y falla en el primer valor incorrecto, pruébala en unas pocas filas antes del archivo entero. Importa un puñado de elementos de trabajo, deja que Jira "save the configuration of this import", revisa el resultado y luego reutiliza esa configuración guardada para el archivo completo. Es también por eso que Atlassian recomienda "splitting data in large CSV files into smaller batches": un lote pequeño revela un problema de fecha o de estado en segundos, y no después de una corrida de una hora.
+
+## Errores comunes al importar un CSV
+
+El error que la página de Atlassian sobre [preguntas comunes y problemas conocidos de CSV](https://support.atlassian.com/jira-cloud-administration/docs/common-csv-file-questions-and-known-issues/) responde primero es sobre fechas. Muestra el mensaje típico, "Invalid date format. Please enter the date in the format MMM/dd/yy", y explica los dos formatos en juego: "The date format for custom fields must match the Date format in input file which has a default format of yyyyMMddHHmmss", mientras que "Jira system date fields such as Created, Updated and Due Date use yyyy-MM-dd HH:mm:ss." Así que define el campo "Date format in import file" con el formato que usaste en tus columnas de fecha personalizadas, y escribe cualquier columna Created, Updated o Due Date en yyyy-MM-dd HH:mm:ss, el formato que esos campos de sistema esperan.
+
+La otra pregunta frecuente es sobre la asignación de valores. Atlassian: "Why does the importer always ask me to map values to column (at Step 3 of 5)? It is because you have selected Map Field Value for the particular columns. To use the values from the CSV, you need just to map the column to the Corresponding Jira field." Desmarca Map field value en cualquier columna que quieras importar tal cual, y ese paso extra desaparece.
+
+## La versión corta
+
+Dale al archivo una columna Summary y encabezados que coincidan con los campos de tu espacio, y un formato de fecha consistente en tus columnas de fecha personalizadas. Ejecuta System, External System Import, CSV, elige el espacio existente, define el formato de fecha para que coincida con esas columnas, asigna columnas a campos y valores, y haz Begin Import. Para una jerarquía, añade las columnas `Work item ID`, `Work type` y `Parent`, con los padres listados primero. Para actualizar en lugar de duplicar, incluye una columna `Work item Key` y asígnala; las filas que coinciden con una clave actualizan, las que no se convierten en elementos de trabajo nuevos. Los estados y las prioridades ya deben existir, así que prueba un lote pequeño, guarda la configuración, y solo entonces ejecuta el archivo entero.
