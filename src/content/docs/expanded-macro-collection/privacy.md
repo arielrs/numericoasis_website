@@ -8,7 +8,7 @@ sourcePageId: "584908801"
 sourceTitle: "EMC - Privacy Policy"
 ---
 
-**Last Updated:** November 30, 2026 
+**Last Updated:** December 15, 2026 
 **App:** Expanded Macro Collection 
 **Vendor:** Numeric Oasis
 
@@ -38,7 +38,7 @@ We do **not** collect or store email addresses, IP addresses, passwords, authent
 
 **Content properties** (Page Status, Classification) are removed automatically by Confluence when the page is deleted.
 
-**App storage** (link index, acknowledgement records, classification index, configuration) is kept while the app is installed. Signing the same page again replaces that reader's earlier acknowledgement record. When a page is moved to the trash or deleted, its acknowledgement and classification records, and the records of its outgoing links, are deleted.
+**App storage** (link index, acknowledgement records, status and classification indexes, configuration) is kept while the app is installed. Each reader has one acknowledgement record per page: signing a new version label replaces it, and signing the same version again keeps the original. When a page is moved to the trash, the records of its outgoing links are deleted, and its acknowledgement, status and classification records are kept so a restored page keeps its audit trail. When a page is deleted permanently, those records are deleted too.
 
 ## 4. Data Sharing
 
@@ -56,7 +56,7 @@ Your data never leaves the Atlassian Cloud environment.
 
 ## 6. Data Deletion
 
-**On uninstall:** all app-stored data (link index, acknowledgement records, classification index, and configuration) is deleted from Atlassian Forge storage.
+**On uninstall:** all app-stored data (link index, acknowledgement records, status and classification indexes, and configuration) is deleted from Atlassian Forge storage.
 
 **Manual request:** contact us at [contact@numericoasis.com](mailto:contact@numericoasis.com) to request data deletion at any time.
 

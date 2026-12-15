@@ -8,6 +8,28 @@ sourcePageId: "584810516"
 sourceTitle: "EMC - Release Notes"
 ---
 
+## Version 2.4.0
+
+**Release Date:** December 2026
+
+### Governance and compliance
+
+- **Sign-off and Acknowledgement:** the Acknowledgements tab loads every sign-off in the space when you select Load sign-offs, with no record limit, and splits the CSV into parts of 5,000 rows. If loading stops, Continue picks up where it stopped.
+- **Sign-off and Acknowledgement:** moving a page to the trash keeps its sign-offs, so a restored page keeps its audit trail. They are deleted when the page is deleted permanently.
+- **Sign-off and Acknowledgement:** the macro no longer reads the whole roster on every view: it reads your own sign-off and the page's counts. Editors load the roster on request, 500 signers at a time. Signing the same version again keeps the original record and time.
+- **Audit CSV:** a cell that starts with =, +, -, @, a tab or a carriage return is neutralised, so a name or title can never run as a spreadsheet formula.
+
+### Security
+
+- Every Space Settings action that loads sign-offs or usage, or changes anything, checks on the server that you administer the space.
+- The space of a sign-off, status or classification now comes from Confluence's signed context, never the browser, so a sign-off can no longer be filed under another space.
+
+### Reports and indexing
+
+- **Status Rollup and Stale Content:** subtree scopes include pages at every depth, so counts can rise.
+- **Status and classification migrations** keep going past 500 pages, report the real totals, and say how many pages could not be moved.
+- **Referenced By and Related Pages:** the link index updates only what changed, keeps a link when a title lookup fails, and retries a failed write instead of dropping the link.
+
 ## Version 2.0.0
 
 **Release Date:** June 2026
