@@ -1,0 +1,58 @@
+---
+lang: es
+translationKey: jira-budget-tracking
+title: "Control de presupuesto de proyectos en Jira: define un presupuesto, sigue el gasto real y descubre dónde se detiene Jira"
+metaTitle: "Control de presupuesto en Jira: campos y límites"
+description: "Cómo hacer control de presupuesto de proyectos en Jira sin una app: un campo Number para el presupuesto previsto, worklogs o story points para el esfuerzo real, un filtro guardado y dos gadgets de dashboard para leerlo, el paso de la hoja de cálculo que la mayoría de los equipos añade y por qué envejece, y el punto exacto en el que el montaje nativo se queda sin la cuenta del dinero."
+metaDescription: "Control de presupuesto de proyectos en Jira sin app: un campo Number, worklogs para el esfuerzo, gadgets de dashboard y dónde se detiene Jira."
+pubDate: 2026-12-16
+tags: ["jira-administration", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/jira-budget-tracking.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con una tarjeta clara que muestra una barra horizontal, parte de ella rellena en teal y el resto en azul marino, una pequeña pila de monedas doradas junto a la tarjeta, una línea naranja suave que sube por encima y una ola teal en la base.'
+draft: false
+---
+*Jira registra horas, estados y story points con cuidado. El dinero no lo registra en ningún sitio. El control de presupuesto en Jira es el arte de convertir los tres primeros en el cuarto, y de saber dónde se acaba ese arte.*
+
+El control de presupuesto de proyectos en Jira suele girar en torno a una pregunta: ¿un espacio, un epic o un equipo está por debajo o por encima del presupuesto fijado para él? Jira guarda las piezas de una respuesta, pero no tiene campo de presupuesto ni tarifa en ninguna parte, y el formato `currency` de un campo `Number` solo cambia cómo se muestra el número, así que la respuesta es algo que montas tú. Esta guía construye el montaje nativo paso a paso: un campo para el presupuesto previsto, worklogs o story points para el esfuerzo real, un filtro guardado y dos gadgets de dashboard para leerlo todo. Y es honesta sobre el punto en el que Jira se detiene y una hoja de cálculo, o una app, toma el relevo.
+
+## ¿Jira hace control de presupuesto por sí solo?
+
+Como función específica, no. Jira no tiene campo de presupuesto y nada en él guarda dinero. El campo nativo más cercano es un campo `Number`, que la lista de Atlassian de [tipos de campo que un admin de Jira puede crear](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/) describe con tres opciones de formato: `number`, `currency` y `percentage`. Ese formato de moneda es una opción de visualización aplicada a un número corriente: no hace conversión y no aplica ninguna tarifa.
+
+El time tracking tampoco cubre el hueco. La página de Atlassian sobre [cómo configurar el time tracking](https://support.atlassian.com/jira-cloud-administration/docs/configure-time-tracking/) define la duración de la jornada y de la semana laboral, el formato que aparece en el campo `Time Spent` (`Pretty`, `Days` o `Hours`), la unidad por defecto aplicada al tiempo registrado (`Minute`, `Hour`, `Day` o `Week`) y si los comentarios añadidos al hacer la transición de un elemento de trabajo se copian en la descripción del trabajo (`Copying of comments to work description`). En esa página no hay ninguna configuración de tarifa ni de moneda. Registrar trabajo, como muestra la guía sobre [registrar tiempo en un elemento de trabajo](https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/), se mide en semanas (w), días (d), horas (h) y minutos (m), nunca en dinero. Es decir, un importe de presupuesto en Jira es uno que pones a mano, que un campo `Formula` calcula dentro de un único elemento de trabajo, que una [regla de automatización](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-lists/) suma a partir de varios elementos de trabajo, o que calculas en otro sitio.
+
+## La solución nativa: un campo de presupuesto, worklogs y un filtro guardado
+
+Tres partes montan un control de presupuesto que funciona dentro de Jira.
+
+**Un campo para el presupuesto previsto.** Crea un [campo `Number`](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/), llámalo algo como `Planned budget`, pon su formato en `currency` para que el importe se lea como dinero y añádelo a los tipos de trabajo que llevan un presupuesto, normalmente epics o un tipo de trabajo dedicado al presupuesto. Ese es el importe con el que comparas el resto.
+
+**Una señal del esfuerzo real.** Jira ya recoge dos. Los worklogs registran horas en cada elemento de trabajo: la página de Atlassian dice que abras el elemento y elijas `More actions` y luego `Log work`, y el time tracking muestra entonces, en el panel de detalles, el tiempo ya registrado y el tiempo restante. Los story points registran el tamaño relativo del trabajo estimado. Cuál de los dos encaja depende de cómo trabaja tu equipo, y [cuánto cuesta de verdad tu trabajo en Jira](/es/blog/what-does-your-jira-work-actually-cost/) recorre las señales a las que vale la pena poner precio.
+
+**Un filtro guardado por presupuesto.** Monta una búsqueda JQL que delimite exactamente el trabajo que estás costeando, de un epic, de un espacio o de una etiqueta, y guárdala. Atlassian te deja guardar búsquedas, llamadas filtros, para usarlas después y luego mostrar los resultados en un [gadget de dashboard](https://support.atlassian.com/jira-software-cloud/docs/save-your-search-as-a-filter/), que es como los números llegan a un dashboard. Un filtro por presupuesto mantiene cada informe apuntando a su propia porción de trabajo.
+
+## Leer presupuesto frente a real en un dashboard
+
+Dos gadgets nativos convierten un filtro guardado en algo legible, ambos listados en la página de Atlassian sobre [gadgets de dashboard](https://support.atlassian.com/jira-cloud-administration/docs/use-dashboard-gadgets/).
+
+- **`Filter Results`** muestra los resultados cuando filtras los elementos de trabajo, es decir, una tabla de los elementos de trabajo delimitados con las columnas que elijas, incluidas `Planned budget` y `Time Spent`.
+- **`Two Dimensional Filter Statistics`** muestra datos en formato de tabla a partir de un filtro: una rejilla que cuenta los elementos de trabajo cruzando dos campos que eliges, como epic por estado, o responsable por prioridad.
+
+Aquí es donde el camino nativo se agota en silencio. Los dos gadgets cuentan y agrupan elementos de trabajo; ninguno multiplica las horas registradas por una tarifa, y ninguno suma el campo `Planned budget` en un importe contra el que puedas comparar el gasto real. Como Jira no guarda tarifa, y el formato `currency` solo cambia cómo se muestra un número, la única cuenta que un presupuesto exige, horas (o puntos, o elementos) convertidos en dinero, no ocurre en ninguna parte del dashboard. Un campo `Formula` hace esa cuenta con campos numéricos, pero la [página de campos de fórmula](https://support.atlassian.com/jira-cloud-administration/docs/create-a-formula-field/) de Atlassian deja claro que una fórmula solo usa datos de un único elemento de trabajo, así que una fórmula no puede totalizar un presupuesto que abarca varios elementos de trabajo. En este dashboard ves las horas. No ves el coste total.
+
+## El paso de la hoja de cálculo, y por qué envejece
+
+Así que la mayoría de los equipos añade una hoja de cálculo. Exporta el filtro en `More actions`, luego `Export` y `Export Excel CSV (all fields)` en la [página de exportación](https://support.atlassian.com/jira-software-cloud/docs/export-search-results/) de Atlassian (que advierte de que no subas el archivo a apps como Google Sheets o Microsoft Excel, porque puede ejecutar macros), y luego multiplica las horas por una tarifa, o reparte el presupuesto entre los story points del alcance, en una columna que controla la hoja.
+
+Funciona una vez. El problema es que la exportación es una foto fija. El siguiente worklog, el siguiente epic cerrado, el siguiente cambio de alcance cae en Jira y no en el archivo, así que la hoja está bien el día en que se hace y ya desfasada al día siguiente. Las tarifas viven en el libro de una sola persona, la fórmula se rompe cuando una columna cambia de sitio, y la cifra que lee una reunión de dirección suele ir una semana por detrás del trabajo. Quien calcula ese coste a mano reconocerá cada paso en [cuánto cuesta de verdad tu trabajo en Jira](/es/blog/what-does-your-jira-work-actually-cost/), y las contrapartidas entre construirlo y comprarlo están descritas en [cómo elegir una app de control de costes para Jira](/es/blog/how-to-choose-a-cost-tracking-app-for-jira/).
+
+## Un presupuesto que se lee solo, sin la hoja de cálculo
+
+El montaje nativo sirve cuando el presupuesto es un único número, la tarifa no cambia nunca y una sola persona cuida el libro. Cuando no es así, la pieza que falta es la cuenta del dinero de todo el presupuesto, y ese es el hueco que [OnBudget](/es/onbudget/) cubre dentro de Jira. Convierte los story points de Jira, los worklogs tarifados por un rate card o por una tarifa plana, un campo numérico, o el recuento de elementos de trabajo en coste, presupuesto frente a real y una previsión, con, en palabras de su propia ficha, "No new fields". Su constructor muestra cuánto de tus datos lleva cada método de cálculo de costes antes de que elijas uno, así que descubres si un método encaja con tu Jira antes de comprometerte con él.
+
+Un informe se expresa en una de 18 monedas, con los umbrales de at risk y over budget que fijas tú, una previsión lineal, nueve gadgets de dashboard, exportación en CSV y uso compartido con usuarios o grupos elegidos. Está hecho en Forge y es de solo lectura en Jira, así que no añade campos y no cambia nada en tus elementos de trabajo, y cada informe se ejecuta con los permisos de quien lo mira; guarda su propia configuración, no el contenido de tus elementos de trabajo, y desinstalarlo borra todo lo que guardó. Los límites conviene decirlos en la misma frase: no convierte entre esas 18 monedas e informa del coste frente a un presupuesto en lugar de emitir facturas, como explica la [documentación](/documentation/onbudget/). Es solo para Jira Cloud, con una prueba gratuita de 30 días en la [ficha del Marketplace](https://marketplace.atlassian.com/apps/2136850574/onbudget-cost-tracking-budget-reports-for-jira?utm_source=numericoasis&utm_medium=site&utm_campaign=post-jira-budget-tracking&utm_content=closing).
+
+## En resumen
+
+Jira no tiene campo de presupuesto ni tarifa, y el formato `currency` solo cambia cómo se muestra un número, así que el control de presupuesto en Jira es una construcción: un campo `Number` (formato `currency`) para el presupuesto previsto, worklogs o story points para el esfuerzo real y un filtro guardado leído con los gadgets `Filter Results` y `Two Dimensional Filter Statistics`. Los gadgets cuentan elementos de trabajo; no convierten horas en dinero, y por eso la mayoría de los equipos añade una hoja de cálculo, y por eso esa hoja ya está desfasada en el worklog siguiente. Si el presupuesto es un número fijo, el montaje nativo se sostiene. Si la tarifa, el método o el público cambian, la cuenta del dinero de todo el presupuesto es la parte que el montaje nativo deja en tus manos, y es la parte que una app está pensada para aportar.
