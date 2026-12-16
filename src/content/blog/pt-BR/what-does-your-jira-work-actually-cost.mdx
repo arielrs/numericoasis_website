@@ -23,9 +23,9 @@ Para custear trabalho no Jira, precifique um sinal que seus times já produzem. 
 - Times sem estimativa e sem apontamento de horas não ficam sem opção. Contar itens de trabalho concluídos é um método legítimo, e muitas vezes o único honesto.
 - Um número de orçamento sem escopo anexado não é defensável. Escreva o que entra e o que fica de fora antes de escrever o total.
 
-## Por que o Jira não sabe dizer quanto o trabalho custa?
+## Por que o Jira, de fábrica, não diz quanto o trabalho custa?
 
-Porque dinheiro nunca esteve no escopo dele. O Jira modela trabalho: quem está fazendo o quê, em que estado, ligado a que mais. Ele não tem conceito de taxa, de orçamento ou de moeda, e não existe um campo onde o custo de um item de trabalho deveria ficar.
+Porque dinheiro não faz parte do modelo central dele. O Jira modela trabalho: quem está fazendo o quê, em que estado, ligado a que mais. Por padrão, ele não tem taxa, campo de orçamento, conversão de moeda nem um campo onde o custo de um item de trabalho deveria ficar. Um admin pode criar [campos numéricos com formato de moeda](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/), um para orçamento e outro para gasto, e um [campo de fórmula](https://support.atlassian.com/jira-cloud-administration/docs/create-a-formula-field/) que compara orçamento e gasto, mas a fórmula só lê dados de um único item de trabalho, então somar entre itens exige trabalho extra, como a função sum dos [smart values de lista](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-lists/) da automação.
 
 A maioria dos times cobre essa lacuna com uma planilha: alguém exporta um filtro na sexta, multiplica por alguma coisa e cola o resultado em uma apresentação. Na segunda já está errado, e está errado de um jeito que ninguém consegue auditar, porque a exportação sumiu e a multiplicação morava em uma célula.
 

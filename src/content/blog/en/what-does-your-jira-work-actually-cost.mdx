@@ -23,9 +23,9 @@ To cost work in Jira, price a signal your teams already produce. There are five:
 - Teams with no estimates and no timesheets are not out of options. Counting completed work items is a legitimate method, and often the only honest one.
 - A budget number with no scope attached cannot be defended. Write down what is in and out before you write down the total.
 
-## Why can't Jira tell you what work costs?
+## Why doesn't Jira tell you what work costs out of the box?
 
-Because money was never in scope. Jira models work: who is doing what, in which state, linked to what else. It has no concept of a rate, a budget, or a currency, and there is no field where the cost of a work item is supposed to live.
+Because money is not part of its core model. Jira models work: who is doing what, in which state, linked to what else. By default it has no rate, no budget field, no currency conversion and no field where the cost of a work item is supposed to live. An admin can add [Number fields formatted as currency](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/), one for budget and one for spend, and a [formula field](https://support.atlassian.com/jira-cloud-administration/docs/create-a-formula-field/) that compares budget with spend, but a formula only reads data within one work item, so totals across work items need extra work, such as the sum function in automation [list smart values](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-lists/).
 
 Most teams fill the gap with a spreadsheet: someone exports a filter on Friday, multiplies by something, and pastes the result into a deck. It is wrong by Monday, and it is wrong in a way nobody can audit, because the export is gone and the multiplication lived in a cell.
 

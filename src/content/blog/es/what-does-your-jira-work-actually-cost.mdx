@@ -23,9 +23,9 @@ Para costear trabajo en Jira, pon precio a una señal que tus equipos ya produce
 - Los equipos sin estimaciones y sin registros de horas no se quedan sin opciones. Contar elementos completados es un método legítimo, y a menudo el único honesto.
 - Una cifra de presupuesto sin alcance no se puede defender. Escribe qué entra y qué queda fuera antes de escribir el total.
 
-## ¿Por qué Jira no sabe decirte cuánto cuesta el trabajo?
+## ¿Por qué Jira no te dice de forma nativa cuánto cuesta el trabajo?
 
-Porque el dinero nunca estuvo en su alcance. Jira modela trabajo: quién hace qué, en qué estado, enlazado con qué otra cosa. No tiene concepto de tarifa, de presupuesto ni de moneda, y no existe un campo donde se supone que vive el coste de un elemento de trabajo.
+Porque el dinero no forma parte de su modelo central. Jira modela trabajo: quién hace qué, en qué estado, enlazado con qué otra cosa. Por defecto no tiene tarifa, campo de presupuesto, conversión de moneda ni un campo donde se supone que vive el coste de un elemento de trabajo. Un administrador puede crear [campos numéricos con formato de moneda](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/), uno para presupuesto y otro para gasto, y un [campo de fórmula](https://support.atlassian.com/jira-cloud-administration/docs/create-a-formula-field/) que compare presupuesto y gasto, pero la fórmula solo lee datos de un único elemento de trabajo, así que sumar entre elementos exige trabajo extra, como la función sum de los [smart values de lista](https://support.atlassian.com/cloud-automation/docs/jira-smart-values-lists/) de la automatización.
 
 La mayoría de los equipos tapa el hueco con una hoja de cálculo: alguien exporta un filtro el viernes, lo multiplica por algo y pega el resultado en una presentación. El lunes ya está mal, y está mal de una forma que nadie puede auditar, porque la exportación desapareció y la multiplicación vivía en una celda.
 
