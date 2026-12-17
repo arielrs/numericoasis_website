@@ -1,0 +1,69 @@
+---
+lang: es
+translationKey: confluence-create-template
+title: "Cómo crear una plantilla en Confluence: plantillas de espacio, globales y variables"
+metaTitle: "Cómo crear una plantilla en Confluence"
+description: "Cómo crear una plantilla en Confluence Cloud: quién puede crear plantillas de espacio y globales, la ruta de menú de cada una, variables y texto de instrucción, etiquetas que pasan a las páginas nuevas, por qué no hay un botón para convertir una página terminada en plantilla, cómo se crea una página a partir de una plantilla y cómo quitar o desactivar las plantillas que no usas."
+metaDescription: "Cómo crear una plantilla en Confluence Cloud: plantillas de espacio y globales, variables, texto de instrucción, etiquetas y crear páginas desde una plantilla."
+pubDate: 2026-12-17
+tags: ["confluence-governance", "how-to"]
+author: team
+heroImage: ../../../assets/blog/confluence-create-template.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con el contorno de una página grande en azul marino cuyo cuerpo son unas líneas de instrucción en verde azulado y naranja suave, un pequeño engranaje dorado en una esquina, una pila de páginas pálidas idénticas abriéndose en abanico por detrás y una onda verde azulada suave en la base.'
+draft: false
+---
+*Una plantilla es la forma más rápida de que toda acta de reunión, runbook o política empiece igual. La clave es elegir el tipo correcto y saber qué no puede guardar una plantilla.*
+
+Cómo crear una plantilla en Confluence Cloud depende del alcance que quieras: una plantilla de espacio sirve a un espacio, una plantilla global sirve a todos los espacios, y las dos se hacen en lugares distintos y por administradores distintos. Los nombres de menú y de botón aquí van en inglés, como en la interfaz de Confluence en inglés. Esta guía cubre ambas rutas, las variables y el texto de instrucción que hacen reutilizable una plantilla, por qué no hay un botón para convertir una página terminada en plantilla, cómo las personas inician una página a partir de una plantilla y cómo limpiar las plantillas que nadie usa.
+
+## ¿Cómo se crea una plantilla en Confluence?
+
+Un administrador de espacio crea una plantilla de espacio desde la configuración del espacio. Abre el espacio, selecciona `More actions` (•••) junto al nombre del espacio en la barra lateral, luego `Space settings`, abre `Look and feel`, selecciona `Templates` y selecciona `Create a new template`. Monta el diseño, añade variables y etiquetas, y guarda. Atlassian señala que solo los administradores de espacio pueden crear o editar plantillas en Confluence Cloud, así que, si no eres administrador del espacio, pide a uno de ellos que la cree. Un administrador de Confluence crea una plantilla global desde la administración de Confluence (`Confluence administration`), y queda disponible en todos los espacios.
+
+## ¿Plantilla de espacio o plantilla global?
+
+La elección es sobre el alcance y sobre quién puede crearla.
+
+- Una **plantilla de espacio** la hace un administrador de espacio y queda disponible en ese espacio, según los pasos de Atlassian para [crear una plantilla](https://support.atlassian.com/confluence-cloud/docs/create-a-template/).
+- Una **plantilla global** la hace un administrador de Confluence y queda disponible en todos los espacios: según la guía de Atlassian para [crear una plantilla global](https://support.atlassian.com/confluence-cloud/docs/create-a-global-template/), solo los administradores de Confluence pueden crear o editar plantillas globales en Confluence Cloud.
+
+Elige una plantilla de espacio cuando el diseño pertenece a un equipo, y una plantilla global cuando la misma forma debe estar disponible en todas partes, como un acta de reunión o un informe de incidente para toda la empresa. Si no tienes claro quién ocupa cada rol de administrador, la guía sobre [permisos en Confluence](/es/blog/confluence-cloud-permissions-explained/) recorre las capas.
+
+## Crear una plantilla de espacio
+
+En la pantalla `Templates`, dentro de `Look and feel`, selecciona `Create a new template` y monta la página como quieres que empiece cada copia. Tres funciones convierten una página estática en una reutilizable, todas de la página de Atlassian sobre [crear una plantilla](https://support.atlassian.com/confluence-cloud/docs/create-a-template/):
+
+- **Las variables** son campos que el autor rellena cada vez. Escribe `/variable` y confirma con Enter, selecciona la variable nueva y luego su icono de edición. Ponle un nombre, elige `Text` para una línea, `Multi-line Text` para un cuadro más grande o `List` para un conjunto de opciones que tú defines, y selecciona `Save`. Dos variables con el mismo nombre deben tener también los mismos parámetros.
+- **El texto de instrucción** es una orientación que solo aparece durante la edición. Escribe `/placeholder` para añadir un aviso como "Resume la decisión aquí"; no aparece en la página publicada.
+- **Las etiquetas** (labels) añadidas a la plantilla se aplican de forma automática a cada página creada a partir de ella, lo que deja esas páginas fáciles de encontrar y de reunir en un informe más adelante. Para añadirlas en el editor de la plantilla, selecciona el menú •••, luego `Add labels`, escribe las etiquetas separadas por espacios y selecciona `Add`.
+
+Añade una descripción para que las personas distingan las plantillas: en la pantalla `Templates`, selecciona el lápiz en la columna `Description`. Conviene planificar en torno a un límite. Atlassian afirma que, por ahora, no es posible añadir imágenes ni archivos adjuntos a las plantillas, así que un logotipo o una captura de ejemplo no puede vivir dentro de la propia plantilla.
+
+## ¿Se puede crear una plantilla a partir de una página existente?
+
+No directamente. No hay en Confluence Cloud un botón que convierta una página terminada en plantilla; la petición de añadir uno es una sugerencia abierta en el rastreador de Atlassian, [CONFCLOUD-5877](https://jira.atlassian.com/browse/CONFCLOUD-5877) ("Allow the user to save a page as a template"), todavía en Future Consideration. El método que funciona es copiar el contenido: abre la página de origen en modo de edición en una pestaña, crea una plantilla nueva en otra y copia el cuerpo de la página en el editor de la plantilla. Recuerda que las imágenes y los archivos adjuntos no pasan, ya que una plantilla no los guarda, así que cámbialos por texto de instrucción que le diga al autor qué añadir.
+
+## Crear una plantilla global para todos los espacios
+
+Un administrador de Confluence crea una plantilla global desde la administración de Confluence, siguiendo la página de Atlassian sobre [crear una plantilla global](https://support.atlassian.com/confluence-cloud/docs/create-a-global-template/): selecciona el engranaje de la esquina superior derecha para abrir `Confluence administration`, luego selecciona `Global templates and blueprints`, dentro de `Configuration` en la barra lateral, y después `Add global template` (la página de Atlassian llama a este botón `Add global content template`). Añade el contenido, las variables, el texto de instrucción y las etiquetas igual que en una plantilla de espacio, y guarda.
+
+Las variables funcionan igual para quien usa la plantilla después. En palabras de Atlassian, cuando alguien crea páginas o live docs a partir de una plantilla con variables, rellena un formulario con campos de texto o listas para cada variable de la plantilla, de modo que una plantilla bien hecha recoge los datos correctos desde el principio, en vez de dejar títulos en blanco.
+
+## ¿Cómo se crea una página a partir de una plantilla?
+
+Cualquier persona que cree contenido puede partir de una plantilla. Selecciona el botón `Create` en la navegación superior, o el signo de más en la barra lateral, y el navegador de plantillas se abre a la derecha, según la guía de Atlassian sobre [crear una página a partir de una plantilla](https://support.atlassian.com/confluence-cloud/docs/create-a-page-from-a-template/). Ahí puedes recorrer todas las plantillas de un espacio, filtrar por categoría o buscar una plantilla por su nombre o por una palabra clave, pasar el cursor sobre una tarjeta para ver una vista previa y seleccionar la tarjeta para aplicarla.
+
+Dos detalles ahorran tiempo. El navegador de plantillas desaparece en cuanto empiezas a escribir, así que elige la plantilla antes de redactar; para traerlo de vuelta, selecciona `Templates & import doc` en el menú `More actions` de la esquina superior derecha. Y puedes añadir las plantillas que más usas a la categoría `Starred` con el icono de estrella de cada tarjeta. Un límite de la plataforma: las páginas, los live docs y las entradas de blog no se pueden crear a partir de una plantilla en la aplicación móvil de Confluence, así que ese trabajo es de ordenador.
+
+## Quitar o desactivar las plantillas que no usas
+
+Una lista larga de plantillas es tan problemática como no tener ninguna, porque las personas no saben cuál elegir. Los administradores de espacio pueden podar su propia lista desde la misma pantalla `Templates`, dentro de `Look and feel`, como describe Atlassian en [eliminar o desactivar una plantilla](https://support.atlassian.com/confluence-cloud/docs/delete-or-disable-a-template/):
+
+- **Eliminar** una plantilla personalizada que ya no quieres: búscala en la tabla `User created templates` y selecciona `Delete`. Esto es permanente, y Atlassian advierte que, una vez eliminada, una plantilla no se puede restaurar.
+- **Desactivar** un blueprint nativo que solo satura el navegador de plantillas: búscalo en la lista `Blueprint templates` y apaga su interruptor (`Enable / disable blueprint`; la página de Atlassian lo llama `Disable`). A diferencia de la eliminación, esto es reversible, y puedes volver a activarlo cuando quieras.
+
+Mantener la lista corta es parte de mantener un espacio utilizable con el tiempo, la misma limpieza que [archivar contenido obsoleto](/es/blog/confluence-archiving-stale-content/) cuando las páginas quedan desactualizadas.
+
+## En resumen
+
+Un administrador de espacio crea una plantilla de espacio por `Space settings`, `Look and feel`, `Templates`, `Create a new template`; un administrador de Confluence crea una plantilla global por `Confluence administration`, `Global templates and blueprints`, `Add global template`, y la plantilla llega a todos los espacios. Añade variables y texto de instrucción para que cada copia se rellene como debe, y etiquetas para que las páginas sean fáciles de encontrar. No hay forma nativa de convertir una página terminada en plantilla, así que copia el contenido, y recuerda que las plantillas no guardan imágenes ni archivos adjuntos. Las personas inician una página a partir de una plantilla con el botón `Create` y el navegador de plantillas, y los administradores mantienen la lista limpia eliminando las plantillas personalizadas que ya no necesitan y desactivando las nativas que nunca usan.

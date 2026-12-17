@@ -1,0 +1,69 @@
+---
+lang: en
+translationKey: confluence-create-template
+title: "How to create a template in Confluence: space templates, global templates and variables"
+metaTitle: "How to create a template in Confluence"
+description: "How to create a template in Confluence Cloud: who can create space and global templates, the menu path for each, variables and placeholder text, labels that carry onto new pages, why there is no button to turn an existing page into a template, how people create a page from a template, and how to remove or disable the templates you do not use."
+metaDescription: "How to create a template in Confluence Cloud: space vs global templates, variables, placeholder text, labels, and creating a page from a template."
+pubDate: 2026-12-17
+tags: ["confluence-governance", "how-to"]
+author: team
+heroImage: ../../../assets/blog/confluence-create-template.jpg
+heroImageAlt: 'Flat illustration: a cream background with a large navy page outline whose body is a few teal and soft orange placeholder lines, a small gold cog resting in one corner, a stack of identical pale pages fanning out from behind it, and a gentle teal wave along the bottom.'
+draft: false
+---
+*A template is the quickest way to make every meeting note, runbook or policy start the same way. The trick is choosing the right kind and knowing what a template cannot hold.*
+
+How to create a template in Confluence Cloud depends on how far you want it to reach: a space template serves one space, a global template serves every space, and the two are made in different places by different admins. This guide covers both paths, the variables and placeholder text that make a template reusable, why there is no button to turn a finished page into one, how people start a page from a template, and how to clear out the templates nobody uses.
+
+## How do you create a template in Confluence?
+
+A space admin makes a space template from Space settings. Open the space, select More actions (•••) next to the space name in the sidebar, then Space settings, open Look and feel, select Templates, and select Create a new template. Build the layout, add variables and labels, and save. Atlassian notes that "Only space administrators can create or edit templates in Confluence Cloud", so if you are not a space admin, ask one to create it. A global template is different: a Confluence admin makes it from Confluence administration, and it becomes available in every space.
+
+## Space template or global template?
+
+The choice is about reach and about who may create it.
+
+- A **space template** is made by a space admin and is available in that one space, through Atlassian's steps for [creating a template](https://support.atlassian.com/confluence-cloud/docs/create-a-template/).
+- A **global template** is made by a Confluence admin and is available across all spaces: "Only Confluence administrators can create or edit global templates in Confluence Cloud", per Atlassian's guide to [creating a global template](https://support.atlassian.com/confluence-cloud/docs/create-a-global-template/).
+
+Pick a space template when the layout belongs to one team, and a global template when the same shape should be on offer everywhere, such as a company-wide meeting note or incident report. If you are not sure who holds which admin role, the guide to [Confluence permissions](/blog/confluence-cloud-permissions-explained/) walks through the layers.
+
+## Creating a space template
+
+From the Templates screen under Look and feel, select Create a new template and build the page as you want every copy to start. Three features turn a static page into a reusable one, all from Atlassian's [create a template](https://support.atlassian.com/confluence-cloud/docs/create-a-template/) page:
+
+- **Variables** are fields the author fills in each time. Type `/variable` and press Enter, select the new variable, then select its edit icon. Give it a name, choose Text for a single line, Multi-line Text for a larger box, or List for a set of options you define, then select Save. Two variables that share a name must also share their parameters.
+- **Placeholder text** is guidance that shows only while editing. Type `/placeholder` to add a prompt such as "Summarize the decision here"; it does not appear on the published page.
+- **Labels** added to the template are applied automatically to every page created from it, which makes those pages easy to find and to pull into a report later. To add them in the template editor, select the ••• menu, then Add labels, type the labels separated by spaces, and select Add.
+
+Add a description so people can tell the templates apart: on the Templates screen, select the pencil in the Description column. One limit is worth planning around. Atlassian states that "Currently, there's no way to add images or attachments in templates", so a logo or a sample screenshot cannot live inside the template itself.
+
+## Can you create a template from an existing page?
+
+Not directly. There is no button in Confluence Cloud that turns a finished page into a template; the request to add one is an open suggestion on Atlassian's tracker, [CONFCLOUD-5877](https://jira.atlassian.com/browse/CONFCLOUD-5877) ("Allow the user to save a page as a template"), still at Future Consideration. The working method is to copy the content across: open the source page in edit mode in one tab, create a new template in another, then copy the body from the page and paste it into the template editor. Remember that images and attachments will not come across, since a template cannot hold them, so replace those with placeholder text that tells the author what to add.
+
+## Creating a global template for every space
+
+A Confluence admin creates a global template from Confluence administration, following Atlassian's [create a global template](https://support.atlassian.com/confluence-cloud/docs/create-a-global-template/) page: select the settings wheel in the top-right corner to open Confluence administration, then select Global templates and blueprints under Configuration in the sidebar, then Add global template (Atlassian's page calls this button Add global content template). Add the content, variables, placeholder text and labels the same way as a space template, and save.
+
+Variables behave the same for the people who use the template later. As Atlassian puts it, "When someone creates pages or live docs from a template with variables, they'll fill out a form with text fields or lists for each variable in the template", so a well-made template collects the right details up front instead of leaving blank headings behind.
+
+## How do you create a page from a template?
+
+Anyone creating content can start from a template. Select the Create button in the top navigation, or the plus from the sidebar, and the template browser opens on the right, per Atlassian's guide to [creating a page from a template](https://support.atlassian.com/confluence-cloud/docs/create-a-page-from-a-template/). From there you can "browse through all templates in a space, filter templates by category, or search for a specific template by name or keyword", hover over a card to preview it, and select the card to apply it.
+
+Two details save time. The template browser "will disappear as soon as you start typing", so pick the template before you write; to bring it back, select Templates & import doc from the More actions menu in the upper right. And you can add the templates you use most to the Starred category with the star icon on each card. One platform limit: "Pages, live docs, and blog posts cannot be created from a template when on the Confluence mobile app", so template work is a desktop job.
+
+## Removing or disabling the templates you do not use
+
+A long template list is as much a problem as no template at all, because people cannot tell which one to pick. Space admins can prune their own list from the same Templates screen under Look and feel, as Atlassian describes in [delete or disable a template](https://support.atlassian.com/confluence-cloud/docs/delete-or-disable-a-template/):
+
+- **Delete** a custom template you no longer want: find it in the User created templates table and select Delete. This is permanent, so Atlassian warns that "once a template has been deleted, it cannot be restored."
+- **Disable** a built-in blueprint you do not want cluttering the template browser: find it in the Blueprint templates list and switch off its toggle (Enable / disable blueprint; Atlassian's page calls this Disable). Unlike a deletion, this is reversible, and you can enable it again at any time.
+
+Keeping the list short is part of keeping a space usable over time, the same housekeeping as [archiving stale content](/blog/confluence-archiving-stale-content/) when pages go out of date.
+
+## The short version
+
+A space admin creates a space template from Space settings, Look and feel, Templates, Create a new template; a Confluence admin creates a global template from Confluence administration, Global templates and blueprints, Add global template, and it reaches every space. Add variables and placeholder text so each copy is filled in properly, and labels so the pages are easy to find. There is no native way to convert a finished page into a template, so copy the content across, and remember that templates cannot hold images or attachments. People start a page from a template through the Create button and the template browser, and admins keep the list honest by deleting custom templates they no longer need and disabling the built-in ones they never use.

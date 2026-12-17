@@ -1,0 +1,69 @@
+---
+lang: pt-BR
+translationKey: confluence-create-template
+title: "Como criar um template no Confluence: templates de espaço, globais e variáveis"
+metaTitle: "Como criar um template no Confluence"
+description: "Como criar um template no Confluence Cloud: quem pode criar templates de espaço e globais, o caminho de menu de cada um, variáveis e texto de instrução, labels que passam para as páginas novas, por que não existe um botão para transformar uma página pronta em template, como as pessoas criam uma página a partir de um template e como remover ou desativar os templates que você não usa."
+metaDescription: "Como criar um template no Confluence Cloud: templates de espaço e globais, variáveis, texto de instrução, labels e criar uma página a partir de um template."
+pubDate: 2026-12-17
+tags: ["confluence-governance", "how-to"]
+author: team
+heroImage: ../../../assets/blog/confluence-create-template.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com o contorno de uma página grande em azul-marinho cujo corpo são algumas linhas de instrução em verde-azulado e laranja suave, uma pequena engrenagem dourada em um canto, uma pilha de páginas pálidas idênticas se abrindo em leque atrás dela e uma onda verde-azulada suave na base.'
+draft: false
+---
+*Um template é a forma mais rápida de fazer com que toda ata de reunião, runbook ou política comece do mesmo jeito. O segredo é escolher o tipo certo e saber o que um template não consegue guardar.*
+
+Como criar um template no Confluence Cloud depende do alcance que você quer: um template de espaço serve a um espaço, um template global serve a todos os espaços, e os dois são feitos em lugares diferentes por administradores diferentes. Os nomes de menu e de botão aqui ficam em inglês, como na interface do Confluence em inglês. Este guia cobre os dois caminhos, as variáveis e o texto de instrução que tornam um template reaproveitável, por que não existe um botão para transformar uma página pronta em template, como as pessoas iniciam uma página a partir de um template e como limpar os templates que ninguém usa.
+
+## Como criar um template no Confluence?
+
+Um administrador de espaço cria um template de espaço pelas configurações do espaço. Abra o espaço, selecione `More actions` (•••) ao lado do nome do espaço na barra lateral, depois `Space settings`, abra `Look and feel`, selecione `Templates` e selecione `Create a new template`. Monte o layout, adicione variáveis e labels, e salve. A Atlassian observa que só administradores de espaço podem criar ou editar templates no Confluence Cloud, então, se você não é administrador do espaço, peça a um deles que crie o template. Um administrador do Confluence cria um template global pela administração do Confluence (`Confluence administration`), e ele passa a estar disponível em todos os espaços.
+
+## Template de espaço ou template global?
+
+A escolha é sobre alcance e sobre quem pode criá-lo.
+
+- Um **template de espaço** é feito por um administrador de espaço e fica disponível naquele espaço, pelos passos da Atlassian para [criar um template](https://support.atlassian.com/confluence-cloud/docs/create-a-template/).
+- Um **template global** é feito por um administrador do Confluence e fica disponível em todos os espaços: segundo o guia da Atlassian para [criar um template global](https://support.atlassian.com/confluence-cloud/docs/create-a-global-template/), só administradores do Confluence podem criar ou editar templates globais no Confluence Cloud.
+
+Escolha um template de espaço quando o layout pertence a uma equipe, e um template global quando a mesma forma deve estar à disposição em todo lugar, como uma ata de reunião ou um relatório de incidente para a empresa inteira. Se você não tem certeza de quem ocupa cada papel de administrador, o guia sobre [permissões no Confluence](/pt-BR/blog/confluence-cloud-permissions-explained/) percorre as camadas.
+
+## Criando um template de espaço
+
+Na tela `Templates`, dentro de `Look and feel`, selecione `Create a new template` e monte a página como você quer que toda cópia comece. Três recursos transformam uma página estática em uma reaproveitável, todos da página da Atlassian sobre [criar um template](https://support.atlassian.com/confluence-cloud/docs/create-a-template/):
+
+- **Variáveis** são campos que o autor preenche a cada vez. Digite `/variable` e pressione Enter, selecione a variável nova e depois o ícone de edição. Dê um nome a ela, escolha `Text` para uma linha, `Multi-line Text` para uma caixa maior ou `List` para um conjunto de opções que você define, e selecione `Save`. Duas variáveis com o mesmo nome precisam ter também os mesmos parâmetros.
+- **Texto de instrução** é uma orientação que aparece só durante a edição. Digite `/placeholder` para adicionar um aviso como "Resuma a decisão aqui"; ele não aparece na página publicada.
+- **Labels** adicionadas ao template são aplicadas automaticamente a toda página criada a partir dele, o que deixa essas páginas fáceis de achar e de reunir num relatório depois. Para adicioná-las no editor do template, selecione o menu •••, depois `Add labels`, digite as labels separadas por espaço e selecione `Add`.
+
+Adicione uma descrição para as pessoas distinguirem os templates: na tela `Templates`, selecione o lápis na coluna `Description`. Vale planejar em torno de um limite. A Atlassian afirma que, no momento, não é possível adicionar imagens ou anexos a templates, então um logotipo ou uma captura de exemplo não pode morar dentro do próprio template.
+
+## Dá para criar um template a partir de uma página existente?
+
+Não diretamente. Não há no Confluence Cloud um botão que transforme uma página pronta em template; o pedido para adicionar um é uma sugestão aberta no rastreador da Atlassian, [CONFCLOUD-5877](https://jira.atlassian.com/browse/CONFCLOUD-5877) ("Allow the user to save a page as a template"), ainda em Future Consideration. O método que funciona é copiar o conteúdo: abra a página de origem em modo de edição em uma aba, crie um template novo em outra e copie o corpo da página para o editor do template. Lembre que imagens e anexos não vão junto, já que um template não os guarda, então troque-os por texto de instrução que diga ao autor o que acrescentar.
+
+## Criando um template global para todos os espaços
+
+Um administrador do Confluence cria um template global pela administração do Confluence, seguindo a página da Atlassian sobre [criar um template global](https://support.atlassian.com/confluence-cloud/docs/create-a-global-template/): selecione a engrenagem no canto superior direito para abrir `Confluence administration`, depois selecione `Global templates and blueprints`, dentro de `Configuration` na barra lateral, e então `Add global template` (a página da Atlassian chama esse botão de `Add global content template`). Acrescente conteúdo, variáveis, texto de instrução e labels do mesmo jeito que num template de espaço, e salve.
+
+As variáveis funcionam igual para quem usa o template depois. Nas palavras da Atlassian, quando alguém cria páginas ou live docs a partir de um template com variáveis, preenche um formulário com campos de texto ou listas para cada variável do template, de modo que um template bem feito coleta os dados certos de início, em vez de deixar títulos em branco.
+
+## Como criar uma página a partir de um template?
+
+Qualquer pessoa que cria conteúdo pode partir de um template. Selecione o botão `Create` na navegação superior, ou o sinal de mais na barra lateral, e o navegador de templates abre à direita, segundo o guia da Atlassian sobre [criar uma página a partir de um template](https://support.atlassian.com/confluence-cloud/docs/create-a-page-from-a-template/). Ali você pode navegar por todos os templates de um espaço, filtrar por categoria ou buscar um template pelo nome ou por uma palavra-chave, passar o cursor sobre um card para ver uma prévia e selecionar o card para aplicá-lo.
+
+Dois detalhes poupam tempo. O navegador de templates some assim que você começa a digitar, então escolha o template antes de escrever; para trazê-lo de volta, selecione `Templates & import doc` no menu `More actions` no canto superior direito. E você pode adicionar os templates que mais usa à categoria `Starred` com o ícone de estrela em cada card. Um limite da plataforma: páginas, live docs e posts de blog não podem ser criados a partir de um template no aplicativo móvel do Confluence, então esse trabalho é de computador.
+
+## Removendo ou desativando os templates que você não usa
+
+Uma lista longa de templates é um problema tanto quanto nenhum template, porque as pessoas não sabem qual escolher. Administradores de espaço podem podar a própria lista pela mesma tela `Templates`, dentro de `Look and feel`, como a Atlassian descreve em [excluir ou desativar um template](https://support.atlassian.com/confluence-cloud/docs/delete-or-disable-a-template/):
+
+- **Excluir** um template personalizado que você não quer mais: ache-o na tabela `User created templates` e selecione `Delete`. Isso é permanente, e a Atlassian avisa que, depois de excluído, um template não pode ser restaurado.
+- **Desativar** um blueprint nativo que só entulha o navegador de templates: ache-o na lista `Blueprint templates` e desligue o seletor dele (`Enable / disable blueprint`; a página da Atlassian chama isso de `Disable`). Ao contrário da exclusão, isso é reversível, e você pode reativá-lo quando quiser.
+
+Manter a lista curta faz parte de manter um espaço utilizável ao longo do tempo, a mesma arrumação de [arquivar conteúdo desatualizado](/pt-BR/blog/confluence-archiving-stale-content/) quando as páginas envelhecem.
+
+## Resumo
+
+Um administrador de espaço cria um template de espaço por `Space settings`, `Look and feel`, `Templates`, `Create a new template`; um administrador do Confluence cria um template global por `Confluence administration`, `Global templates and blueprints`, `Add global template`, e o template chega a todos os espaços. Adicione variáveis e texto de instrução para cada cópia ser preenchida como deve, e labels para as páginas serem fáceis de achar. Não há jeito nativo de converter uma página pronta em template, então copie o conteúdo, e lembre que templates não guardam imagens nem anexos. As pessoas iniciam uma página a partir de um template pelo botão `Create` e pelo navegador de templates, e os administradores mantêm a lista enxuta excluindo os templates personalizados de que não precisam mais e desativando os nativos que nunca usam.
