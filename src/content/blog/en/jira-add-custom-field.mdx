@@ -1,0 +1,94 @@
+---
+lang: en
+translationKey: jira-add-custom-field
+title: "Jira add custom field: create it, place it and keep it from multiplying"
+metaTitle: "Jira add custom field: create, place, reuse"
+description: "How to add a custom field in Jira Cloud: search for an existing field first, create it under Settings, Work items, Fields, add it to a field scheme and choose its work types, use contexts instead of duplicates, and what changes in team-managed spaces."
+metaDescription: "Jira add custom field: search first, create the field, add it to a field scheme and use contexts. Also covers team-managed spaces."
+pubDate: 2026-12-18
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-add-custom-field.jpg
+heroImageAlt: 'Flat illustration: a cream background with a wide navy card holding pale grey rows, the last one short, a soft orange bar sliding into the empty space beside it, a gold magnifying glass leaning on three small teal tiles at the left, and a teal wave along the bottom.'
+draft: false
+---
+*A new Jira field takes a minute to create. The real work is making it appear only where it belongs, and not creating the same field twice.*
+
+To add a custom field in Jira Cloud, a Jira admin creates it once under Settings, then Work items, then Fields, and then adds it to the field scheme of each space (formerly called a project) that should use it, on the work types that need it. On sites that use field schemes, the new field shows up in no space until that second step. This guide covers searching for an existing field first, creating the field, placing it with field schemes, contexts and screens, the team-managed route, and the habits that keep a site from filling up with near-duplicates.
+
+## How do you add a custom field in Jira Cloud?
+
+Search the Fields page first, and create a new field only if nothing there fits. Then add the field to a field scheme and choose the work types it appears on. Creating a field on the Fields page needs the Jira admin permission, and Atlassian's page on [creating a new field](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-field/) has the path and the form:
+
+1. Select Settings (the gear icon) in the top navigation, then Work items. In the Fields section of the sidebar, select Fields.
+2. Type the name you have in mind in Search fields. If a field with that meaning already exists, reuse it (see the next section).
+3. Select Create new field. Choose the field type, give the field a name and, if you like, a description, add the options if the type has predefined ones, then select Create.
+4. Add the field to the field scheme of every space that needs it, and set the work types it is available and required on (both covered below).
+5. If the field should appear when someone creates a work item or moves it through a transition, check that it is also on the create or transition screen (screens are covered below).
+
+Choose the type with care. Atlassian's [list of field types](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/) is explicit: "Once you create a field, you can't change its type." For anything you will report on, Atlassian's [overview of fields](https://support.atlassian.com/jira-cloud-administration/docs/how-do-i-set-up-fields-in-my-jira-site/) recommends fields with predefined options, such as select lists or checkboxes, because open text fields "can result in variants and unclean data which makes reporting difficult." The name matters as much: [Atlassian notes](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-field/) that it appears on work items across your site, so pick one that people in any space will read the same way.
+
+## Search before you create a field
+
+A search takes seconds, and a duplicate field stays on the site until someone cleans it up. Before you select Create new field, check three things:
+
+- **The Fields page.** It lists every field on the site: [Atlassian's overview](https://support.atlassian.com/jira-cloud-administration/docs/how-do-i-set-up-fields-in-my-jira-site/) says Jira admins manage all fields there, "regardless of whether they're company-managed or team-managed". On a Jira Cloud site checked in December 2026, its Can be used in filter had two options, All spaces and Team-managed spaces only, and the second helps spot the fields teams made in their own spaces.
+- **A context instead of a second field.** If an existing field is right but needs different options or a different default in some spaces, add a context rather than a new field. Atlassian's page on [field contexts](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-contexts/) puts it this way: "To prevent duplicates, administrators can create different versions of fields. This is what Jira refers to as a Context." Its example is one Vendor field whose options differ for teams in different countries; because contexts "store data in the same place", a report on Vendor still sees every team's values as one field.
+- **The per-space limit.** Since March 2026, Jira enforces a limit of 700 fields per space. Atlassian's [data limits and guardrails page](https://support.atlassian.com/jira-cloud-administration/docs/data-limits-and-guardrails/) adds that trashed fields don't count, that there is no limit on the total number of custom fields across the site, and that "A field can count toward more than one space if it is included in schemes associated with those spaces." So a field added to a widely shared scheme counts in every space that uses it.
+
+## Place the field with a field scheme
+
+Creating a field does not put it anywhere. Atlassian's page on [creating or editing a field scheme](https://support.atlassian.com/jira-cloud-administration/docs/create-or-edit-a-field-scheme/) is direct: "When you create a new custom field, it is not automatically added to your field schemes. You must manually add the field to the relevant schemes before it will appear in your spaces."
+
+A field scheme is the set of fields a space uses. [Atlassian describes](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-schemes/) it as the setting that controls which fields appear on work items and how they behave, mapped to work types and spaces. According to the page on [associating a space with a field scheme](https://support.atlassian.com/jira-cloud-administration/docs/associate-a-space-with-a-field-scheme/), each space uses a single field scheme, and one scheme can link to many spaces.
+
+Check who else uses a scheme before you add to it. The scheme's page shows how many spaces use it, and a field you add there reaches every one of them on the work types you choose. If some of those spaces don't need the field, read the last paragraph of this section before you add it.
+
+To add the field to a scheme:
+
+1. Go to Settings, then Work items, then Field schemes. To see which spaces a scheme serves, open More actions (•••) on it and select Spaces using this scheme. Then select the name of the scheme your space uses.
+2. Select Add fields, search for the field and select Add.
+
+You can also start from the field: on the Fields page, open More actions (•••) on the field, select View field schemes, then Add field schemes, pick the scheme and select Add.
+
+Then decide where it shows. On the scheme's page, open More actions on the field and select Change field behavior by work type. Atlassian's page on [changing field behavior](https://support.atlassian.com/jira-cloud-administration/docs/change-the-way-fields-behave-for-different-work-types/) lists three settings: the work types the field is available on, the work types it is required on, and a description that replaces the field's own description on the work types you pick. On a Jira Cloud site checked in December 2026, the panel showed them as Available on, Required on and Replace field description on work types, each chosen from a list. Pick the work types and select Save (Atlassian's page calls this button Done).
+
+![Jira Cloud field scheme page with the Field behavior by work type panel open for a short text field: Available on set to All work types, Required on set to Not required on any work types, and a work type picker under Replace field description on work types](../../../assets/blog/screens/jira-field-scheme-behavior.webp)
+
+When the scheme is shared with spaces that don't need the field, [Atlassian's page on field schemes](https://support.atlassian.com/jira-cloud-administration/docs/create-or-edit-a-field-scheme/) notes that you can create separate schemes for teams with unique data-tracking needs: on the Field schemes page, select Create field scheme, enter a name and description, and select Create. Before you link a space to the new scheme, add to the new scheme every field in that space's current scheme, not only the new field, and give each of those fields the work type settings it has in the current scheme: once a space is linked, [Atlassian says](https://support.atlassian.com/jira-cloud-administration/docs/associate-a-space-with-a-field-scheme/), work items created in it follow the new scheme's field availability and behavior rules, and Atlassian's page on [finding missing fields](https://support.atlassian.com/jira-cloud-administration/docs/find-missing-fields-in-your-spaces-and-work-items/) adds that a field missing from the new scheme won't show up in the space. Then link the space from the Field schemes page: open More actions on the new scheme, select Spaces using this scheme, then Add space, pick only spaces that share that current scheme and need the field, and select Associate.
+
+## Contexts and screens: options, defaults and stages
+
+A field scheme decides whether a field shows at all; two other settings shape it. In [Atlassian's words](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-schemes/), "Field schemes control visibility" while "Field contexts control the content of those fields, such as default values and the specific options available in dropdown menus."
+
+- **Contexts.** On the Fields page, open More actions on the field and select Contexts and default values (it opens in a new browser tab), then Add new context. Name it, choose the work types and spaces it applies to, and select Add, then set its default value and options. Atlassian's page on [creating a field context](https://support.atlassian.com/jira-cloud-administration/docs/create-a-field-context-and-define-where-its-used/) sets the rules: every field has exactly one global context covering all spaces and any work type, two contexts that include the same specific space cannot both select the same specific work type, and Jira uses the first match in this order: the space and the work type, the space and any work type, all spaces and the work type, then the global context.
+- **Screens.** A screen decides which fields show at a stage of the work item's life, such as creating it or moving it through a transition. Atlassian's page on [finding missing fields](https://support.atlassian.com/jira-cloud-administration/docs/find-missing-fields-in-your-spaces-and-work-items/) recommends screens only for those two cases. On the Fields page, More actions, then Add field to screen, puts a field on an existing screen, though [team-managed fields can't be added to a screen](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-field/). Atlassian's page on [screens](https://support.atlassian.com/jira-cloud-administration/docs/what-are-screens-in-jira/) adds that a field on a screen must also be part of the space's field scheme.
+
+When a field still does not appear, Jira can tell you why. Following Atlassian's page on [finding missing fields](https://support.atlassian.com/jira-cloud-administration/docs/find-missing-fields-in-your-spaces-and-work-items/), open the work item, select More actions (•••), then Find your field, and pick the field: the table that appears shows what is blocking it, such as the field scheme or a screen. The option shows only to Jira admins.
+
+## What if your site doesn't show Field schemes?
+
+This part of Jira is changing. Atlassian's [field configurations page](https://support.atlassian.com/jira-cloud-administration/docs/manage-field-configurations-in-work-items/) says: "We're replacing field configurations and field configuration schemes with a single, unified setting called field schemes. We're rolling out these changes progressively. If you can't see Field schemes on your site, that means you're still on the old experience." On those sites, field configurations and field configuration schemes are still in place, so the field scheme steps above don't apply yet.
+
+## Adding a custom field in a team-managed space
+
+Team-managed spaces keep their own fields, and their space admins add them in space settings. Atlassian's page on [team-managed fields](https://support.atlassian.com/jira-software-cloud/docs/customize-an-issues-fields-in-team-managed-projects/) gives the path: next to the space's name in the sidebar, select More actions (•••), then Space settings, then Fields. On a Jira Cloud site checked in December 2026, the button there was Add field, and it opened a panel listing the fields you can reuse, with Create a new field at the bottom.
+
+- **Reuse first.** Search the panel. A field from another space can be reused only if it was created by an administrator, not in another team-managed space.
+- **Create only for this space.** A field created here, in Atlassian's words, "lives only in this space" and can't be reused by other spaces; you also can't use it in a company-managed space.
+- **Place it on work types.** In Space settings, then Work types, select a work type and drag the field into its list of fields. Tick Required for any field the work type should not be created without, then select Save changes.
+
+Two limits apply: you can create up to 50 custom fields in a team-managed space, and if a space policy applies to the space, you may not be able to create new fields, in which case you use fields available to all spaces. If you are still choosing a space type, the guide to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) covers what each means for fields and reporting.
+
+## Keep fields from multiplying
+
+A few habits keep a site's field list short enough to search:
+
+- **Search, then reuse or add a context.** [Atlassian's page on contexts](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-contexts/) states the benefit plainly: "Contexts limit the number of duplicate fields with small differences. Reducing the number of fields improves site performance."
+- **Use both descriptions.** The description you type when creating a field shows on the Fields table, where admins sort fields. For guidance on one work type, the field scheme can replace it with a description written for that work type.
+- **Add a field to the narrowest scheme that covers the need**, since every space that uses the scheme counts the field toward its 700.
+- **Delete with care.** On the Fields page, More actions, then Delete, tags the field for deletion in 60 days, and you can restore it from the Deleted fields tab with its data. Atlassian's page on [deleting a field](https://support.atlassian.com/jira-cloud-administration/docs/delete-or-restore-a-field/) warns that once a field is tagged, it "is removed from any automations, advanced workflow functions, or third-party apps that use it", so check those first.
+
+## The short version
+
+Search the Fields page before you create anything, and prefer a context to a second field. Create the field under Settings, Work items, Fields, choosing the type carefully because it can't change later. Then add it to the field scheme of the spaces that need it, since on sites with field schemes a new field appears nowhere on its own, and set the work types it is available and required on. Use contexts for options and defaults, screens for the create and transition steps, and remember that every space using the scheme counts the field toward its 700. In a team-managed space, a space admin adds fields from Space settings, then Fields: reusing a field an administrator created, or creating up to 50 custom fields that stay in that space.

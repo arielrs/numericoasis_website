@@ -1,0 +1,94 @@
+---
+lang: pt-BR
+translationKey: jira-add-custom-field
+title: "Jira campos personalizados: como criar, posicionar e evitar campos duplicados"
+metaTitle: "Jira campos personalizados: criar e posicionar"
+description: "Como criar campos personalizados no Jira Cloud: buscar um campo existente antes, criar o campo nas configurações do Jira, adicioná-lo a um esquema de campos e escolher os tipos de trabalho, usar contextos em vez de duplicados e o que muda nos espaços gerenciados pela equipe."
+metaDescription: "Jira campos personalizados: buscar antes, criar o campo, colocá-lo num esquema de campos e usar contextos. Também cobre espaços gerenciados pela equipe."
+pubDate: 2026-12-18
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-add-custom-field.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com um cartão largo azul-marinho com linhas cinza-claras, a última curta, uma barra laranja suave entrando no espaço vazio ao lado dela, uma lupa dourada apoiada em três pequenos blocos verde-azulados à esquerda e uma onda verde-azulada na base.'
+draft: false
+---
+*Criar um campo novo no Jira leva um minuto. O trabalho de verdade é fazê-lo aparecer só onde deve e não criar o mesmo campo duas vezes.*
+
+Para criar campos personalizados no Jira Cloud, um administrador do Jira cria cada campo uma vez, em `Settings`, depois `Work items`, depois `Fields`, e então o adiciona ao esquema de campos (field scheme) de cada espaço (antes chamado de projeto) que deve usá-lo, nos tipos de trabalho que precisam dele. Nos sites que usam esquemas de campos, o campo novo não aparece em espaço nenhum até esse segundo passo. Os nomes de menu e de botão aqui ficam em inglês, como na interface do Jira em inglês. Este guia cobre a busca por um campo existente, a criação do campo, como posicioná-lo com esquemas de campos, contextos e telas, o caminho nos espaços gerenciados pela equipe e os hábitos que evitam que o site se encha de campos quase iguais.
+
+## Como adicionar um campo personalizado no Jira Cloud?
+
+Busque primeiro na página `Fields` e só crie um campo novo se nada ali servir. Depois adicione o campo a um esquema de campos e escolha os tipos de trabalho em que ele aparece. Criar um campo na página `Fields` exige a permissão de administrador do Jira, e a página da Atlassian sobre [criar um campo novo](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-field/) mostra o caminho e o formulário:
+
+1. Selecione `Settings` (o ícone de engrenagem) na navegação superior e depois `Work items`. Na seção `Fields` da barra lateral, selecione `Fields`.
+2. Digite o nome que você tem em mente em `Search fields`. Se já existe um campo com esse significado, reutilize-o (veja a próxima seção).
+3. Selecione `Create new field`. Escolha o tipo de campo, dê um nome ao campo e, se quiser, uma descrição, adicione as opções se o tipo tiver opções predefinidas e selecione `Create`.
+4. Adicione o campo ao esquema de campos de cada espaço que precisa dele e defina em quais tipos de trabalho ele fica disponível e obrigatório (os dois passos estão mais abaixo).
+5. Se o campo precisar aparecer quando alguém criar um item de trabalho ou movê-lo por uma transição, confira se ele também está na tela de criação ou de transição (as telas estão mais abaixo).
+
+Escolha o tipo com cuidado. A [lista de tipos de campo](https://support.atlassian.com/jira-cloud-administration/docs/field-types-you-can-create-as-a-jira-admin/) da Atlassian é clara: depois de criar um campo, não é possível mudar o tipo dele. Para tudo o que vai entrar em relatórios, a [visão geral de campos](https://support.atlassian.com/jira-cloud-administration/docs/how-do-i-set-up-fields-in-my-jira-site/) da Atlassian recomenda campos com opções predefinidas, como listas de seleção ou caixas de seleção, porque campos de texto livre podem gerar variações e dados sujos que dificultam os relatórios. O nome importa tanto quanto o tipo: a [Atlassian observa](https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-field/) que ele aparece nos itens de trabalho do site inteiro, então escolha um que as pessoas de qualquer espaço entendam do mesmo jeito.
+
+## Busque antes de criar um campo
+
+Uma busca leva segundos, e um campo duplicado fica no site até alguém fazer a limpeza. Antes de selecionar `Create new field`, confira três coisas:
+
+- **A página `Fields`.** Ela lista todos os campos do site: a [visão geral da Atlassian](https://support.atlassian.com/jira-cloud-administration/docs/how-do-i-set-up-fields-in-my-jira-site/) diz que os administradores do Jira gerenciam ali todos os campos, sejam de espaços gerenciados pela empresa ou pela equipe. Em um site do Jira Cloud verificado em dezembro de 2026, o filtro `Can be used in` tinha duas opções, `All spaces` e `Team-managed spaces only`, e a segunda ajuda a achar os campos que as equipes criaram nos próprios espaços.
+- **Um contexto em vez de um segundo campo.** Se um campo existente serve, mas precisa de outras opções ou de outro valor padrão em alguns espaços, adicione um contexto em vez de um campo novo. A página da Atlassian sobre [contextos de campo](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-contexts/) explica que, para evitar duplicados, os administradores podem criar versões diferentes de um campo, e é isso que o Jira chama de contexto. O exemplo dela é um único campo de fornecedor cujas opções mudam para equipes em países diferentes; como os contextos guardam os dados no mesmo lugar, um relatório sobre esse campo continua vendo os valores de todas as equipes como um campo só.
+- **O limite por espaço.** Desde março de 2026, o Jira aplica um limite de 700 campos por espaço. A página da Atlassian sobre [limites de dados](https://support.atlassian.com/jira-cloud-administration/docs/data-limits-and-guardrails/) acrescenta que campos na lixeira não contam, que não há limite para o total de campos personalizados no site e que um campo pode contar para mais de um espaço se estiver em esquemas associados a esses espaços. Ou seja, um campo adicionado a um esquema compartilhado por muitos espaços conta em cada um deles.
+
+## Posicione o campo com um esquema de campos
+
+Criar um campo não o coloca em lugar nenhum. A página da Atlassian sobre [criar ou editar um esquema de campos](https://support.atlassian.com/jira-cloud-administration/docs/create-or-edit-a-field-scheme/) é direta: um campo personalizado novo não é adicionado automaticamente aos seus esquemas de campos, e você precisa adicioná-lo aos esquemas certos antes que ele apareça nos seus espaços.
+
+Um esquema de campos é o conjunto de campos que um espaço usa. A [Atlassian o descreve](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-schemes/) como a configuração que controla quais campos aparecem nos itens de trabalho e como eles se comportam, por tipo de trabalho e por espaço. Segundo a página sobre [associar um espaço a um esquema de campos](https://support.atlassian.com/jira-cloud-administration/docs/associate-a-space-with-a-field-scheme/), cada espaço usa um único esquema de campos, e um esquema pode estar ligado a muitos espaços.
+
+Veja quem mais usa um esquema antes de adicionar algo a ele. A página do esquema mostra quantos espaços o usam, e um campo adicionado ali chega a todos eles, nos tipos de trabalho que você escolher. Se alguns desses espaços não precisarem do campo, leia o último parágrafo desta seção antes de adicioná-lo.
+
+Para adicionar o campo a um esquema:
+
+1. Vá a `Settings`, depois `Work items`, depois `Field schemes`. Para ver quais espaços usam um esquema, abra `More actions` (•••) nele e selecione `Spaces using this scheme`. Depois selecione o nome do esquema que o seu espaço usa.
+2. Selecione `Add fields`, busque o campo e selecione `Add`.
+
+Também dá para partir do campo: na página `Fields`, abra `More actions` (•••) no campo, selecione `View field schemes` e depois `Add field schemes`, escolha o esquema e selecione `Add`.
+
+Depois decida onde ele aparece. Na página do esquema, abra `More actions` no campo e selecione `Change field behavior by work type`. A página da Atlassian sobre [mudar o comportamento dos campos](https://support.atlassian.com/jira-cloud-administration/docs/change-the-way-fields-behave-for-different-work-types/) lista três ajustes: os tipos de trabalho em que o campo fica disponível, os tipos em que ele é obrigatório e uma descrição que substitui a descrição do próprio campo nos tipos de trabalho que você escolher. Em um site do Jira Cloud verificado em dezembro de 2026, o painel mostrava esses ajustes como `Available on`, `Required on` e `Replace field description on work types`, cada um escolhido numa lista. Escolha os tipos de trabalho e selecione `Save` (a página da Atlassian chama esse botão de `Done`).
+
+![Página de um esquema de campos no Jira Cloud com o painel Field behavior by work type aberto para um campo de texto curto: Available on em All work types, Required on em Not required on any work types e um seletor de tipos de trabalho em Replace field description on work types](../../../assets/blog/screens/jira-field-scheme-behavior.webp)
+
+Quando o esquema é compartilhado com espaços que não precisam do campo, a [página da Atlassian sobre esquemas de campos](https://support.atlassian.com/jira-cloud-administration/docs/create-or-edit-a-field-scheme/) lembra que você pode criar esquemas separados para equipes com necessidades específicas de acompanhamento de dados: na página `Field schemes`, selecione `Create field scheme`, informe um nome e uma descrição e selecione `Create`. Antes de associar um espaço ao esquema novo, adicione ao esquema novo todos os campos do esquema atual desse espaço, não só o campo novo, e dê a cada um desses campos os mesmos ajustes por tipo de trabalho que ele tem no esquema atual: assim que o espaço estiver associado, [segundo a Atlassian](https://support.atlassian.com/jira-cloud-administration/docs/associate-a-space-with-a-field-scheme/), os itens de trabalho criados nele seguem as regras de disponibilidade e de comportamento dos campos do esquema novo, e a página sobre [campos que não aparecem](https://support.atlassian.com/jira-cloud-administration/docs/find-missing-fields-in-your-spaces-and-work-items/) acrescenta que um campo ausente do esquema novo não aparece no espaço. Por fim, associe o espaço na página `Field schemes`: abra `More actions` no esquema novo, selecione `Spaces using this scheme`, depois `Add space`, escolha só espaços que usem esse mesmo esquema atual e precisem do campo, e selecione `Associate`.
+
+## Contextos e telas: opções, valores padrão e etapas
+
+O esquema de campos decide se um campo aparece; outras duas configurações dão forma a ele. Segundo a [Atlassian](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-schemes/), os esquemas de campos controlam a visibilidade, enquanto os contextos de campo controlam o conteúdo dos campos, como os valores padrão e as opções disponíveis nos menus suspensos.
+
+- **Contextos.** Na página `Fields`, abra `More actions` no campo e selecione `Contexts and default values` (abre numa nova aba do navegador), depois `Add new context`. Dê um nome, escolha os tipos de trabalho e os espaços aos quais ele se aplica e selecione `Add`; depois defina o valor padrão e as opções. A página da Atlassian sobre [criar um contexto de campo](https://support.atlassian.com/jira-cloud-administration/docs/create-a-field-context-and-define-where-its-used/) define as regras: todo campo tem exatamente um contexto global, que cobre todos os espaços e qualquer tipo de trabalho; dois contextos que incluem o mesmo espaço específico não podem selecionar o mesmo tipo de trabalho específico; e o Jira usa a primeira correspondência nesta ordem: o espaço e o tipo de trabalho, o espaço e qualquer tipo de trabalho, todos os espaços e o tipo de trabalho e, por fim, o contexto global.
+- **Telas.** Uma tela decide quais campos aparecem numa etapa da vida do item de trabalho, como na criação ou numa transição. A página da Atlassian sobre [encontrar campos que não aparecem](https://support.atlassian.com/jira-cloud-administration/docs/find-missing-fields-in-your-spaces-and-work-items/) recomenda telas só para esses dois casos. Na página `Fields`, `More actions` e depois `Add field to screen` coloca um campo numa tela existente, mas [campos de espaços gerenciados pela equipe não podem ser adicionados a uma tela](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-field/). A página da Atlassian sobre [telas](https://support.atlassian.com/jira-cloud-administration/docs/what-are-screens-in-jira/) acrescenta que um campo numa tela também precisa fazer parte do esquema de campos do espaço.
+
+Quando um campo continua sem aparecer, o Jira mostra o motivo. Seguindo a página da Atlassian sobre [encontrar campos que não aparecem](https://support.atlassian.com/jira-cloud-administration/docs/find-missing-fields-in-your-spaces-and-work-items/), abra o item de trabalho, selecione `More actions` (•••), depois `Find your field`, e escolha o campo: a tabela que aparece mostra o que o está bloqueando, como o esquema de campos ou uma tela. A opção só aparece para administradores do Jira.
+
+## E se o seu site não mostrar Field schemes?
+
+Esta parte do Jira está mudando. A [página da Atlassian sobre configurações de campo](https://support.atlassian.com/jira-cloud-administration/docs/manage-field-configurations-in-work-items/) diz que a Atlassian está substituindo as configurações de campo e os esquemas de configuração de campo por uma configuração única, chamada esquemas de campos, numa implantação gradual: se você não vê `Field schemes` no seu site, ele ainda está na experiência antiga. Nesses sites, as configurações de campo (field configurations) e os esquemas de configuração de campo continuam valendo, então os passos com esquemas de campos acima ainda não se aplicam.
+
+## Adicionar um campo personalizado num espaço gerenciado pela equipe
+
+Os espaços gerenciados pela equipe têm os próprios campos, e os administradores do espaço os adicionam nas configurações do espaço. A página da Atlassian sobre [campos em espaços gerenciados pela equipe](https://support.atlassian.com/jira-software-cloud/docs/customize-an-issues-fields-in-team-managed-projects/) dá o caminho: ao lado do nome do espaço na barra lateral, selecione `More actions` (•••), depois `Space settings` e depois `Fields`. Em um site do Jira Cloud verificado em dezembro de 2026, o botão ali era `Add field`, que abria um painel com os campos que você pode reutilizar e `Create a new field` no fim.
+
+- **Reutilize primeiro.** Busque no painel. Um campo de outro espaço só pode ser reutilizado se foi criado por um administrador, e não em outro espaço gerenciado pela equipe.
+- **Crie só para este espaço.** Segundo a Atlassian, um campo criado aqui existe só neste espaço e não pode ser reutilizado por outros espaços; você também não pode usá-lo num espaço gerenciado pela empresa.
+- **Coloque-o nos tipos de trabalho.** Em `Space settings`, depois `Work types`, selecione um tipo de trabalho e arraste o campo para a lista de campos dele. Marque `Required` nos campos sem os quais o tipo de trabalho não deve ser criado e selecione `Save changes`.
+
+Dois limites valem aqui: você pode criar até 50 campos personalizados num espaço gerenciado pela equipe e, se uma política de espaço se aplicar a ele, talvez não consiga criar campos novos, e então usa os campos disponíveis para todos os espaços. Se ainda está escolhendo o tipo de espaço, o guia sobre [espaços gerenciados pela equipe e pela empresa](/pt-BR/blog/team-managed-vs-company-managed-spaces/) mostra o que cada um significa para campos e relatórios.
+
+## Evite que os campos se multipliquem
+
+Alguns hábitos mantêm a lista de campos do site curta o bastante para facilitar a busca:
+
+- **Busque, depois reutilize ou adicione um contexto.** A [página da Atlassian sobre contextos](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-contexts/) resume o ganho sem rodeios: os contextos reduzem o número de campos duplicados com pequenas diferenças, e menos campos melhoram o desempenho do site.
+- **Use as duas descrições.** A descrição que você digita ao criar um campo aparece na tabela `Fields`, onde os administradores ordenam os campos. Para orientar um tipo de trabalho, o esquema de campos pode trocá-la por uma descrição escrita para esse tipo de trabalho.
+- **Adicione o campo ao esquema mais restrito que atenda à necessidade**, já que cada espaço que usa o esquema conta o campo no seu limite de 700.
+- **Exclua com cuidado.** Na página `Fields`, `More actions` e depois `Delete` marca o campo para exclusão em 60 dias, e você pode restaurá-lo pela aba `Deleted fields` com os dados. A página da Atlassian sobre [excluir um campo](https://support.atlassian.com/jira-cloud-administration/docs/delete-or-restore-a-field/) avisa que, depois de marcado, o campo é removido de automações, funções avançadas de workflow e apps de terceiros que o usam, então confira esses lugares antes.
+
+## Resumo
+
+Busque na página `Fields` antes de criar qualquer coisa e prefira um contexto a um segundo campo. Crie o campo em `Settings`, `Work items`, `Fields`, escolhendo o tipo com cuidado, porque ele não muda depois. Em seguida adicione-o ao esquema de campos dos espaços que precisam dele, já que, nos sites com esquemas de campos, um campo novo não aparece em lugar nenhum sozinho, e defina em quais tipos de trabalho ele fica disponível e obrigatório. Use contextos para opções e valores padrão, telas para a criação e as transições, e lembre que cada espaço que usa o esquema conta o campo no seu limite de 700. Num espaço gerenciado pela equipe, um administrador do espaço adiciona campos em `Space settings`, depois `Fields`: reutilizando um campo criado por um administrador ou criando até 50 campos personalizados que ficam só nesse espaço.
