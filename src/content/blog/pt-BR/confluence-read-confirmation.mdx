@@ -1,0 +1,79 @@
+---
+lang: pt-BR
+translationKey: confluence-read-confirmation
+title: "Confirmação de leitura no Confluence: o que o Confluence registra e como coletar a confirmação de cada leitor de uma política"
+metaTitle: "Confirmação de leitura no Confluence: opções"
+description: "O Confluence Cloud não tem confirmação de leitura (read confirmation) nativa. O que a análise de páginas, as aprovações e os itens de ação registram sobre uma página de política, até onde cada um vai e como os times coletam a confirmação de cada leitor."
+metaDescription: "O Confluence Cloud não tem confirmação de leitura nativa. O que análises, aprovações e itens de ação registram, seus limites e como coletar confirmações."
+pubDate: 2026-12-19
+tags: ["confluence-governance", "atlassian-cloud", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-read-confirmation.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com uma grande página clara de contorno azul-marinho, duas linhas cinza no alto e, abaixo delas, uma lista de quatro linhas, cada uma com uma caixinha e uma faixa verde-azulada, as três primeiras caixas marcadas com um visto verde-azulado e a última vazia; um círculo laranja suave com um olho azul-marinho no canto superior direito da página, um selo dourado em roseta com duas fitas no canto inferior direito, e uma onda verde-azulada e pêssego na base.'
+draft: false
+---
+*Saber que alguém abriu uma página de política não é o mesmo que ouvir essa pessoa confirmar que a leu. Os planos pagos do Confluence registram a primeira coisa. Para a segunda, você precisa de uma solução de contorno ou de um app.*
+
+Uma confirmação de leitura no Confluence (read confirmation), em que cada leitor confirma que leu uma página, não é um recurso nativo do Confluence Cloud, e a Atlassian fechou um pedido desse recurso em 2024. O que o Confluence registra são as visualizações: nos planos Standard, Premium e Enterprise, a linha de autoria mostra quantas pessoas e agentes viram uma página, e, nos planos Premium e Enterprise, o Confluence também lista quem a viu e, nas páginas que passaram por uma aprovação, quem a aprovou. Veja o que cada opção nativa oferece, a solução de contorno com itens de ação e até onde cada uma vai. Os nomes de menus e botões aparecem em inglês, como nas páginas da Atlassian citadas aqui.
+
+## O Confluence tem confirmação de leitura?
+
+Não de forma nativa. Um pedido no site público de sugestões da Atlassian solicitava um recurso nativo para que admins obtivessem um recibo, formulário ou relatório de ciência dos usuários que leem políticas em páginas do Confluence. A Atlassian o fechou, [CONFCLOUD-77111](https://jira.atlassian.com/browse/CONFCLOUD-77111), como Won't Fix em fevereiro de 2024, dizendo que não planejava construir um recurso assim nos 12 meses seguintes. As ferramentas nativas respondem a perguntas relacionadas:
+
+| O que você precisa saber | Ferramenta nativa mais próxima | O que ela não diz |
+|---|---|---|
+| Quem abriu a página? | Insights e análises de conteúdo (lista de quem viu nos planos Premium e Enterprise) | Se a pessoa leu ou concorda |
+| Quem aprovou o texto? | Aprovações (Premium e Enterprise) | Nada sobre os leitores: quem aprova são pessoas que podem editar a página |
+| Quem confirmou que leu? | Nada nativo; itens de ação são a solução de contorno mais próxima | Quem marcou cada caixa (o Task Report não tem coluna para isso) |
+
+## Quem viu uma página: insights e análises de conteúdo
+
+Nos planos Standard, Premium e Enterprise, a linha de autoria da página mostra quantas pessoas e agentes a viram. Selecione esse texto para abrir um resumo de análises com um gráfico de visualizações e de visualizadores únicos, e uma aba `Mentions` com um resumo das visualizações das pessoas e agentes mencionados na página ([insights e análises de conteúdo](https://support.atlassian.com/confluence-cloud/docs/view-insights-on-pages/)).
+
+Premium e Enterprise acrescentam `View more insights`, com um resumo de todos que viram a página ([insights e análises de conteúdo](https://support.atlassian.com/confluence-cloud/docs/view-insights-on-pages/)). Para cada pessoa, ele mostra:
+
+- **Engajamento:** `Engaged` significa que a pessoa viu o conteúdo por 20 segundos ou mais; `Brief`, por menos de 20 segundos.
+- **`Last version viewed`:** a versão mais recente do conteúdo que a pessoa ou o agente viu.
+- **`Last viewed`** e o número de visualizações.
+
+Nos planos Premium e Enterprise, a aba `Mentions` de `View more insights` tem um filtro `Viewed/Not viewed` para as pessoas mencionadas na página, e também mostra a última versão vista por cada uma. É o mais perto de um relatório de leitura nativo: mencione na própria página todos que precisam ler a política, filtre por `Not viewed` para ver quem ainda não a abriu e compare a última versão vista com a atual para ver quem ainda não viu o texto mais recente.
+
+Dois limites importam para compliance. Uma visualização não é uma confirmação: 20 segundos numa página não dizem nada sobre concordar com ela. E os admins do Confluence podem ativar o modo de privacidade, que troca os nomes e avatares de pessoas e agentes por um nome de usuário anonimizado (hash) ([modo de privacidade das análises](https://support.atlassian.com/confluence-cloud/docs/turn-on-privacy-mode-for-analytics-data/)), então nesses sites o relatório fica sem nomes. As visualizações registradas enquanto o modo está ativo continuam anônimas mesmo depois que ele é desativado.
+
+## Aprovações no Confluence: o aceite de quem aprova, não de quem lê
+
+A Atlassian diz que as aprovações permitem que as equipes peçam um aceite formal (sign-off) das páginas antes de considerá-las finais ([solicitar e gerenciar aprovações](https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/)). Para iniciar uma, abra o menu `Status` na linha de autoria da página (ou o menu `More actions`), selecione `Start approval`, adicione os aprovadores, opcionalmente uma mensagem e um prazo, e selecione `Start`. Cada aprovador recebe um e-mail e uma notificação no Confluence, vê um banner na página e, no painel de aprovação, escolhe `Approve` ou `Request changes`. Enquanto a aprovação está em andamento, a página não pode ser editada, e o `Approval Activity` guarda um registro de auditoria de todo o histórico de aprovações da página, inclusive as aprovações canceladas ou removidas, com quem fez cada ação.
+
+Isso serve bem para o dono da política, o jurídico ou um responsável de compliance aprovar o texto. Não é uma confirmação de leitura de toda a equipe:
+
+- As aprovações existem nos planos Premium e Enterprise e, por enquanto, só funcionam em páginas, não em posts de blog, live docs nem whiteboards.
+- Qualquer pessoa que possa editar uma página pode iniciar uma aprovação ou ser adicionada como aprovadora, inclusive convidados. A maioria dos leitores de uma política não deveria poder editá-la.
+- Cada aprovação aceita no máximo 10 aprovadores, e, por enquanto, todos precisam responder para que ela seja concluída.
+- Se um admin do espaço definir aprovadores obrigatórios, no máximo cinco, eles entram em todas as aprovações do espaço e não dá para adicionar outros aprovadores.
+
+As aprovações também são recentes, então o seu site pode ainda não tê-las. A Atlassian as ofereceu primeiro em um beta aberto e o fechou a novos participantes em 23 de novembro de 2026, antes da disponibilidade geral, e o gerente de produto das aprovações escreveu que, com a disponibilidade geral, as aprovações serão ativadas automaticamente nos sites elegíveis à medida que a liberação avança, sem precisar se inscrever ([anúncio na Atlassian Community](https://community.atlassian.com/forums/discussion/3318059/confluence-approvals-open-beta-closing-to-new-participants-on-november-23rd)). Se `Start approval` não aparece numa página que você pode editar num site Premium ou Enterprise, pode ser que a liberação ainda não tenha chegado ao seu site.
+
+## A solução de contorno nativa: um item de ação por leitor
+
+Sem um app, o recurso nativo mais próximo é o item de ação. Segundo a Atlassian, você descreve uma ação, menciona alguém, e essa pessoa passa a ser responsável por concluí-la ([itens de ação e menções](https://support.atlassian.com/confluence-cloud/docs/add-action-items-and-mentions/)).
+
+1. **Crie uma página de confirmação separada, que os leitores possam editar**, num espaço onde eles tenham permissão para editar páginas: as restrições de uma página só podem limitar o que o espaço permite, nunca ampliá-lo ([permissões no nível da página](https://support.atlassian.com/confluence-cloud/docs/manage-permissions-on-the-page-level/)). Use um espaço diferente do da política ou restrinja a edição da página da política aos responsáveis por ela: quem pode editar páginas num espaço pode editar todas as páginas dele que nenhuma restrição bloqueie para ele. Coloque um link para a página de confirmação na página da política (o guia de [permissões do Confluence](/pt-BR/blog/confluence-cloud-permissions-explained/) explica quem pode editar o quê).
+2. **Adicione um item de ação por leitor.** Digite `[]` ou selecione `Action item` na barra de ferramentas, escreva a frase com a versão da política, por exemplo "Li a política de viagens, versão 3", e @mencione o leitor. A pessoa é notificada de que tem uma ação para concluir, mas só na primeira vez que é mencionada nessa página e só se já tiver acesso a ela: quem não tem acesso ao conteúdo não recebe notificação quando é mencionado ([permissões no nível da página](https://support.atlassian.com/confluence-cloud/docs/manage-permissions-on-the-page-level/)).
+3. **Cada leitor marca o próprio item** depois de ler a política.
+4. **Reúna os resultados com a macro Task Report** em outra página que os leitores não possam editar (digite `/` e depois `Task report`): em `Space(s) and content item(s)`, informe só a página de confirmação; em `Task status`, escolha mostrar as tarefas concluídas; e em `Columns to display`, acrescente `completedate` ([macro Task Report](https://support.atlassian.com/confluence-cloud/docs/insert-the-task-report-macro/)). Em dezembro de 2026, a página da Atlassian chamava o primeiro desses campos de `Space(s) and Page(s)` e o último de `Display columns`, enquanto o painel da macro num site do Confluence Cloud mostrava os nomes usados aqui. Um segundo Task Report com o mesmo `Space(s) and content item(s)` e `Task status` no padrão, `incomplete`, lista os itens ainda abertos. Confira os dois com a sua própria lista de leitores: um item que alguém apagou não aparece em nenhum deles.
+
+Onde a solução de contorno falha:
+
+- **Quem pode editar a página de confirmação pode marcar ou apagar o item de qualquer pessoa, e isso inclui todos os leitores.** Como a Atlassian escreveu em 2013 no [CONFCLOUD-27646](https://jira.atlassian.com/browse/CONFCLOUD-27646), quem tem permissão de edição na página pode marcar uma tarefa como concluída. Um pedido posterior para restringir cada tarefa ao seu responsável, o [CONFCLOUD-39213](https://jira.atlassian.com/browse/CONFCLOUD-39213), foi fechado como Won't Do em 2017.
+- **O relatório não diz quem marcou a caixa.** A Atlassian lista como colunas disponíveis no [Task Report](https://support.atlassian.com/confluence-cloud/docs/insert-the-task-report-macro/) `description`, `duedate`, `assignee`, `location`, `complete date` e `labels`. O Confluence guarda a conta que concluiu cada tarefa, e a [API REST](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-task/) a devolve no campo `completedBy` da tarefa, mas nenhuma coluna do Task Report a mostra.
+- **Os leitores precisam poder editar a página de confirmação.** Uma sugestão em aberto, o [CONFCLOUD-72831](https://jira.atlassian.com/browse/CONFCLOUD-72831), pede à Atlassian que usuários com permissão só de visualização possam marcar as tarefas atribuídas a eles; por enquanto, quem só pode ver a página de confirmação não consegue confirmar a leitura desse jeito.
+- **Só a primeira menção numa página gera notificação.** As notificações e os e-mails saem na primeira vez que você menciona alguém numa página, não nas menções seguintes ([itens de ação e menções](https://support.atlassian.com/confluence-cloud/docs/add-action-items-and-mentions/)). Para cobrar quem está atrasado, compartilhe a página com a pessoa: o `Share` envia um e-mail com um link para o conteúdo ([compartilhar conteúdo do Confluence](https://support.atlassian.com/confluence-cloud/docs/share-confluence-content/)).
+- **Uma nova versão da política exige uma nova página de confirmação, com novos itens de ação.** A versão escrita em cada item é só texto, e quem já foi mencionado na página antiga não é notificado de novo nela; então coloque os novos itens numa página nova e aponte os dois Task Reports para ela.
+
+Um comentário de cada leitor ("Li, versão 3") é ainda mais leve, mas os autores podem editar os próprios comentários, e os admins do espaço podem editar ou excluir qualquer comentário no espaço ([comentários](https://support.atlassian.com/confluence-cloud/docs/comment-on-pages-and-blog-posts/)).
+
+## Um botão de confirmação de leitura para cada leitor
+
+Se a sua política exige que cada leitor confirme a versão atual por conta própria, é aí que entra o [Expanded Macro Collection](/pt-BR/apps/expanded-macro-collection/), um app que nós desenvolvemos. Com a macro Sign-off and Acknowledgement, os leitores dão ciência de uma página com um clique; quem assinou, um rótulo de versão e o horário ficam registrados, os editores veem uma lista de quem assinou, e a aba `Acknowledgements` das configurações do espaço (Space Settings) tem um CSV para copiar. Cada assinatura registra o rótulo de versão, um texto que você digita na macro e não a versão de página do Confluence; então, quando a política mudar, mude o rótulo, e os leitores assinam a nova versão ([documentação das macros](/documentation/expanded-macro-collection/macros/)).
+
+Para deixar claros os limites: a macro registra um clique de uma conta logada, não uma assinatura eletrônica. A macro não guarda uma lista de quem precisa assinar; para saber quem ainda não assinou a versão atual, pegue as linhas do CSV dessa página com o rótulo de versão atual e compare com a sua própria lista. A macro também não envia lembretes, então você ainda avisa os leitores com uma menção ou pelo `Share`. Cada leitor tem um só registro por página, e assinar uma nova versão substitui o anterior: copie o CSV antes de mudar o rótulo se precisar da rodada anterior. As confirmações continuam guardadas enquanto a página está na lixeira, então uma página restaurada as mantém; excluir a página de vez, ou desinstalar o app, apaga as confirmações ([privacidade e dados](/documentation/expanded-macro-collection/privacy/)), então guarde cada CSV que você copiar. Há um teste grátis de 30 dias na [página do Marketplace](https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-read-confirmation&utm_content=closing).

@@ -1,0 +1,79 @@
+---
+lang: en
+translationKey: confluence-read-confirmation
+title: "Confluence read confirmation: what Confluence records, and how to collect sign-offs on a policy page"
+metaTitle: "Confluence read confirmation: your options"
+description: "Confluence Cloud has no built-in read confirmation. What page analytics, approvals and action items each record about a policy page, where each one stops, and how teams collect a sign-off from every reader."
+metaDescription: "Confluence Cloud has no built-in read confirmation. What analytics, approvals and action items record, where each stops, and how to collect reader sign-offs."
+pubDate: 2026-12-19
+tags: ["confluence-governance", "atlassian-cloud", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-read-confirmation.jpg
+heroImageAlt: 'Flat illustration: a cream background with a large pale page outlined in navy, two grey lines at its top and a list of four rows below them, each a small box and a teal line, the first three boxes ticked in teal and the last one empty; a soft orange circle with a navy eye at the upper right corner of the page, a gold rosette seal with two ribbon tails at its lower right, and a teal and peach wave along the bottom.'
+draft: false
+---
+*Knowing that someone opened a policy page is not the same as hearing them confirm they read it. Confluence's paid plans record the first. For the second you need a workaround or an app.*
+
+A Confluence read confirmation, where each reader confirms they have read a page, is not a built-in feature of Confluence Cloud, and Atlassian closed a request for it in 2024. What Confluence does record is views: on Standard, Premium and Enterprise, the byline shows how many people and agents viewed a page, and on Premium and Enterprise, Confluence also lists who viewed it and, on pages that went through an approval, who approved it. Here is what each native option gives you, the action item workaround, and where each one stops.
+
+## Does Confluence have a read confirmation feature?
+
+Not natively. A request on Atlassian's tracker asked for "a native feature that allows admins to obtain a receipt/form/report of acknowledgement from users who read policies on Confluence pages". Atlassian closed it, [CONFCLOUD-77111](https://jira.atlassian.com/browse/CONFCLOUD-77111), as Won't Fix in February 2024, saying it was "not currently planning to build a feature such as suggested in the next 12 months". The native tools answer related questions:
+
+| What you need to know | Closest native tool | What it does not tell you |
+|---|---|---|
+| Who opened the page? | Content insights and analytics (a list of viewers on Premium and Enterprise) | Whether they read it or accept it |
+| Who approved the text? | Approvals (Premium and Enterprise) | Anything about readers: approvers are people who can edit the page |
+| Who confirmed they read it? | Nothing built in; action items are the closest workaround | Who ticked each box (the Task Report has no column for it) |
+
+## Who viewed a page: content insights and analytics
+
+On Standard, Premium and Enterprise, the page byline shows how many people and agents have viewed the page. Select it to open an analytics summary with a chart of views and unique viewers, and a Mentions tab with "a summary of views from people and agents mentioned on the page" ([content insights and analytics](https://support.atlassian.com/confluence-cloud/docs/view-insights-on-pages/)).
+
+Premium and Enterprise add View more insights, with a summary of all viewers ([content insights and analytics](https://support.atlassian.com/confluence-cloud/docs/view-insights-on-pages/)). For each person it shows:
+
+- **Engagement:** Engaged means "Viewed the content for 20 seconds or longer"; Brief means less than 20 seconds.
+- **Last version viewed:** "the latest version of the content that a person or agent has viewed".
+- **Last viewed** and the number of **views**.
+
+On Premium and Enterprise, the Mentions tab in View more insights has a Viewed/Not viewed filter for the people mentioned on the page, and it shows each one's last version viewed too. That is the nearest thing to a native read report: mention everyone who must read the policy on the page itself, then filter by Not viewed to see who has not opened it, and compare the last version viewed with the current one to see who has not seen the latest text.
+
+Two limits matter for compliance. A view is not a confirmation: 20 seconds on a page says nothing about agreeing to it. And Confluence admins can turn on privacy mode, which will "replace people and agent names and avatars with a hashed user name" ([privacy mode for analytics](https://support.atlassian.com/confluence-cloud/docs/turn-on-privacy-mode-for-analytics-data/)), so on those sites the report has no names. Views recorded while it is on stay anonymous even after it is turned off.
+
+## Confluence approvals: a sign-off by approvers, not by readers
+
+Atlassian says approvals let teams "request formal sign-off on pages before they're considered final" ([request and manage approvals](https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/)). To start one, open the Status menu in the page byline (or the More actions menu), select Start approval, add the approvers, optionally add a message and a due date, and select Start. Each approver gets an email and an in-app notification and sees a banner on the page, and chooses Approve or Request changes in the approval pane. While an approval is in progress, the page can't be edited, and Approval Activity "provides an audit log of a page's full approval history, including canceled and cleared approvals and who performed each action."
+
+That is a good fit for the policy owner, legal or a compliance lead approving the text. It is not an all-staff read confirmation:
+
+- Approvals are available on Premium and Enterprise plans and "are currently supported on pages only, and not on other content types like blogs, live docs or whiteboards."
+- "Any user who can edit a page can start an approval or can be added as an approver, including guest users." Most readers of a policy should not be able to edit it.
+- One approval takes "up to 10 approvers", and, for now, "every approver must respond before the approval can be completed."
+- If a space admin sets required approvers, five at most, they are added to every approval in the space, and no other approvers can be added.
+
+Approvals are also new, so your site may not have them yet. Atlassian first offered them as an open beta and closed it to new participants on November 23, 2026, ahead of general availability, and its product manager for Approvals wrote that with general availability, "Approvals will be enabled automatically for eligible sites as the rollout progresses, with no opt-in needed" ([Atlassian Community announcement](https://community.atlassian.com/forums/discussion/3318059/confluence-approvals-open-beta-closing-to-new-participants-on-november-23rd)). If Start approval does not show on a page you can edit on a Premium or Enterprise site, the rollout may not have reached your site yet.
+
+## The native workaround: one action item per reader
+
+Without an app, the closest native building block is the action item. As Atlassian puts it, "You can describe an action and mention someone and they will be assigned to complete this action" ([action items and mentions](https://support.atlassian.com/confluence-cloud/docs/add-action-items-and-mentions/)).
+
+1. **Create a separate sign-off page your readers can edit**, in a space where they have permission to edit pages: page restrictions can only narrow what the space allows, never widen it ([page-level permissions](https://support.atlassian.com/confluence-cloud/docs/manage-permissions-on-the-page-level/)). Use a space other than the policy's, or restrict editing on the policy page to its owners: once readers can edit pages in a space, they can edit every page there that no restriction keeps them out of. Link to the sign-off page from the policy page (the guide to [Confluence permissions](/blog/confluence-cloud-permissions-explained/) explains who can edit what).
+2. **Add one action item per reader.** Type `[]` or select Action item from the toolbar, write the statement with the policy version, for example "I have read the travel policy, version 3", and @mention the reader. They are notified that they have an action to complete, but only the first time they are mentioned on that page, and only if they can already see it: "If a user doesn't have access to the content, they won't receive a notification when @ mentioned" ([page-level permissions](https://support.atlassian.com/confluence-cloud/docs/manage-permissions-on-the-page-level/)).
+3. **Readers tick their own item** when they have read the policy.
+4. **Collect the results with the Task Report macro** on another page that readers cannot edit (type `/` and then Task report): in Space(s) and content item(s), enter only the sign-off page; set Task status to show complete tasks; and in Columns to display, add completedate ([Task Report macro](https://support.atlassian.com/confluence-cloud/docs/insert-the-task-report-macro/)). In December 2026, Atlassian's page called the first of these fields Space(s) and Page(s) and the last Display columns, while the macro's panel on a Confluence Cloud site showed the labels used here. A second Task Report with the same Space(s) and content item(s) entry and Task status left at its default, incomplete, lists the items still open. Check both against your own list of readers: an item someone deleted appears in neither.
+
+Where the workaround falls short:
+
+- **Anyone who can edit the sign-off page can tick or delete anyone's item, and that includes every reader.** In a 2013 comment on [CONFCLOUD-27646](https://jira.atlassian.com/browse/CONFCLOUD-27646), Atlassian wrote: "If you have edit permissions to the page, you can mark a task as complete." A later request to lock tasks to their assignee, [CONFCLOUD-39213](https://jira.atlassian.com/browse/CONFCLOUD-39213), was closed as Won't Do in 2017.
+- **The report does not say who ticked the box.** Atlassian lists the [Task Report's](https://support.atlassian.com/confluence-cloud/docs/insert-the-task-report-macro/) available columns as "description, duedate, assignee, location, complete date and labels." Confluence does store the account that completed each task, and its [REST API](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-task/) returns it in the task's `completedBy` field, but no Task Report column shows it.
+- **Readers need to be able to edit the sign-off page.** An open suggestion, [CONFCLOUD-72831](https://jira.atlassian.com/browse/CONFCLOUD-72831), asks Atlassian to "Allow users with view only permissions to check off tasks that they are assigned"; as it stands, anyone who can only view the sign-off page cannot sign this way.
+- **Only the first mention on a page notifies.** "Notifications and/or emails are sent the first time you mention people on a page, but not for subsequent mentions" ([action items and mentions](https://support.atlassian.com/confluence-cloud/docs/add-action-items-and-mentions/)). To chase a late reader, share the page with them: Share sends "an email notification to the recipients that contains a link to the content" ([share Confluence content](https://support.atlassian.com/confluence-cloud/docs/share-confluence-content/)).
+- **A new policy version means a new sign-off page with new action items.** The version in each item is only text, and readers already mentioned on the old page are not notified again there, so put the new items on a new page and point both Task Reports at it.
+
+A comment from each reader ("Read, version 3") is lighter still, but authors can edit their own comments, and space admins can edit or delete any comment in their space ([comments](https://support.atlassian.com/confluence-cloud/docs/comment-on-pages-and-blog-posts/)).
+
+## A sign-off button for every reader
+
+If your policy needs each reader to confirm the current version themselves, this is where [Expanded Macro Collection](/apps/expanded-macro-collection/), an app we build, fits. With its Sign-off and Acknowledgement macro, readers acknowledge a page with one click; the signer, a version label and the time are recorded, editors see a roster of who has signed, and the Acknowledgements tab in Space Settings has a CSV to copy. Each sign-off records the version label, a label you type in the macro rather than Confluence's page version, so when the policy changes you change the label and readers sign the new version ([macro documentation](/documentation/expanded-macro-collection/macros/)).
+
+To be clear about its limits: it records a click from a signed-in account, not an electronic signature. The macro keeps no list of who must sign, so to find who has not signed the current version, take the CSV rows for that page with the current version label and compare them with your own list. It sends no reminders either, so you still tell readers with a mention or Share. Each reader has one record per page, so signing a new version replaces their earlier one: copy the CSV before you change the label if you need the earlier round. Sign-offs stay while the page is in the trash, so a restored page keeps them; deleting the page for good, or uninstalling the app, deletes them ([privacy and data](/documentation/expanded-macro-collection/privacy/)), so keep each CSV you copy. There is a 30-day free trial on the [Marketplace listing](https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-read-confirmation&utm_content=closing).
