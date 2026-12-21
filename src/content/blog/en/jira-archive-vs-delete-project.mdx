@@ -1,0 +1,95 @@
+---
+lang: en
+translationKey: jira-archive-vs-delete-project
+title: "Jira project archive vs delete: archive, trash or delete a space for good"
+metaTitle: "Jira project archive vs delete: what each keeps"
+description: "Jira project archive vs delete in Jira Cloud: what archiving a space does and which plans have it, how the 60-day trash works, how to delete a space permanently, what stops in a service space, the options on Free and Standard, and a checklist to run before a space goes."
+metaDescription: "Jira project archive vs delete: archiving on Premium, the 60-day trash, permanent delete, who can restore what, and a checklist before you remove a space."
+pubDate: 2026-12-21
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-archive-vs-delete-project.jpg
+heroImageAlt: 'Flat illustration: a cream background with a closed navy archive box with a soft gold label on its front, a neat stack of pale grey cards beside it, a teal wastebasket with two grey cards sticking out of it, an orange arrow arcing from above the stack into the wastebasket, and a teal wave along the bottom.'
+draft: false
+---
+*Archiving keeps a finished space out of the way. The trash gives you 60 days to change your mind. A permanent delete gives you none.*
+
+Jira project archive vs delete comes down to whether anyone will need the space's work items again. In Jira Cloud, where projects are now called spaces, you can archive a space, move it to the trash, where it waits 60 days, or delete it permanently from the trash. Archiving needs the Premium or Enterprise plan, and in Jira's settings a space reaches permanent deletion only through the trash. This guide covers what each option does to the work items, who can do it and who can undo it, what stops in a service space, what to do on Free or Standard, and a checklist to run before a space goes.
+
+## Archive, trash or delete: which one do you need?
+
+Archive a space that is finished but may be needed for reference. Move a space nobody needs to the trash, which keeps it restorable for 60 days. Delete it permanently only when the data has to go now. Atlassian's pages on [archiving a space](https://support.atlassian.com/jira-cloud-administration/docs/archive-a-project/), [the trash](https://support.atlassian.com/jira-cloud-administration/docs/trash-for-jira-cloud-projects/) and [deleting a space](https://support.atlassian.com/jira-cloud-administration/docs/delete-a-project/) give the differences:
+
+| | Archive | Move to trash | Delete permanently |
+|---|---|---|---|
+| Plans | Premium and Enterprise | Atlassian's trash pages name no plan | No plan named; in Jira's settings it starts from the trash |
+| Who can do it | Jira and site admins; space admins for team-managed spaces only | Jira and site admins; space admins for team-managed spaces only | People with the Administer Jira global permission |
+| Its work items | Out of search; a direct link opens them, read-only | Out of search; a direct link opens them, read-only | Gone |
+| Can it come back? | Yes: a Jira or site admin restores it | Yes, within 60 days: a Jira or site admin restores it | No |
+
+Archiving and the trash both leave shared configuration alone. In Atlassian's words, neither will "affect associated schemes, workflows, work types, or any content that is shared with other spaces." Whichever you choose, run the checklist at the end of this guide first: once a space is archived or in the trash, its work items leave search, so a search can no longer export them.
+
+## What does archiving a Jira space do?
+
+[Atlassian's page on archiving a space](https://support.atlassian.com/jira-cloud-administration/docs/archive-a-project/) sets the rules:
+
+- **Premium and Enterprise only.** A space archived on one of those plans stays in the archive after a move to Standard and can still be restored there, but Standard can't archive new spaces.
+- **The whole space goes**, with its work items, components, attachments and versions.
+- **Read-only, not invisible.** The work items leave basic and advanced search. Direct links still open them, but you can't edit them.
+- **Not a lock.** People who had permissions before the space was archived can still read its details through the API: its schemes, its owner, who archived it and when. Atlassian's advice is to edit the space's permissions before archiving if you want to restrict all access.
+- **Who:** Jira and site admins archive and restore both company-managed and team-managed spaces; space admins can archive team-managed spaces only. The guide to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) covers the other differences.
+
+To archive a space, select More actions (•••) next to Spaces in the sidebar, then Manage spaces. Find the space, select More actions (•••), then Archive, and confirm with Archive. To restore it, select Settings (the gear icon), then Spaces, then Archive in the sidebar; find the space and select More actions (•••), then Restore. One thing does not come back: [Atlassian notes](https://support.atlassian.com/jira-cloud-administration/docs/archive-a-project/) that invalid epic-link relationships ("legacy links between work items and their parent at that level") are not recovered when a space is restored.
+
+For many spaces at once, Premium and Enterprise have the Site optimizer. A Jira admin selects System from the global settings, then Site optimizer, then Spaces, picks spaces under Clean up spaces (the Spaces and Last updated menus help select them by criteria), and selects Archive or Trash. The Site optimizer's Activity log, at the top of its page, shows who made each change, and the menu on a change's line can restore that change or download its record as a CSV file, according to Atlassian's page on [optimizing the number of spaces](https://support.atlassian.com/jira-cloud-administration/docs/optimize-the-number-of-projects-in-your-site/).
+
+## What happens when you move a Jira space to trash?
+
+According to Atlassian's page on [the trash for Jira Cloud spaces](https://support.atlassian.com/jira-cloud-administration/docs/trash-for-jira-cloud-projects/), a space and its work items, components, attachments and versions stay in the trash for 60 days, "after which they will be permanently deleted." While it is there, its work items are out of basic and advanced search, and direct links open them read-only. From the trash, Jira and site admins can see who moved a space there and when, see when it will be permanently deleted, restore it, or delete it permanently.
+
+Jira and site admins can move both kinds of space to the trash; space admins can move team-managed spaces only. To do it, select Settings, then Spaces, find the space, select More actions (•••), then Move to trash, and confirm with Move, as Atlassian's page on [moving a space to trash](https://support.atlassian.com/jira-cloud-administration/docs/move-a-project-to-trash/) shows. Another route, which also works for space admins, starts from More actions (•••) next to Spaces in the sidebar, then Manage spaces, and uses the same menu on the space, per Atlassian's Jira page on [deleting a space](https://support.atlassian.com/jira-software-cloud/docs/delete-project/).
+
+Restoring takes the Administer Jira global permission. Select Settings, then Spaces, then Trash in the sidebar, find the space and select More actions (•••), then Restore. [Atlassian's restore page](https://support.atlassian.com/jira-cloud-administration/docs/restore-a-project-from-trash/) says a restored space "will appear in directories and its work items will appear in search results", with the same exception for invalid epic-link relationships.
+
+Expect emails, too. An open suggestion on Atlassian's tracker about the emails the trash and the archive send ([JRACLOUD-74684](https://jira.atlassian.com/browse/JRACLOUD-74684)) says moving a space to trash notifies all site admins and trusted users, and also the people who administer that space, and asks Atlassian to let admins choose who receives these emails. Admins who commented there report the same emails when they archive spaces, one for each space, so clearing out many spaces fills those inboxes. Tell those people before you start.
+
+## How do you delete a Jira space permanently?
+
+From the trash, and nowhere else in Jira's settings. Atlassian's page on [deleting a space](https://support.atlassian.com/jira-cloud-administration/docs/delete-a-project/) says you must first move the space to the trash, that once you delete it from there "you won't be able to recover it", and that if you might need the space later, you should archive or hide it instead. With the Administer Jira global permission, select Settings, then Spaces, then Trash in the sidebar, find the space, and select More actions (•••), then Delete now (the item Atlassian's page calls Delete permanently).
+
+Four details catch people out:
+
+- **An archived space has to come back first.** Jira's [REST API reference for spaces](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-projects/) says "You can't delete a project if it's archived. To delete an archived project, restore the project and then delete it." In Jira's settings that means restoring the space from the archive, moving it to the trash and deleting it permanently from there: the three steps an open suggestion to delete from the archive directly ([JRACLOUD-75977](https://jira.atlassian.com/browse/JRACLOUD-75977)) describes.
+- **Scripts can skip the trash.** [The same reference](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-projects/) gives the Delete project call an enableUndo setting, "Whether this project is placed in the Jira recycle bin where it will be available for restoration", which is on by default. A script that sets it to false gets no 60-day window. The reference's other delete call, Delete project asynchronously, has no such setting, and the reference doesn't say whether it uses the trash, so check any script that deletes spaces before it runs.
+- **The key stays taken for a while.** A suggestion on Atlassian's tracker ([JRACLOUD-81414](https://jira.atlassian.com/browse/JRACLOUD-81414)) explains that purging a space from the trash can take hours or days, depending on how many work items it holds, and that its key, and any earlier keys, can't be reused until the purge completes. If you are re-migrating a space from Data Center, the page on [moving a space to trash](https://support.atlassian.com/jira-cloud-administration/docs/move-a-project-to-trash/) says to delete it permanently from the trash first.
+- **The trash is for spaces.** Atlassian's update announcing the trash, on the suggestion for a work item trash ([JRACLOUD-36415](https://jira.atlassian.com/browse/JRACLOUD-36415)), said the trash "will work only for projects" (today's spaces), and that suggestion is still open. A deleted work item has no trash to come back from.
+
+## Service spaces: what stops in the archive or the trash
+
+Jira Service Management spaces have more moving parts, and Atlassian's pages on [trashing and restoring a service space](https://support.atlassian.com/jira-service-management-cloud/docs/trash-and-restore-a-project/) and [archiving or restoring one](https://support.atlassian.com/jira-service-management-cloud/docs/archive-and-restore-a-project/) list what stops while it is in the trash or the archive:
+
+- **SLA timers** on existing requests stop counting.
+- **Automation:** "SLA time remaining" and "Time in Status" flows don't run, and flows that act on work items fail and aren't retried. After a restore, flows run on existing requests again once someone works on them, and on new requests as normal.
+- **Email requests** sent in the meantime aren't processed.
+- **Deployment gating:** new change requests don't work; pending or paused ones stay as they are.
+
+A restore brings back the requests, queues, automation flows, SLAs and reports, but email support may need turning on again: select More actions (•••) next to the space's name in the sidebar, then Space settings, then Channels & self service, then Email, and select Turn on email support. Archiving a service space needs Jira Service Management Premium or Enterprise. Jira Service Management app admins and Jira admins can archive or trash company-managed service spaces, space admins can also do it for team-managed ones, and restoring is for app admins and Jira admins. In a service space, the menu item and its confirm button read Move to archive for archiving and Move to trash for the trash.
+
+## What if your site is on Free or Standard?
+
+On Free and Standard you can't archive new spaces: Atlassian's page on archiving limits that to Premium and Enterprise, while its pages on the trash and the permanent delete name no plan. A suggestion to add archiving to Standard ([JRACLOUD-77966](https://jira.atlassian.com/browse/JRACLOUD-77966)) is still open. Its workaround, for company-managed spaces, is to hide the space: create a permission scheme with every permission left empty and associate the space with it, as Atlassian's page on [hiding a space](https://support.atlassian.com/jira-cloud-administration/docs/hide-a-project/) shows. Regular users, the space's own admins among them, then can't search, view or modify its work items, while Jira admins and organization admins still see the space in the list of spaces. The workaround also suggests a space category called Archived, so admins can tell these spaces apart. Before you switch the scheme, note which permission scheme the space uses now (the hide page shows it in the Permissions section of the space's Space Summary page): to bring the space back, associate it with that scheme again through the same Use a different scheme step.
+
+On Jira's Free plan that route is closed: the same page says space permissions and roles can't be edited there. For what Premium adds beyond archiving, see our [comparison of Atlassian Cloud plans](/blog/atlassian-cloud-editions-compared/).
+
+## A checklist before you archive or delete a space
+
+1. **Confirm the space is dormant.** Sort the list of spaces in Jira's settings by the last work item update, as Atlassian's [knowledge base](https://support.atlassian.com/jira/kb/how-to-identify-inactive-projects-finding-projects-with-no-recent-issues-created-or-updated/) describes, and check what is still open with `project = OLD AND statusCategory != Done ORDER BY updated ASC`, putting the space's key in place of OLD here and below. The [JQL queries for Jira admins](/blog/jira-jql-queries-for-administrators/) include this one.
+2. **Move what should live on.** Bulk move the work items worth keeping to an active space first; the [Jira bulk edit guide](/blog/jira-bulk-edit/) covers what a move between space types can lose.
+3. **Export a record.** In Filters, then Search work items, search for `project = OLD`, which lists the space's work items that you can see, open or done, then select More actions (•••), then Export, and in the list that opens, the Excel CSV export with all fields, the step Atlassian's page on [exporting search results](https://support.atlassian.com/jira-software-cloud/docs/export-search-results/) calls Export Excel CSV (all fields). Atlassian's knowledge base puts the CSV export at [up to 10,000 work items](https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/), so split a bigger space's search into parts, for example by `created` date. The export runs in the background, and Jira sends you an in-product notification with a download link when it finishes, according to the same knowledge base article. Download the file before the space goes, because archived and trashed work items leave search results.
+4. **Update what points at the space.** Look for saved filters that name the space, and the boards and dashboard gadgets that use them. Once the space is archived or in the trash, its work items leave search, so those filters, boards and gadgets stop showing them. Once a space key no longer exists, Jira rejects a query that names it: on a Jira Cloud site checked in December 2026, `project = OLD` returned `The value 'OLD' does not exist for the field 'project'.`
+5. **Tell people.** Tell the space's members and its admins, and for a service space, the customers who send it requests, since email requests aren't processed while it is archived or in the trash. Warn the site admins and trusted users too: moving a space to the trash emails each of them, and admins on [JRACLOUD-74684](https://jira.atlassian.com/browse/JRACLOUD-74684) report the same email for every space they archive.
+6. **Choose the reversible step.** Archive on Premium or Enterprise, or move the space to the trash, and delete permanently only when you need the key or the data has to go now.
+
+## The short version
+
+Archiving a Jira space, on Premium and Enterprise, takes its work items out of search and makes them read-only, and a Jira or site admin can restore it; people who had access can still read its details through the API. The trash keeps a space restorable for 60 days, then deletes it. In Jira's settings, a permanent delete starts from the trash; it can't be undone, and an archived space has to be restored before it can be deleted. In a service space, SLAs, some automation and incoming email stop while it is archived or trashed. On Standard, the workaround on Atlassian's tracker is to hide a company-managed space with an empty permission scheme. Before any of it, check what is still open, move what should live on, export a record and fix the filters that name the space.
