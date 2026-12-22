@@ -1,0 +1,87 @@
+---
+lang: en
+translationKey: confluence-banner
+title: "Confluence banner: the site announcement banner, page banners, and which one you need"
+metaTitle: "Confluence banner: announcement and page banners"
+description: "How a Confluence banner works in Confluence Cloud: creating, scheduling and archiving the site-wide announcement banner, its six colors, audiences and Premium limit, and the page-level options (header image, panels and Spotlight), with the image sizes Atlassian recommends and a table of which one fits your need."
+metaDescription: "Confluence banner guide: create and schedule the site announcement banner, its plan limits, and page banners with header images, panels and Spotlight."
+pubDate: 2026-12-22
+tags: ["confluence-governance", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-banner.jpg
+heroImageAlt: 'Flat illustration: a cream background with a large pale grey page card, a wide soft orange band across its top held by a small gold pin at each end, two short teal bars and two pale grey bars below the band, a wide soft teal block near the bottom of the card, a large navy megaphone on the left pointing toward the card, and a teal wave along the bottom.'
+draft: false
+---
+*A Confluence banner can mean a notice everyone sees at the top of Confluence, or a strip of color at the top of one page. Confluence Cloud has a built-in tool for each; the site-wide one needs Premium or Enterprise.*
+
+A Confluence banner is one of two things, and the right tool depends on which. An administrator who needs everyone to see a maintenance window or an outage notice wants the announcement banner, which pins one message to the very top of Confluence. An author who wants a page to open with an image or a block of color wants a page banner: a header image, a panel, or a Spotlight. The announcement banner is in Confluence administration under Admin tools, then Banners, on Premium and Enterprise. For page banners, Atlassian recommends a header image 1100 px or wider and a Spotlight image 1,200 pixels or wider. Looking for a banner macro? The built-in elements that do that job are the header image, the panel and Spotlight, all covered below, along with what to use when a page banner has to carry your brand colors.
+
+## What is the Confluence announcement banner?
+
+It is a site-wide message that Confluence administrators publish from Confluence administration. Atlassian's page on [posting Confluence-wide announcements in a banner](https://support.atlassian.com/confluence-cloud/docs/configuring-an-admin-announcement-banner/) says the message "gets pinned to the very top of the Confluence instance", and suggests it for time-sensitive alerts, software updates and planned maintenance. Three limits shape how you use it:
+
+- **It is site-wide only.** In Atlassian's words, "Banners aren't available as a space-level feature." There is no banner for a single space.
+- **One is live at a time.** "Only one banner can be Active at a time." A scheduled banner that reaches its start date archives the one that was active (see the scheduling section below).
+- **It needs Premium or Enterprise.** In the plan comparison on Atlassian's [Confluence Premium page](https://www.atlassian.com/software/confluence/premium), the announcement banner is checked for Premium and not for Standard; Atlassian's [Confluence plans page](https://www.atlassian.com/software/confluence/pricing) lists it for Premium and Enterprise; and the banner page sits under Premium admin tools in Atlassian's documentation. Confluence has its own plan, separate from Jira's, as [Atlassian Cloud plans compared](/blog/atlassian-cloud-editions-compared/) explains, so the plan that counts here is Confluence's.
+
+## How to create an announcement banner
+
+These are the steps from [Atlassian's banner page](https://support.atlassian.com/confluence-cloud/docs/configuring-an-admin-announcement-banner/), for a Confluence administrator:
+
+1. Select the wheel icon in the top-right corner to open Confluence administration.
+2. Find Admin tools in the left-hand navigation and select Banners.
+3. Select Create announcement and enter a title for the banner.
+4. Write the message, up to 4,000 characters. Atlassian notes: "Hyperlinks can be used in the message. Bulleted lists, line breaks, and code blocks can not."
+5. Choose a color. There are six, each with the tone Atlassian suggests for it: Gray for general messages (the default), Blue for information, Purple for a note, Green for success, Yellow for a warning and Red for an emergency.
+6. Decide whether readers can dismiss it. The toggle is off by default, which keeps the banner static: viewers cannot close it.
+7. Choose the Target audience. Private, the default, "limits banner visibility to internal licensed users, only". Public also shows it to anyone who can view Confluence, guest users and anonymous access included.
+8. If the banner should switch itself off, enter an End date; to start it later, also enter a future Start date. Then select Publish.
+
+Looking for a yellow banner? No workaround is needed: Yellow is one of the six colors, and you can change the color of an Active or Scheduled banner later through its edit icon in the announcements table.
+
+## Scheduling a banner, and how a banner ends
+
+Scheduling sets when a banner turns on and off by itself. Atlassian's page is explicit that "Banner scheduling is only available on Premium or Enterprise plans", and it gives three ways to publish:
+
+- **No schedule.** The banner goes live at once and stays on until a Confluence administrator archives it or a scheduled banner replaces it.
+- **An End date only.** The banner goes live at once and moves to Archived when the End date arrives.
+- **A future Start date and an End date.** The banner waits. When the Start date arrives it becomes Active and moves any banner that was Active to Archived; at the End date it archives itself. "Scheduled banners always require an End date."
+
+Because only one banner is Active at a time, Atlassian suggests scheduling several to set up a queue that runs in succession. One such queue: a maintenance notice that hands over to an all-clear message.
+
+Two details are worth knowing before you edit a live banner. Active and Scheduled banners can be edited, and the changes are recorded in the Confluence audit log. But "If you edit an active banner that a user has already dismissed, it will show again for all users, even those who already dismissed it." Read a dismissible banner twice before you publish it: a later fix brings it back for everyone who closed it.
+
+A banner ends in one of four ways: its End date, a scheduled banner that replaces it, the archive icon in the announcements table, or the archive link at the top of its Edit announcement screen. Archived banners stay in the announcements table (they do not go to the Confluence archive), and they cannot be edited, but the copy icon in the Actions column opens a new banner with the same settings, which appears as a new row when you publish it.
+
+## Page banners: header image, panels and Spotlight
+
+For a banner at the top of one page, three built-in elements do the job.
+
+**A header image.** Atlassian's page on [making your content and its title more memorable](https://support.atlassian.com/confluence-cloud/docs/make-your-page-and-its-title-more-memorable/) describes an image shown above the title. While editing, hover over the title and select Header image (the button Atlassian's page calls Add header image), then search the Unsplash library or upload your own, drag to reposition it and select Apply. On size, Atlassian says: "We recommend uploading a high quality image 1100 px or wider to avoid pixelation."
+
+**A panel.** Type /panel to add one. Atlassian's page on [adding elements to a page](https://support.atlassian.com/confluence-cloud/docs/insert-elements-into-a-page/) lists five preset panel types (info, note, error, success and warning), each with an emoji and a background color, and lets you customize a panel "by choosing one of the 20 background colors available", with or without an emoji. On a Confluence Cloud site checked in December 2026, the panel's Background color menu offered 30 colors, White included. A panel is a quick colored block, but its colors come from that set.
+
+**A Spotlight, on Premium and Enterprise.** Atlassian's page on [highlighting messages with a visual spotlight](https://support.atlassian.com/confluence-cloud/docs/highlight-important-messages-with-a-visual-spotlight/) opens with "This feature only offered with Confluence Cloud Premium and Enterprise." Type /spotlight, or select (+) in the toolbar and find Spotlight. Its Styles tab sets a layout and the background and text colors, from the swatches or as "your own custom HEX, RGB, or HSL values", and the color pickers tell you whether a combination passes accessibility standards. Pick the Split design layout if you want the image: Solid color background centers the text and shows no image. Its Content tab adds a title, a description, an image ("1,200 pixels or wider" if you upload your own, or a search of the Unsplash library) and an optional button that links to an internal Confluence link or any external URL. The floating toolbar sets its width to the text, a little wider, or full width.
+
+## Which Confluence banner do you need?
+
+| You want | Use | Plans named by Atlassian |
+|---|---|---|
+| One message every user sees, such as planned maintenance | Announcement banner | Premium and Enterprise |
+| That message to start and stop on its own | A scheduled announcement banner | Premium and Enterprise |
+| A notice for one space only | No space-level banner exists; you can put a panel or a Spotlight at the top of the space's overview page instead | Panel: no plan limit stated; Spotlight: Premium and Enterprise |
+| A picture above a page title | Header image, 1100 px or wider | No plan limit stated |
+| A colored block in the text | Panel, five presets or a set of background colors | No plan limit stated |
+| A designed block in your own HEX colors, with an image and a button | Spotlight | Premium and Enterprise |
+
+## Page banners in your brand colors, with Atelier
+
+On a site without Premium or Enterprise, the page banner options above come down to a header image and a panel in one of its set colors: Spotlight is Premium and Enterprise only, and so is the announcement banner. A Marketplace app can be bought whatever the Confluence plan (see Atlassian's [developer documentation](https://developer.atlassian.com/platform/marketplace/listing-app-editions/)), and when a page banner has to carry exact brand colors, or every author in a space should use the same ones, that is the gap [Atelier](/apps/atelier/) fills.
+
+Its Banner macro is one of eight design macros, with Background, Card, Button, Info Panel, Divider, Spacer and Text Color. You pick one of 64 patterns in four families (Gradients, Geometric, Organic and Technical), set up to three colors and check the live preview. A space admin saves up to 50 named brand colors with hex codes and opacity, 50 theme presets and 30 suggested fonts once, and every macro offers them, so banners made by different authors can match. All eight macros keep their design in PDF and Word exports.
+
+The limit is worth stating in the same breath: Atelier's banner is a macro on the page where you insert it, so it does not replace the announcement banner. It has no schedule, no audience setting and no dismiss button, and it shows only on that page; for a message every user must see, the announcement banner is still the tool. Atelier is built on Forge and keeps each space's design settings in encrypted Forge storage, so that every macro can offer them; it keeps nothing from your pages, and uninstalling removes those settings. It is Confluence Cloud only, with a 30-day free trial on the [Marketplace listing](https://marketplace.atlassian.com/apps/2683700690/atelier-page-design-text-color-macros-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-banner&utm_content=closing), and its [documentation](/documentation/atelier/overview/) covers the space settings.
+
+## The short version
+
+A Confluence banner is either the site-wide announcement banner or a banner on one page. The announcement banner lives in Confluence administration under Admin tools, then Banners: one Active at a time, a message of up to 4,000 characters, six colors, a private or public audience, an optional dismiss toggle, and scheduling, all on Premium and Enterprise, never per space. For one page, use a header image (1100 px or wider), a panel (five presets or a set of background colors), or on Premium and Enterprise a Spotlight with your own HEX colors, an image and a button. If page banners need exact brand colors without Premium or Enterprise, or brand colors saved once for a whole space, a Marketplace macro app can add that; a message for everyone still belongs in the announcement banner.

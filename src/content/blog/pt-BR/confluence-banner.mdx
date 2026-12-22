@@ -1,0 +1,87 @@
+---
+lang: pt-BR
+translationKey: confluence-banner
+title: "Confluence banner: o banner de anúncio do site, os banners de página e de qual deles você precisa"
+metaTitle: "Confluence banner: anúncio e banners de página"
+description: "Como funciona um Confluence banner no Confluence Cloud: criar, agendar e arquivar o banner de anúncio do site inteiro, suas seis cores, públicos e o limite do Premium, e as opções de página (imagem de cabeçalho, painéis e Spotlight), com os tamanhos de imagem que a Atlassian recomenda e uma tabela de qual opção serve para cada necessidade."
+metaDescription: "Confluence banner: crie e agende o banner de anúncio do site, veja os limites de plano e os banners de página com imagem de cabeçalho, painéis e Spotlight."
+pubDate: 2026-12-22
+tags: ["confluence-governance", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-banner.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com um grande cartão de página cinza-claro, uma larga faixa laranja suave no topo do cartão, presa por uma pequena tachinha dourada em cada ponta, duas barras curtas verde-azuladas e duas barras cinza-claras abaixo da faixa, um bloco largo verde-azulado suave perto da base do cartão, um grande megafone azul-marinho à esquerda apontando para o cartão, e uma onda verde-azulada na base.'
+draft: false
+---
+*Um Confluence banner pode ser um aviso que todo mundo vê no topo do Confluence, ou uma faixa de cor no topo de uma única página. O Confluence Cloud tem uma ferramenta nativa para cada caso; a do site inteiro exige o Premium ou o Enterprise.*
+
+Um Confluence banner é uma de duas coisas, e a ferramenta certa depende de qual. O administrador que precisa que todos vejam uma janela de manutenção ou um aviso de indisponibilidade quer o banner de anúncio, que fixa uma mensagem no topo do Confluence. O autor que quer abrir uma página com uma imagem ou um bloco de cor quer um banner de página: uma imagem de cabeçalho, um painel ou um Spotlight. Os nomes de menu e de botão aqui ficam em inglês, como na interface do Confluence em inglês e na documentação da Atlassian. O banner de anúncio fica na administração do Confluence, em `Admin tools` e depois `Banners`, no Premium e no Enterprise. Para banners de página, a Atlassian recomenda uma imagem de cabeçalho com 1100 px de largura ou mais e uma imagem de Spotlight com 1.200 pixels ou mais. Procurando uma macro de banner? Os elementos nativos que fazem esse papel são a imagem de cabeçalho, o painel e o Spotlight, todos explicados abaixo, junto com o que usar quando um banner de página precisa das cores da sua marca.
+
+## O que é o banner de anúncio do Confluence?
+
+É uma mensagem para o site inteiro que os administradores do Confluence publicam na administração do Confluence. A página da Atlassian sobre [publicar anúncios para todo o Confluence em um banner](https://support.atlassian.com/confluence-cloud/docs/configuring-an-admin-announcement-banner/) diz que a mensagem fica fixada no topo da instância do Confluence, e a sugere para alertas urgentes, atualizações de software e manutenções planejadas. Três limites definem como usá-lo:
+
+- **Vale só para o site inteiro.** A Atlassian afirma que banners não existem como recurso no nível do espaço. Não há banner para um único espaço.
+- **Um ativo por vez.** Segundo a mesma página, só um banner pode estar `Active` por vez. Um banner agendado que chega à data de início arquiva o que estava ativo (veja a seção sobre agendamento, abaixo).
+- **Exige o Premium ou o Enterprise.** Na comparação de planos da [página do Confluence Premium](https://www.atlassian.com/software/confluence/premium), o banner de anúncio aparece marcado para o Premium e não para o Standard; a [página de planos do Confluence](https://www.atlassian.com/software/confluence/pricing) o lista no Premium e no Enterprise; e a página do banner fica sob as ferramentas de administração do Premium na documentação da Atlassian. O Confluence tem um plano próprio, separado do plano do Jira, como explica o [comparativo dos planos do Atlassian Cloud](/pt-BR/blog/atlassian-cloud-editions-compared/), então o plano que conta aqui é o do Confluence.
+
+## Como criar um banner de anúncio
+
+Estes são os passos da [página da Atlassian sobre o banner](https://support.atlassian.com/confluence-cloud/docs/configuring-an-admin-announcement-banner/), para um administrador do Confluence:
+
+1. Selecione o ícone de engrenagem no canto superior direito para abrir a administração do Confluence.
+2. Encontre `Admin tools` na navegação à esquerda e selecione `Banners`.
+3. Selecione `Create announcement` e dê um título ao banner.
+4. Escreva a mensagem, com até 4.000 caracteres. A Atlassian avisa que a mensagem aceita hiperlinks, mas não aceita listas com marcadores, quebras de linha nem blocos de código.
+5. Escolha uma cor. São seis, cada uma com o tom que a Atlassian sugere: `Gray` para mensagens gerais (o padrão), `Blue` para informação, `Purple` para uma nota, `Green` para sucesso, `Yellow` para um alerta e `Red` para uma emergência.
+6. Decida se os leitores podem dispensar o banner. A opção vem desligada por padrão, o que deixa o banner fixo: quem o vê não consegue fechá-lo.
+7. Escolha o público em `Target audience`. `Private`, o padrão, limita a visibilidade do banner aos usuários internos licenciados. `Public` também o mostra a qualquer pessoa que possa ver o Confluence, incluindo usuários convidados e acesso anônimo.
+8. Se o banner deve se desligar sozinho, preencha uma `End date`; para que comece depois, preencha também uma `Start date` futura. Depois selecione `Publish`.
+
+Quer um banner amarelo? Não precisa de truque: `Yellow` é uma das seis cores, e você pode trocar a cor de um banner `Active` ou `Scheduled` depois, pelo ícone de edição na tabela de anúncios.
+
+## Como agendar um banner e como ele termina
+
+O agendamento define quando um banner liga e desliga sozinho. A página da Atlassian deixa claro que o agendamento de banners só está disponível nos planos Premium e Enterprise, e mostra três formas de publicar:
+
+- **Sem agendamento.** O banner entra no ar na hora e fica até que um administrador do Confluence o arquive ou que um banner agendado o substitua.
+- **Só com `End date`.** O banner entra no ar na hora e passa para `Archived` quando chega a data de fim.
+- **Com `Start date` futura e `End date`.** O banner espera. Quando chega a data de início, ele fica `Active` e move para `Archived` o banner que estava ativo; na data de fim, ele se arquiva. Segundo a Atlassian, banners agendados sempre exigem uma data de fim.
+
+Como só um banner fica ativo por vez, a Atlassian sugere agendar vários para montar uma fila que roda em sequência. Um exemplo: um aviso de manutenção que dá lugar a uma mensagem de serviço normalizado.
+
+Vale conhecer dois detalhes antes de editar um banner no ar. Banners `Active` e `Scheduled` podem ser editados, e as mudanças ficam registradas no log de auditoria do Confluence. Mas, segundo a Atlassian, se você editar um banner ativo que alguém já dispensou, ele volta a aparecer para todos os usuários, inclusive para quem já o tinha fechado. Revise duas vezes um banner que pode ser dispensado antes de publicá-lo: uma correção depois o traz de volta para todo mundo que o fechou.
+
+Um banner termina de uma de quatro formas: pela `End date`, por um banner agendado que o substitui, pelo ícone de arquivar na tabela de anúncios ou pelo link de arquivar no topo da tela `Edit announcement`. Banners arquivados continuam na tabela de anúncios (não vão para o arquivo do Confluence) e não podem ser editados, mas o ícone de cópia na coluna `Actions` abre um banner novo com as mesmas configurações, que aparece como uma linha nova quando você o publica.
+
+## Banners de página: imagem de cabeçalho, painéis e Spotlight
+
+Para um banner no topo de uma única página, três elementos nativos dão conta do recado.
+
+**Uma imagem de cabeçalho.** A página da Atlassian sobre [tornar o conteúdo e o título mais memoráveis](https://support.atlassian.com/confluence-cloud/docs/make-your-page-and-its-title-more-memorable/) descreve uma imagem mostrada acima do título. Na edição, passe o mouse sobre o título e selecione `Header image` (o botão que a página da Atlassian chama de `Add header image`), depois busque na biblioteca do Unsplash ou envie a sua, arraste para reposicionar e selecione `Apply`. Sobre o tamanho, a Atlassian recomenda enviar uma imagem de alta qualidade com 1100 px de largura ou mais, para evitar pixelização.
+
+**Um painel.** Digite /panel para adicionar um. A página da Atlassian sobre [adicionar elementos a uma página](https://support.atlassian.com/confluence-cloud/docs/insert-elements-into-a-page/) lista cinco tipos de painel predefinidos (informação, nota, erro, sucesso e alerta), cada um com um emoji e uma cor de fundo, e permite personalizar um painel escolhendo uma das 20 cores de fundo disponíveis, com ou sem emoji. Num site do Confluence Cloud verificado em dezembro de 2026, o menu `Background color` do painel oferecia 30 cores, `White` incluída. O painel é um bloco colorido rápido, mas as cores dele vêm desse conjunto.
+
+**Um Spotlight, no Premium e no Enterprise.** A página da Atlassian sobre [destacar mensagens com um Spotlight](https://support.atlassian.com/confluence-cloud/docs/highlight-important-messages-with-a-visual-spotlight/) começa dizendo que o recurso só é oferecido no Confluence Cloud Premium e Enterprise. Digite /spotlight, ou selecione (+) na barra de ferramentas e procure `Spotlight`. A aba `Styles` define o layout e as cores de fundo e de texto, pelas amostras ou com seus próprios valores HEX, RGB ou HSL, e os seletores de cor avisam se a combinação atende aos padrões de acessibilidade. Escolha o layout `Split design` se quiser a imagem: o `Solid color background` centraliza o texto e não mostra imagem. A aba `Content` adiciona um título, uma descrição, uma imagem (com 1.200 pixels de largura ou mais, se você enviar a sua, ou uma busca na biblioteca do Unsplash) e um botão opcional que leva a um link interno do Confluence ou a qualquer URL externa. A barra de ferramentas flutuante define a largura: a do texto, um pouco mais larga ou a largura total.
+
+## De qual Confluence banner você precisa?
+
+| Você quer | Use | Planos citados pela Atlassian |
+|---|---|---|
+| Uma mensagem que todo usuário vê, como uma manutenção planejada | Banner de anúncio | Premium e Enterprise |
+| Que essa mensagem comece e termine sozinha | Um banner de anúncio agendado | Premium e Enterprise |
+| Um aviso só para um espaço | Não existe banner por espaço; dá para pôr um painel ou um Spotlight no topo da página de visão geral do espaço | Painel: sem limite citado; Spotlight: Premium e Enterprise |
+| Uma imagem acima do título da página | Imagem de cabeçalho, 1100 px de largura ou mais | Sem limite de plano citado |
+| Um bloco colorido no texto | Painel, cinco tipos predefinidos ou um conjunto de cores de fundo | Sem limite de plano citado |
+| Um bloco com as suas cores HEX, com imagem e botão | Spotlight | Premium e Enterprise |
+
+## Banners de página nas cores da sua marca, com o Atelier
+
+Num site sem Premium nem Enterprise, as opções de banner de página acima se resumem a uma imagem de cabeçalho e a um painel numa das cores do conjunto: o Spotlight é só do Premium e do Enterprise, e o banner de anúncio também. Um app do Marketplace pode ser comprado em qualquer plano do Confluence (veja a [documentação para desenvolvedores](https://developer.atlassian.com/platform/marketplace/listing-app-editions/) da Atlassian), e quando um banner de página precisa das cores exatas da marca, ou quando todos os autores de um espaço devem usar as mesmas, essa é a lacuna que o [Atelier](/pt-BR/apps/atelier/) preenche.
+
+A macro Banner dele é uma de oito macros de design, ao lado de Background, Card, Button, Info Panel, Divider, Spacer e Text Color. Você escolhe um de 64 padrões em quatro famílias (Gradients, Geometric, Organic e Technical), define até três cores e confere a prévia ao vivo. Um administrador de espaço salva uma vez até 50 cores de marca com nome, código hex e opacidade, 50 predefinições de tema e 30 fontes sugeridas, e todas as macros as oferecem, então banners feitos por autores diferentes podem combinar. As oito macros mantêm o design nas exportações para PDF e Word.
+
+Vale deixar o limite claro logo de cara: o banner do Atelier é uma macro na página em que você a insere, então ele não substitui o banner de anúncio. Ele não tem agendamento, nem escolha de público, nem botão para dispensar, e aparece só naquela página; para uma mensagem que todo usuário precisa ver, a ferramenta continua sendo o banner de anúncio. O Atelier é feito em Forge e guarda as configurações de design de cada espaço no armazenamento criptografado do Forge, para que todas as macros as ofereçam; não guarda nada das suas páginas, e a desinstalação remove essas configurações. Ele é só para Confluence Cloud, com 30 dias de teste grátis na [página do Marketplace](https://marketplace.atlassian.com/apps/2683700690/atelier-page-design-text-color-macros-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-banner&utm_content=closing), e a [documentação](/documentation/atelier/overview/) cobre as configurações do espaço.
+
+## Em resumo
+
+Um Confluence banner é o banner de anúncio do site inteiro ou um banner em uma página. O banner de anúncio fica na administração do Confluence, em `Admin tools` e depois `Banners`: um ativo por vez, mensagem de até 4.000 caracteres, seis cores, público `Private` ou `Public`, opção de dispensar e agendamento, tudo no Premium e no Enterprise, nunca por espaço. Para uma página, use uma imagem de cabeçalho (1100 px de largura ou mais), um painel (cinco tipos predefinidos ou um conjunto de cores de fundo) ou, no Premium e no Enterprise, um Spotlight com suas próprias cores HEX, imagem e botão. Se os banners de página precisam das cores exatas da marca sem o Premium ou o Enterprise, ou de cores de marca salvas uma vez para o espaço inteiro, um app de macros do Marketplace pode acrescentar isso; uma mensagem para todos continua sendo trabalho do banner de anúncio.
