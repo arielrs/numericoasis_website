@@ -1,0 +1,110 @@
+---
+lang: en
+translationKey: jira-resolution-field
+title: "Jira resolution unresolved: why done work shows Unresolved and how to fix it"
+metaTitle: "Jira resolution unresolved: causes and fixes"
+description: "Why Jira shows Unresolved for work in a Done status: what the Resolution field is and what reads it, the JQL that finds the gaps, how to set the resolution on transitions into Done and clear it on the way out, how to fix work items already closed, and team-managed spaces."
+metaDescription: "Jira resolution Unresolved on done work: find it with JQL, set the resolution on the Done transition, and fix closed work items with a temporary transition."
+pubDate: 2026-12-24
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-resolution-field.jpg
+heroImageAlt: 'Flat illustration: a cream background with a soft orange parcel box tied with a navy ribbon and bow, a blank gold luggage tag hanging from the ribbon on its right side, a navy rubber stamp with a teal base standing to the left of the box, and a teal wave along the bottom.'
+draft: false
+---
+*Done is a status. Resolution is a field. Jira's reports and filters read the field, so a work item in Done with an empty Resolution still counts as open.*
+
+When Jira shows a work item in a Done status as Unresolved, its Resolution field is empty, or holds a resolution named Unresolved (a trap covered below). Jira treats a work item as resolved only when that field holds a value: in the words of Atlassian's [page on resolutions](https://support.atlassian.com/jira-cloud-administration/docs/add-edit-or-delete-resolutions/), "Jira automatically shows work items as "Unresolved" when they have no set resolution." The likely cause is a transition into Done that never sets the resolution. This guide shows how to find those work items with JQL, set the resolution on the transition in a company-managed space (formerly called a project), clear it when work is reopened, fix the work items already in Done, and what to do in team-managed spaces.
+
+## What is the Resolution field in Jira?
+
+Atlassian's page on [adding resolutions](https://support.atlassian.com/jira-cloud-administration/docs/add-edit-or-delete-resolutions/) explains: "In Jira Cloud, the Resolution field describes the reason a work item was moved to Done." A fixed bug might get Fixed, and one nobody could reproduce might get Could not replicate. The status says where the work is; the resolution says that it ended, and why.
+
+Jira reads the field in many places. Atlassian's page on [configuring resolutions in a workflow](https://support.atlassian.com/jira-cloud-administration/docs/configure-resolutions-in-a-jira-workflow/) says "Reports in Jira Cloud rely on the Resolution field to mark work as complete", and that Jira sets the resolved date when the field changes from Unresolved to a value. Atlassian's [article on using the Resolution field](https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/) lists more: work item keys shown struck through on boards and the timeline, reports such as Created vs resolved, and system filters such as Open Issues. Releasing a version is another: Atlassian's [article on version release warnings](https://support.atlassian.com/jira/kb/when-releasing-the-version-a-warning-regarding-unresolved-issues-is-displayed-even-though-these-issues-are-marked-as-completed/) says a work item counts as resolved only when it is in the Done status category and has a resolution value.
+
+One trap to avoid: a resolution named Unresolved. The adding resolutions page says to "Avoid names like Unresolved or None for your resolutions", and the Resolution field article explains why: any value in the field, even one named Unresolved, makes Jira treat the work item as resolved. The first query below cannot find work in Done that holds it, and `resolution = unresolved` finds work items with no resolution at all, so search by the resolution's ID: in Settings, then Work items, then Resolutions, select Edit on it and read the ID at the end of the URL, as the configuring resolutions page explains, then run `resolution = 10100` with that ID (the [JQL field reference](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) says "You can search by resolution name or resolution ID"). Give the ones in a Done status a real resolution with a Set Resolution loop, clear it from the rest with a Clear Resolution loop (see Fix work items already in Done, below), and stop using this one in your workflows.
+
+## Find done work that shows Unresolved
+
+The Resolution field article gives two JQL queries. The first finds work at the end of its life with no resolution; the second finds work not in a Done status that already has one:
+
+```
+statusCategory = Done AND resolution is EMPTY
+```
+
+```
+statusCategory != Done AND resolution is not EMPTY
+```
+
+In the article's words, "The ideal scenario is for both queries to yield no results." Run them with permission to browse every space, as the article asks, or you will miss work items you cannot see. Atlassian's [JQL field reference](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) also gives `resolution = unresolved` for work items without a resolution. The guide to [JQL queries for Jira administrators](/blog/jira-jql-queries-for-administrators/) keeps these with other monthly checks.
+
+## Why the resolution ends up wrong
+
+Atlassian's articles name these causes, among others:
+
+- **The transition into Done sets nothing**, or sets the wrong value. Atlassian's article on [editing the resolution of closed work items](https://support.atlassian.com/jira/kb/edit-the-resolution-of-closed-jira-issues/) lists this first, and the version release article calls it the likely cause when work in Done counts as unresolved.
+- **The Resolution field sits on a screen used to edit or create work.** The article on editing the resolution of closed work items says editing through such a screen sets the default resolution, and Atlassian's [article on fixing resolution problems](https://support.atlassian.com/jira/kb/fix-jira-resolution-issues/) adds that a Resolution field on the create screen can give new work items a resolution from the start.
+- **A reopen transition that does not clear the resolution.** The fixing resolution problems article lists a custom Reopen transition without a step that clears the field. This cause and the screen one give results in the second query.
+
+## Set the resolution when work moves to Done
+
+In a company-managed space, the fix belongs in the workflow. The configuring resolutions page recommends that for each new Done status, and other end states such as Won't do or Cancelled, "the Resolution field is automatically set whenever work transitions to it", and offers two ways: set it automatically, or prompt people to choose one. The resolutions themselves live in Settings, then Work items, then Resolutions, which the adding resolutions page reserves for Jira admins and for company-managed spaces. Atlassian's page on [understanding workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) says that in company-managed spaces, site admins and users with the edit workflows permission for the space can edit a workflow.
+
+Three cautions before you change anything:
+
+- **One owner for the field.** The Resolution field article asks you to "ensure that either the workflow transition or an automation rule manages the Resolution field exclusively, not both". If an automation rule already sets Resolution when work moves to Done, keep only one of the two.
+- **Resolution only on the way to Done.** The configuring resolutions page says that with custom screens you should "make sure that the Resolution field is only set when moving work to a Done status."
+- **Transitions through the API skip screens.** The Resolution field article warns that the "Issue transition API is not expected to respect the screens", so a prompt alone can leave work items moved by scripts or integrations without a resolution. The article asks those scripts to send the resolution with the transition, and also advises a workflow validator or condition so that the resolution is set even when work is moved through the API. Do not add an Update a work item field rule next to the screen to cover them: its form says "This value will replace anything already in the field.", so it would overwrite the resolution people chose.
+
+The steps follow the configuring resolutions page, with the labels a Jira Cloud site showed in December 2026:
+
+1. Open the workflow the affected work items use. In their space, go to Space settings, then Workflows: the page lists each workflow with the work types that use it and an Edit workflow link that opens the editor. (Jira admins can also go to Settings, then Work items, then Workflows, find it by name, and select More actions (•••), then Edit.)
+2. Note how many spaces use it: the editor's toolbar said so (Used in 1 space, on the site checked). The change applies to all of them.
+3. Select a transition that leads to a Done status and read its Rules first. Under Perform actions, an Update a work item field rule may already set Resolution: on the site checked, the Done transition of a Software Simplified Workflow had one, "Automatically update Resolution to read "Done"". Under Request input, a Show a screen rule whose screen has the Resolution field means people already choose one there. If the transition has either and it sets the value you want, leave it as it is and go on to the other transitions into Done; the work items the first query found may have been closed before the rule existed (see Fix work items already in Done, below). If it has an Update a work item field rule that sets another value, or you want people to choose on a screen instead, remove that rule before step 4 or 5 rather than adding a second one: perform actions "run automatically as soon as the transition is completed" ([workflow rules](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/)), and the rule's form warns "This value will replace anything already in the field.", so a rule left in place can overwrite what the new rule or people set.
+4. To set the resolution automatically, select Add perform actions rule, choose Update a work item field (Atlassian's page calls it Update an issue field), then Select. Under Update this field, choose Resolution, pick the value under Resolution, and select Add.
+5. To let people choose instead, select Add request input rule, choose Show a screen, then Select, pick a screen that has the Resolution field, and select Add. The configuring resolutions page notes that Jira comes with a Resolve work item screen for this.
+6. When every transition into a Done status has its rule (the Resolution field article does each one), select Update workflow. Atlassian's page on [mapping a screen to a transition](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/) warns that this "will update all spaces that use this workflow."
+
+![Jira Cloud workflow editor, Add Rule dialog for Update a work item field on a transition to Done: Update this field set to Resolution, a Choose resolution list with the note This value will replace anything already in the field, and a Clear this field toggle](../../../assets/blog/screens/jira-resolution-update-field.webp)
+
+## Clear the resolution when work is reopened
+
+A work item that leaves Done should lose its resolution, or it shows up in the second query. Atlassian's page on [workflow rules](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) says that "if you need to clear the Resolution field when reopening a work item", you add the Update a work item field action to that transition. On the site checked, its form had a Clear this field toggle under the resolution: select Add perform actions rule, choose Update a work item field, then Select, choose Resolution under Update this field, turn on Clear this field, and select Add. Add it to every transition that can take work out of a Done status. That includes transitions whose From statuses reads Any status and that lead to a status outside Done: the Resolution field article covers both "a reopening transition" and "a status that allows it to be reached from any other status", and on the site checked even the Done transition started from Any status. Never add it to a transition into a Done status. Then select Update workflow.
+
+## Fix work items already in Done
+
+Fixing the workflow only helps work that moves from now on. The work items the first query found still need a resolution, and bulk edit cannot give them one: Atlassian's [bulk edit page](https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/) lists Resolution among the fields it cannot change and says "Please use 'Bulk Workflow Transitions' to modify the resolution of work items".
+
+Three things to know before you start. The article on fixing resolution problems says that in bulk updates "the Resolution Date will default to the update timestamp", so reports dated by resolution will show these work items as resolved on the day of the fix. A bulk transition is a bulk change: the guide to [Jira bulk edit](/blog/jira-bulk-edit/) covers its permission, its limit of 1,000 work items and how to keep it from emailing everyone. And in a service space, the same article ties the customer survey to this field (it "may not send if the Resolution Field is not set"), so try one request first before you move the rest.
+
+In a company-managed space, the Resolution field article fixes them with a transition that leaves a status and comes back to it:
+
+1. In the workflow those work items use (Space settings, then Workflows, as above), add a transition from each status they are in back to that same status, named Set Resolution, for example.
+2. On each of those transitions, add Update a work item field with Resolution and the value that fits that status, as in step 4 above.
+3. Limit who can use it. The article says "It is advisable to limit the use of this transition to authorized personnel only", and its example lets only a group such as administrators use it; in the editor, that is a rule under Restrict transition. Pick a group you are in: a restriction can "Allow only certain users or groups to move a work item" ([workflow rules](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/)), so a group you are not in shuts you out of the loop too.
+4. If the second query found work items too, add a second loop, Clear Resolution, on each status they are in, with Update a work item field, Resolution and Clear this field turned on, limited the same way.
+5. Select Update workflow. The loops reach every space that uses the workflow, which is why step 3 limits them.
+6. Move the work items through Set Resolution (and Clear Resolution), one by one or with a bulk transition.
+7. Once both queries return nothing, remove the loops and select Update workflow again.
+
+If you are in the group from step 3, the work items are in a status a loop starts from, and the loop still isn't offered after you update the workflow, the article maps a copy of the workflow instead, as Atlassian's article on [editing the resolution of closed work items](https://support.atlassian.com/jira/kb/edit-the-resolution-of-closed-jira-issues/) also does. Know two things before you take that route. It needs a Jira admin: that article's steps are "written for users that have the Jira Administrator level permissions". And it changes the workflow scheme, so every space that uses that scheme gets the copy while it is mapped: Atlassian's page on [workflow schemes](https://support.atlassian.com/jira-cloud-administration/docs/configure-workflow-schemes/) warns that "changing a shared workflow scheme will affect all spaces using that scheme". Keep that window short. The route: go to Settings, then Work items, then Workflows, and select More actions (•••), then Copy on the workflow that now has the loops; then go to Settings, then Work items, then Workflow schemes, select Edit on the scheme those work items use, select Add workflow, then Add existing, choose the copy and their work types, and publish the draft (the same page: "Publish your draft to make your changes active."). When the work items are fixed, map the original workflow back the same way and remove the loops from it, as in step 7.
+
+## Team-managed spaces
+
+Team-managed spaces work differently. Atlassian's [article for team-managed spaces](https://support.atlassian.com/jira/kb/set-resolution-field-for-team-managed-project-jira-issues/) says "you don't have the option to manually set or view the Resolution field" there, and sets it with an automation rule that runs when a work item moves to a status in the Done category and sets Resolution to a value such as Done, with Automation for Jira as the rule actor. Check before you build one: on a Jira Cloud site checked in December 2026, the team-managed work items in a Done status already read Done in their Resolution field. Put `project = YOURKEY AND` in front of the first query above; if it returns nothing and the space already has work in Done, no rule is needed yet. If it returns work items, the rule alone will not fix them: the article sets the resolution for work that moves to Done "moving forward". To reach them, you move them out of Done and back once the rule is on, so the rule runs. Know what that does first: Jira dates their resolution to the day of the move, so reports dated by resolution count them then, and the moves can notify the people watching those work items; the guide to [Jira bulk edit](/blog/jira-bulk-edit/) shows how to turn that off for a bulk transition, and the permission it needs. Each move back into Done also runs the rule, and Atlassian's page on [automation usage](https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/) says "Each trigger, condition, action, branch, or loop that runs counts as one automation step" against a monthly allowance; "If pay as you go is disabled and you reach 100% of your total steps allowance, your automation flows will stop running until usage resets on your usage billing date." The team-managed article's rule is a trigger plus an edit action, and the page counts each as one step, so every work item you move back into Done uses at least two: compare twice the number of work items with what is left of your allowance (organization admins see it in Atlassian Administration, under Usage, then Meters, then Automation steps) before a bulk move. Then move them out of Done and back, one by one or with a bulk transition.
+
+Service team-managed spaces are an exception: Atlassian's [JQL field reference](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) says "The resolution field doesn't exist in service team-managed spaces", so neither the query nor the rule applies there, and `statusCategory = Done` is how to find done work.
+
+## Which fix fits the symptom?
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Work in Done shows Unresolved | The transition into Done sets no resolution | Update a work item field or a screen with Resolution on that transition, then a Set Resolution loop for old work items |
+| Work still in progress has a resolution | A reopen transition keeps it, or Resolution is on an edit or create screen | Clear this field on transitions out of Done; keep Resolution on Done screens only; a Clear Resolution loop for work items already affected |
+| A version release warns about unresolved work | Work in Done without a resolution | Same as the first row |
+| A resolution named Unresolved | A value that Jira counts as resolved | Find its work items by resolution ID; a Set Resolution loop for those in Done, a Clear Resolution loop for the rest; stop using it |
+| Team-managed work in Done shows Unresolved | No rule sets the resolution | An automation rule on the move to Done, then move those work items out of Done and back |
+
+## The short version
+
+Jira counts a work item as resolved only when its Resolution field has a value; a Done status alone is not enough. Find the gaps with `statusCategory = Done AND resolution is EMPTY` and its reverse. In a company-managed workflow, add Update a work item field (Resolution) or a screen with Resolution to every transition into Done, add the same action with Clear this field to every transition that can take work out of Done, and select Update workflow, which changes every space that uses the workflow. Bulk edit cannot set Resolution, so fix old work items with Set Resolution and Clear Resolution loops limited to a group such as administrators. In team-managed spaces, check with JQL first; if work items in Done lack a resolution, add an automation rule, then move those work items out of Done and back. Service team-managed spaces have no Resolution field.
