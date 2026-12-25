@@ -1,0 +1,96 @@
+---
+lang: en
+translationKey: confluence-page-status
+title: "Confluence page status: turn it on for a space and find pages by status"
+metaTitle: "Confluence page status: set up and search"
+description: "How Confluence page status works in Confluence Cloud: the space settings that turn statuses on, suggested and custom statuses, setting a status on a page, finding pages by status in search, the content manager and CQL, and showing statuses in a table on a page."
+metaDescription: "Confluence page status, step by step: turn statuses on for a space, pick the suggested ones, find pages by status in search and CQL, and list them on a page."
+pubDate: 2026-12-25
+tags: ["confluence-governance", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-page-status.jpg
+heroImageAlt: 'Flat illustration: a cream background with a navy desk file holder holding three blank cream paper sheets, each with a round coloured tab at its top edge in yellow, blue and green, a gold magnifying glass with a brown handle lying to its right, and a teal and peach wave along the bottom.'
+draft: false
+---
+*A page status tells readers whether a page is a rough draft or ready to rely on. Each space chooses its own statuses, search can find pages by the built-in ones, and listing them in a table on a page takes a workaround.*
+
+Confluence page status, which Atlassian calls content status, is a label at the top of a page, live doc or blog post that says where it is in its lifecycle. Atlassian's page on [adding a status to your content](https://support.atlassian.com/confluence-cloud/docs/add-a-status-to-your-page-or-blog/) describes each one as "a combination of a colored indicator (purple, blue, red, yellow, or green) and a label (up to 20 characters)", and notes that "Content statuses are only available in the cloud editor." This guide covers the space settings that control statuses, setting one on a page, finding pages by status, and showing statuses in a table on a page.
+
+## Page status, the status element and approvals
+
+Three different things in Confluence are called status:
+
+- **Content status**, the subject of this guide: one per page, shown at the top of the page and chosen from the list the space allows. Confluence's REST API returns it as the page's [content state](https://developer.atlassian.com/cloud/confluence/rest/v1/api-group-content-states/).
+- **The status element**, a coloured label you type into the page body. Atlassian's page on [adding elements to a page](https://support.atlassian.com/confluence-cloud/docs/insert-elements-into-a-page/) describes it as "Highlight text to stand out and choose the background color that fits its meaning", added with `/status`. It is part of the page's content, not its status.
+- **Approval status**, on Premium and Enterprise. Atlassian's page on [approvals](https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/) says that "Once all approvers have approved, the page status changes to Approved." Our guide to [Confluence read confirmation](/blog/confluence-read-confirmation/) covers what approvals record and what they do not.
+
+## Turn statuses on for a space
+
+Statuses are set per space. In the words of the adding a status page, "Space admins control whether content statuses are on to begin with and if content authors/editors can add their own custom statuses." On a Confluence Cloud site checked in December 2026, every space looked at already had statuses on, with custom statuses allowed (personal spaces were not checked), and the settings looked like this:
+
+1. Next to your space's name in the sidebar, select More actions (•••), then Space settings.
+2. Under General, select Status and approvals. In December 2026, Atlassian's page still called this menu Avatars and status.
+3. At the top of the page, a dropdown turns statuses on or off for the space. On the site checked it offered Disabled, Enable statuses only and Enable statuses with approvals; choose Enable statuses only unless the space also uses approvals. Approvals are a Premium and Enterprise feature, and the approvals page puts their space settings on this same page, among them Require approval before publishing: "When enabled, every edit to any page in the space must be fully approved before it can be published or updated."
+4. Under Default statuses, make sure the toggle beside the heading is on, as it was on the site checked. Below it is the space's suggested list: "Configure which statuses are suggested by default (maximum of 5)." The site checked suggested Rough draft, In progress, Ready for review and Verified; Atlassian's page lists the first three as the defaults. Select Add a status to add one, or the trash icon beside a status to remove it from the list. Before you change the list, read the note on search below.
+5. Under Custom statuses: "Allow authors to create their own custom statuses." Turn this toggle off to keep authors to the suggested list: with it off, the adding a status page says authors "will only be able to use the suggested statuses determined by space admins." In a space already in use, read the note on search below before you turn it off.
+
+![Confluence Cloud space settings, Status and approvals: Enable statuses only, a Default statuses toggle with Rough draft, In progress, Ready for review and Verified, an Add a status button, and a Custom statuses toggle](../../../assets/blog/screens/confluence-status-and-approvals.webp)
+
+Each space keeps its own list. Atlassian's page warns that "statuses can differ from space to space", and that someone who moves content to another space is alerted to the differences. Setting statuses once for every space was an open suggestion in December 2026, [CONFCLOUD-75509](https://jira.atlassian.com/browse/CONFCLOUD-75509).
+
+**If you plan to find pages by status, keep to the statuses that search's Status filter lists.** On the site checked, search's Status filter offered All, Rough draft, In progress, Ready for review and Verified, and nothing else, and the content manager's Status filter offered the same four plus No default status, next to the approval statuses. Atlassian's reply on [CONFCLOUD-74398](https://jira.atlassian.com/browse/CONFCLOUD-74398), about the search filter, says "We do not support custom statuses", and [CONFCLOUD-83120](https://jira.atlassian.com/browse/CONFCLOUD-83120), an open suggestion to add them to search, says that "custom status are not searchable". Whether a status an admin adds with Add a status shows up in those filters was not checked. So, for search's Status filter to cover every status authors can pick, leave the Default statuses toggle on, keep only those four statuses in the list and turn Custom statuses off. Atlassian's page does not say what happens to the statuses that pages already carry when you remove a status from the list, turn Custom statuses off or set the dropdown to Disabled, and on the site checked no page carried one of the four statuses. Before you change a space already in use, make the same change in a test space where a few pages already carry the statuses involved, and check what happens to those pages.
+
+## Set a status on a page
+
+Atlassian's page says that "anyone with edit permissions can set the content status". Its steps: while editing, select Status above the title, then choose one of the suggested statuses, or a custom one if the space allows it. On the site checked, Status sat above the title between Emoji and Header image, and its list showed the space's statuses under a Search or add box. The space's home page showed no Status control, while another page in the same space did. A custom status you create is yours alone: "Your custom statuses are not available to anyone else." After you choose a status, publish or update the page as usual: readers see a page's status only once the page is published, as explained below.
+
+![Confluence Cloud editor, the Status list above a page title: a Search or add box, Rough draft, In progress, Ready for review and Verified, and Start approval](../../../assets/blog/screens/confluence-status-picker.webp)
+
+When readers see it depends on the content type: "Viewers can only see the content status on a page or blog after it has been published, but statuses on live docs are instantly visible." Through the REST API, setting a status "creates a new version (publishes the content without changing the body) of the content with the new state" ([content states API](https://developer.atlassian.com/cloud/confluence/rest/v1/api-group-content-states/)), and it needs permission to edit the content.
+
+## Find pages by status
+
+### In search
+
+Atlassian added a status filter to search in 2025: [CONFCLOUD-74398](https://jira.atlassian.com/browse/CONFCLOUD-74398), "Include page status in Confluence search", was closed as Fixed, with Atlassian's note that "this feature is shipped and available in Rovo Search". On the site checked, it worked like this:
+
+1. Type a word in the search box and press Enter, which opens the results page ([search for content](https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/): "Select Advanced search or press the Enter/Return key.").
+2. The results open on All: select Confluence in the row above them. Atlassian's reply on CONFCLOUD-74398 says you can filter by status "once you have selected the Confluence app".
+3. Select the filters button, then Status, and pick a status. Pick it under Status: the separate Verified checkbox lower in the panel is a different control.
+4. Add the Space filter to keep it to one space.
+
+To filter by status without search words, put the status in the address. On the site checked, `/wiki/search?product=confluence&pageStatus=inProgress` opened with Status: In progress applied, as in Atlassian's example on CONFCLOUD-83120, and `roughDraft`, `readyForReview` and `verified` in its place applied the other three, so you can bookmark those addresses.
+
+### In the content manager
+
+The [content manager](https://support.atlassian.com/confluence-cloud/docs/manage-your-content-tree/) is in Space settings, under Content manager. Atlassian's page lists Statuses among its filters and "Change status" among its actions, and says it is "an admin tool available in Confluence Premium and Enterprise". It leaves out blog posts: Atlassian's page says it covers "all of a space's content except blogs". On the site checked, the content manager offered an upgrade to Premium but still showed the table with a Status column and a Status filter, with this note: "Find content that needs attention, then upgrade to Premium when you're ready to take action." Its Status filter also listed the approval statuses In review, Changes requested, Approved and No approval status. With Premium or Enterprise, you change statuses from the same page with its Change status action. Atlassian's page warns that "Selecting a checkbox beside parent content will automatically select its nested items as well", so expand a parent and clear the pages you do not mean to change before you apply it.
+
+### With CQL
+
+For scripts and reports, the Confluence Query Language has a [pageStatus field](https://developer.atlassian.com/cloud/confluence/cql-fields/) that accepts `=`, `!=`, `IN` and `NOT IN`:
+
+```
+type = page AND space = "DOCS" AND pageStatus = "Ready for review"
+```
+
+Run it through the REST API's search (`/wiki/rest/api/search?cql=` followed by the encoded query). One thing to know: on the site checked, `pageStatus != "Rough draft"` and `pageStatus NOT IN ("In progress", "Ready for review")` also returned pages that had no status at all. To list only pages that carry a status, name each status you want with `=`, the form Atlassian documents: `type = page AND (pageStatus = "Rough draft" OR pageStatus = "In progress")`, and so on. The content states API also lists the content in a space that has a given status (`/wiki/rest/api/space/{spaceKey}/state/content` with the status's `state-id`; `/wiki/rest/api/space/{spaceKey}/state` lists the space's suggested statuses with their IDs).
+
+## Show statuses in a table on a page
+
+Showing a page's content status in the macros that list pages is still a suggestion: [CONFCLOUD-74397](https://jira.atlassian.com/browse/CONFCLOUD-74397), which asks Atlassian to "Display the page status in macros that show lists of pages", had the status Gathering Interest in December 2026.
+
+The native workaround is a status you keep by hand in a table. On each page, add a [content properties macro](https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-macro/) holding a two-column table with a row named Status, and add the same label to every page. Then, on a summary page, insert the [content properties report](https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-report-macro/) ("previously known as the page properties report macro") with that label: it lists the pages with a column for each row name, Status included. Three limits:
+
+- The Status row is a value someone types, separate from the content status at the top of the page, so the two can disagree.
+- Every page needs the label, or the report misses it.
+- The report shows up to 30 pages at a time, then pages through the rest ("Max results per page", "Maximum: 30").
+
+## A status you can roll up on a page
+
+If you want a status that shows up in a report on a page, this is where [Expanded Macro Collection](/apps/expanded-macro-collection/), an app we build, fits. Its Page Status Badge macro is a click-to-advance workflow status per page, and its Status Rollup Report rolls up those statuses across a space or a page tree ([macro documentation](/documentation/expanded-macro-collection/macros/)).
+
+To be clear about what it is: the badge is the app's own status, stored on the page by the app, not Confluence's content status at the top of the page. The two are separate: the Status Rollup Report counts badge values only, not the content statuses your pages carry, and search's Status filter does not list the badge's values. Only people who can edit a page can change its badge, and the badge is removed when the page is deleted. The rollup reads Confluence with each viewer's own permissions, so restricted pages appear as a count without titles. There is a 30-day free trial on the [Marketplace listing](https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-page-status&utm_content=closing).
+
+## The short version
+
+Confluence page status is a label at the top of a page, live doc or blog post, available in the cloud editor. Space admins turn statuses on in Space settings, under General, then Status and approvals, choose up to five suggested statuses, and decide whether authors may create custom ones. Anyone who can edit a page can set its status from Status above the title while editing, though on the site checked the space's home page did not show that control. Search filters pages by the built-in statuses (Rough draft, In progress, Ready for review and Verified on the site checked) but not by custom ones, the content manager filters them and, on Premium and Enterprise, can change them, and CQL's `pageStatus` field finds them through the REST API. Showing content statuses in Confluence's list macros is still a suggestion, so a table of statuses on a page takes a workaround, such as the content properties macros, kept by hand, or an app.

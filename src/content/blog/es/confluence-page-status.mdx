@@ -1,0 +1,96 @@
+---
+lang: es
+translationKey: confluence-page-status
+title: "Estado de la página en Confluence: cómo activarlo en un espacio y encontrar páginas por estado"
+metaTitle: "Estado de la página en Confluence: configurar"
+description: "Cómo funciona el estado de la página en Confluence Cloud: la configuración del espacio que activa los estados, los estados sugeridos y personalizados, cómo poner un estado a una página, cómo encontrar páginas por estado en la búsqueda, el gestor de contenido y CQL, y cómo mostrar los estados en una tabla dentro de una página."
+metaDescription: "Estado de la página en Confluence, paso a paso: actívalo en un espacio, elige los sugeridos y busca páginas por estado con filtros y CQL."
+pubDate: 2026-12-25
+tags: ["confluence-governance", "how-to", "marketplace"]
+author: team
+heroImage: ../../../assets/blog/confluence-page-status.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con un organizador de escritorio azul marino que sostiene tres hojas crema en blanco, cada una con una pestaña redonda de color en el borde superior, en amarillo, azul y verde, una lupa dorada con mango marrón tumbada a su derecha y una ola verde azulado y melocotón en la parte inferior.'
+draft: false
+---
+*El estado de una página le dice al lector si es un borrador o si ya puede fiarse de ella. Cada espacio elige sus propios estados, la búsqueda encuentra páginas por los estados de serie, y listarlos en una tabla dentro de una página requiere una solución alternativa.*
+
+El estado de la página en Confluence, que Atlassian llama content status (estado del contenido), es una etiqueta en la parte superior de una página, live doc o entrada de blog que indica en qué fase de su ciclo de vida está. La página de Atlassian sobre [añadir un estado al contenido](https://support.atlassian.com/confluence-cloud/docs/add-a-status-to-your-page-or-blog/) describe cada estado como la combinación de un indicador de color (morado, azul, rojo, amarillo o verde) y una etiqueta de hasta 20 caracteres, y advierte que los estados de contenido solo existen en el editor en la nube (cloud editor). Esta guía explica la configuración del espacio que controla los estados, cómo poner un estado a una página, cómo encontrar páginas por estado y cómo mostrar los estados en una tabla dentro de una página. Los nombres de menús y botones están en inglés, tal como aparecen en Confluence con la interfaz en inglés.
+
+## Estado de la página, elemento de estado y aprobaciones
+
+En Confluence, tres cosas distintas se llaman estado:
+
+- **El estado del contenido**, el tema de esta guía: uno por página, visible en la parte superior de la página y elegido de la lista que permite el espacio. La API REST de Confluence lo devuelve como el [content state](https://developer.atlassian.com/cloud/confluence/rest/v1/api-group-content-states/) de la página.
+- **El elemento de estado**, una etiqueta de color que escribes en el cuerpo de la página. La página de Atlassian sobre [añadir elementos a una página](https://support.atlassian.com/confluence-cloud/docs/insert-elements-into-a-page/) lo describe como una forma de resaltar un texto eligiendo el color de fondo que encaja con su significado, y se inserta con `/status`. Forma parte del contenido de la página, no es su estado.
+- **El estado de aprobación**, en los planes Premium y Enterprise. La página de Atlassian sobre [aprobaciones](https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/) dice que, cuando todos los aprobadores aprueban, el estado de la página pasa a `Approved`. Nuestra guía sobre la [confirmación de lectura en Confluence](/es/blog/confluence-read-confirmation/) explica qué registran las aprobaciones y qué no.
+
+## Activa los estados en un espacio
+
+Los estados se configuran por espacio. Según la página sobre añadir un estado, los administradores del espacio deciden si los estados de contenido están activados y si los autores y editores pueden crear estados personalizados. En un sitio de Confluence Cloud revisado en diciembre de 2026, todos los espacios consultados tenían ya los estados activados, con los estados personalizados permitidos (los espacios personales no se revisaron), y la configuración era así:
+
+1. Junto al nombre del espacio, en la barra lateral, selecciona `More actions` (•••) y después `Space settings`.
+2. En `General`, selecciona `Status and approvals`. En diciembre de 2026, la página de Atlassian todavía llamaba a este menú `Avatars and status`.
+3. Arriba del todo, un desplegable activa o desactiva los estados en el espacio. En el sitio revisado ofrecía `Disabled`, `Enable statuses only` y `Enable statuses with approvals`; elige `Enable statuses only`, salvo que el espacio también use aprobaciones. Las aprobaciones son una función de los planes Premium y Enterprise, y la página sobre aprobaciones sitúa su configuración en esta misma página, con ajustes como `Require approval before publishing`, que, si se activa, hace que cada edición de cualquier página del espacio necesite una aprobación completa antes de publicarse o actualizarse.
+4. En `Default statuses`, comprueba que la opción a la derecha del nombre está activada, como estaba en el sitio revisado. Debajo está la lista de estados sugeridos del espacio: `Configure which statuses are suggested by default (maximum of 5).` El sitio revisado sugería `Rough draft`, `In progress`, `Ready for review` y `Verified`; la página de Atlassian da los tres primeros como predeterminados. Selecciona `Add a status` para añadir uno, o el icono de la papelera junto a un estado para quitarlo de la lista. Antes de cambiar la lista, lee la nota sobre la búsqueda que hay más abajo.
+5. En `Custom statuses`: `Allow authors to create their own custom statuses.` Desactiva esta opción para limitar a los autores a la lista sugerida: con ella desactivada, según la página de Atlassian, los autores solo pueden usar los estados sugeridos que fijan los administradores del espacio. En un espacio que ya está en uso, lee la nota sobre la búsqueda que hay más abajo antes de desactivarla.
+
+![Configuración del espacio en Confluence Cloud, Status and approvals: Enable statuses only, la opción Default statuses con Rough draft, In progress, Ready for review y Verified, el botón Add a status y la opción Custom statuses](../../../assets/blog/screens/confluence-status-and-approvals.webp)
+
+Cada espacio tiene su propia lista. La página de Atlassian avisa de que los estados pueden variar de un espacio a otro y de que quien mueve contenido a otro espacio recibe un aviso con las diferencias. Definir los estados una sola vez para todos los espacios era una sugerencia abierta en diciembre de 2026, [CONFCLOUD-75509](https://jira.atlassian.com/browse/CONFCLOUD-75509).
+
+**Si piensas buscar páginas por estado, quédate con los estados que lista el filtro `Status` de la búsqueda.** En el sitio revisado, el filtro `Status` de la búsqueda ofrecía `All`, `Rough draft`, `In progress`, `Ready for review` y `Verified`, y nada más, y el filtro `Status` del gestor de contenido ofrecía esos mismos cuatro más `No default status`, junto a los estados de aprobación. La respuesta de Atlassian en [CONFCLOUD-74398](https://jira.atlassian.com/browse/CONFCLOUD-74398) dice que el filtro de la búsqueda no admite estados personalizados, y [CONFCLOUD-83120](https://jira.atlassian.com/browse/CONFCLOUD-83120), una sugerencia abierta para añadirlos a la búsqueda, dice que no se pueden buscar. No se comprobó si un estado que el administrador añade con `Add a status` aparece en esos filtros. Así que, para que el filtro `Status` de la búsqueda cubra todos los estados que pueden elegir los autores, deja la opción `Default statuses` activada, mantén en la lista solo esos cuatro estados y desactiva `Custom statuses`. La página de Atlassian no dice qué pasa con los estados que ya tienen las páginas cuando quitas un estado de la lista, desactivas `Custom statuses` o eliges `Disabled` en el desplegable, y en el sitio revisado ninguna página tenía uno de los cuatro estados. Antes de cambiar un espacio que ya está en uso, haz el mismo cambio en un espacio de prueba en el que algunas páginas ya tengan los estados afectados y comprueba qué pasa con esas páginas.
+
+## Pon un estado a una página
+
+La página de Atlassian dice que cualquier persona con permiso de edición puede poner el estado del contenido. Los pasos que da: mientras editas, selecciona `Status` encima del título y elige uno de los estados sugeridos, o uno personalizado si el espacio lo permite. En el sitio revisado, `Status` estaba encima del título, entre `Emoji` y `Header image`, y su lista mostraba los estados del espacio bajo un cuadro `Search or add`. La página de inicio del espacio no mostraba el control `Status`, mientras que otra página del mismo espacio sí. Un estado personalizado que creas es solo tuyo: según Atlassian, no está disponible para nadie más. Después de elegir el estado, publica o actualiza la página como siempre: los lectores solo ven el estado de una página cuando está publicada, como se explica más abajo.
+
+![Editor de Confluence Cloud, la lista Status encima del título de una página: un cuadro Search or add, Rough draft, In progress, Ready for review y Verified, y Start approval](../../../assets/blog/screens/confluence-status-picker.webp)
+
+Cuándo lo ven los lectores depende del tipo de contenido: en una página o entrada de blog, los lectores solo ven el estado después de publicarla, mientras que en un live doc se ve al instante. Mediante la API REST, poner un estado crea una nueva versión del contenido con el nuevo estado, publicándolo sin cambiar el cuerpo ([API de content states](https://developer.atlassian.com/cloud/confluence/rest/v1/api-group-content-states/)), y requiere permiso para editar el contenido.
+
+## Encuentra páginas por estado
+
+### En la búsqueda
+
+Atlassian añadió un filtro de estado a la búsqueda en 2025: [CONFCLOUD-74398](https://jira.atlassian.com/browse/CONFCLOUD-74398), "Include page status in Confluence search", se cerró como Fixed, con una nota de Atlassian que decía que la función ya se había lanzado y estaba disponible en Rovo Search. En el sitio revisado funcionaba así:
+
+1. Escribe una palabra en el cuadro de búsqueda y pulsa Intro para abrir la página de resultados (la página de Atlassian sobre [buscar contenido](https://support.atlassian.com/confluence-cloud/docs/search-for-pages-and-posts/) dice que hay que seleccionar `Advanced search` o pulsar Intro).
+2. Los resultados se abren en `All`: selecciona `Confluence` en la fila que hay encima. La respuesta de Atlassian en CONFCLOUD-74398 dice que se puede filtrar por estado una vez seleccionada la app Confluence.
+3. Selecciona el botón de filtros, después `Status`, y elige un estado. Elígelo dentro de `Status`: la casilla `Verified` aparte, más abajo en el panel, es otro control.
+4. Añade el filtro `Space` para limitar la búsqueda a un solo espacio.
+
+Para filtrar por estado sin palabras de búsqueda, pon el estado en la dirección. En el sitio revisado, `/wiki/search?product=confluence&pageStatus=inProgress` se abrió con `Status: In progress` aplicado, como en el ejemplo de Atlassian en CONFCLOUD-83120, y `roughDraft`, `readyForReview` y `verified` en su lugar aplicaron los otros tres, así que puedes guardar esas direcciones en marcadores.
+
+### En el gestor de contenido
+
+El [gestor de contenido](https://support.atlassian.com/confluence-cloud/docs/manage-your-content-tree/) (`Content manager`) está en `Space settings`. La página de Atlassian incluye `Statuses` entre sus filtros y `Change status` entre sus acciones, y dice que es una herramienta de administración de los planes Confluence Premium y Enterprise. Deja fuera las entradas de blog: según Atlassian, abarca todo el contenido del espacio salvo los blogs. En el sitio revisado, el gestor de contenido ofrecía pasar a Premium, pero mostraba de todos modos la tabla con una columna `Status` y un filtro `Status`, con este aviso: `Find content that needs attention, then upgrade to Premium when you're ready to take action.` Su filtro `Status` también listaba los estados de aprobación `In review`, `Changes requested`, `Approved` y `No approval status`. En los planes Premium y Enterprise, cambias los estados desde la misma página con la acción `Change status`. La página de Atlassian avisa de que marcar la casilla de una página que tiene páginas anidadas marca también esas páginas, así que despliega el grupo anidado y desmarca las páginas que no quieras cambiar antes de aplicar la acción.
+
+### Con CQL
+
+Para scripts e informes, el Confluence Query Language tiene un [campo pageStatus](https://developer.atlassian.com/cloud/confluence/cql-fields/) que admite `=`, `!=`, `IN` y `NOT IN`:
+
+```
+type = page AND space = "DOCS" AND pageStatus = "Ready for review"
+```
+
+Ejecuta la consulta con la búsqueda de la API REST (`/wiki/rest/api/search?cql=` seguido de la consulta codificada). Un detalle: en el sitio revisado, `pageStatus != "Rough draft"` y `pageStatus NOT IN ("In progress", "Ready for review")` también devolvieron páginas sin ningún estado. Para listar solo las páginas que tienen un estado, nombra cada estado que quieras con `=`, la forma que documenta Atlassian: `type = page AND (pageStatus = "Rough draft" OR pageStatus = "In progress")`, y así sucesivamente. La API de content states también lista el contenido de un espacio que tiene un estado concreto (`/wiki/rest/api/space/{spaceKey}/state/content` con el `state-id` del estado; `/wiki/rest/api/space/{spaceKey}/state` lista los estados sugeridos del espacio con sus ID).
+
+## Muestra los estados en una tabla dentro de una página
+
+Mostrar el estado del contenido en las macros que listan páginas sigue siendo una sugerencia: [CONFCLOUD-74397](https://jira.atlassian.com/browse/CONFCLOUD-74397), que pide a Atlassian que muestre el estado de la página en las macros que muestran listas de páginas, tenía el estado `Gathering Interest` en diciembre de 2026.
+
+La solución nativa es un estado que mantienes a mano en una tabla. En cada página, añade una [macro de propiedades de contenido](https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-macro/) (`content properties`) con una tabla de dos columnas y una fila llamada Status, y pon la misma etiqueta (label) en todas las páginas. Después, en una página de resumen, inserta el [informe de propiedades de contenido](https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-report-macro/) (`content properties report`, antes llamado `page properties report`) con esa etiqueta: lista las páginas con una columna por cada nombre de fila, Status incluida. Tres límites:
+
+- La fila Status es un valor que alguien escribe, separado del estado del contenido de la parte superior de la página, así que los dos pueden no coincidir.
+- Cada página necesita la etiqueta, o el informe no la muestra.
+- El informe muestra hasta 30 páginas cada vez y pagina el resto (`Max results per page`, máximo de 30).
+
+## Un estado que puedes resumir en una página
+
+Si quieres un estado que aparezca en un informe dentro de una página, ahí es donde entra [Expanded Macro Collection](/es/apps/expanded-macro-collection/), una app que desarrollamos. Su macro Page Status Badge es un estado de flujo de trabajo por página que avanza con un clic, y su Status Rollup Report resume esos estados en un espacio o en un árbol de páginas ([documentación de las macros](/documentation/expanded-macro-collection/macros/)).
+
+Para que quede claro qué es: el badge es un estado propio de la app, que la app guarda en la página, y no el estado del contenido de Confluence en la parte superior de la página. Los dos son independientes: el Status Rollup Report cuenta solo los valores del badge, no los estados de contenido que ya tienen las páginas, y el filtro `Status` de la búsqueda no lista los valores del badge. Solo quien puede editar una página puede cambiar su badge, y el badge se elimina cuando se elimina la página. El informe lee Confluence con los permisos de cada lector, así que las páginas restringidas aparecen como un recuento, sin título. Hay una prueba gratuita de 30 días en la [ficha del Marketplace](https://marketplace.atlassian.com/apps/1276117246/expanded-macro-collection-for-confluence?utm_source=numericoasis&utm_medium=site&utm_campaign=post-confluence-page-status&utm_content=closing).
+
+## En resumen
+
+El estado de la página en Confluence es una etiqueta en la parte superior de una página, live doc o entrada de blog, disponible en el editor en la nube. Los administradores del espacio activan los estados en `Space settings`, en `General` y después `Status and approvals`, eligen hasta cinco estados sugeridos y deciden si los autores pueden crear estados personalizados. Cualquier persona que pueda editar una página puede ponerle un estado desde `Status`, encima del título, mientras la edita, aunque en el sitio revisado la página de inicio del espacio no mostraba ese control. La búsqueda filtra páginas por los estados de serie (`Rough draft`, `In progress`, `Ready for review` y `Verified` en el sitio revisado), pero no por los personalizados; el gestor de contenido los filtra y, en los planes Premium y Enterprise, puede cambiarlos; y el campo `pageStatus` de CQL los encuentra mediante la API REST. Mostrar los estados de contenido en las macros de lista de Confluence sigue siendo una sugerencia, así que una tabla de estados en una página requiere una solución alternativa, como las macros de propiedades de contenido, mantenidas a mano, o una app.
