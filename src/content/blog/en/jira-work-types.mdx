@@ -1,0 +1,86 @@
+---
+lang: en
+translationKey: jira-work-types
+title: "Jira add issue type: create a work type and use it only in the spaces that need it"
+metaTitle: "Jira add issue type: create a work type"
+description: "How to add an issue type, now called a work type, in Jira Cloud: create it as a Jira admin, put it in the right work type scheme so only the spaces that need it offer it, give it a workflow, screens and fields, and add one in a team-managed space."
+metaDescription: "Jira add issue type, step by step: create the work type, add it to the right work type scheme, then set its workflow, screens and fields. Team-managed too."
+pubDate: 2026-12-26
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-work-types.jpg
+heroImageAlt: 'Flat illustration: a cream background with a navy sorting tray of three compartments holding soft orange round counters, teal square tiles and gold triangles, a larger light grey hexagon resting beside the tray on the right, and a teal band with a peach edge along the bottom.'
+draft: false
+---
+*In a company-managed space, adding a work type takes two steps, not one: create it for the whole site, then add it to the work type scheme of each space that should offer it. Skip the second step, or pick the wrong scheme, and it shows up in the wrong place or nowhere.*
+
+To add an issue type in Jira Cloud, which Atlassian now calls a work type, a Jira admin creates it under Settings, then Work items, then Work types, and adds it to the work type scheme of each company-managed space (formerly called a project) that needs it. In a team-managed space, a space admin adds it in that space's own settings. This guide covers both routes, and what a new work type needs next: a workflow, screens and fields.
+
+## Issue type or work type?
+
+They are the same thing. Atlassian's documentation now says work type where Jira long said issue type, while the REST API keeps the old name (`/rest/api/3/issuetype`). In JQL, Atlassian's [field reference](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) lists the field as `type`, with `workType` as its alias, and gives `type = Bug` as an example; on a Jira Cloud site checked in December 2026, `issuetype = Bug` parsed as well.
+
+Before you add one, check which kind of space you are in. Atlassian's page on [work types in team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/) says to select More actions (•••) next to the space name: "At the bottom of the menu that opens, your space details will be shown." Company-managed spaces get their work types through schemes; team-managed spaces set theirs up in the space's own settings (see "Team-managed spaces", below).
+
+## Decide where it belongs
+
+In company-managed spaces, a work type is created once for the whole site, but each space only offers the work types in its work type scheme. Atlassian's page on [work type schemes](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-type-schemes/) says a scheme lets you "Set the available work types for a space" and "Share the same group of work types across multiple spaces". Atlassian's pages describe creating the type, and editing, copying and associating schemes, as tasks for a Jira administrator. Before you create anything, answer two questions:
+
+- **Which spaces need it?** In Settings, then Work items, then Work type schemes, each scheme lists its work types and the spaces that use it. One scheme needs a look of its own: on the site checked, Default Issue Type Scheme carried the note "All newly created issue types will automatically be added to this scheme.", so every space that uses it offers every new work type. If spaces on that scheme should not offer the new type, give them another scheme before you create the type (one copy can serve all of them: copy the scheme and associate the copy, as in "Give the space its own scheme", under "Add it to a space", below, skipping the step that adds the new type). On the site checked, no company-managed space used it.
+- **Which level?** The add dialog offers a standard work type (level 0, beside story, task and bug) or a subtask work type (level -1). Putting a work type at the epic level, or creating levels above it, is a Premium and Enterprise feature, covered in our guide to [Jira hierarchy above epic](/blog/jira-hierarchy-above-epic/).
+
+Keep the count in check, too. Atlassian's page on [optimizing work types per space](https://support.atlassian.com/jira-cloud-administration/docs/optimize-work-types-per-space/) says "A space can have up to 150 work types through its associated work type scheme."
+
+## Create the work type (company-managed)
+
+You need to be a Jira admin: Atlassian's page on [adding a work type](https://support.atlassian.com/jira-cloud-administration/docs/add-edit-and-delete-an-issue-type/) says "You must be a Jira administrator with the Administer Jira permissions to add, edit, or delete work types in company-managed spaces." The steps, with the labels a Jira Cloud site showed in December 2026:
+
+1. Select Settings (the gear), then Work items, then Work types in the sidebar.
+2. Select Add work type.
+3. Enter a Name and, optionally, a Description.
+4. Look at Work type scheme. Its note reads "An optional work type scheme to associate the work type to", and on the site checked it came filled in with Default Issue Type Scheme, which gets every new work type whatever you pick here. To put the type straight into the scheme of the space that needs it, choose that scheme here, after checking that only spaces that need the type use it; otherwise leave the field as it is and add the type to a scheme as in the next section.
+5. Under Type, choose Standard work type (Level 0) or Subtask work type (Level -1).
+6. Select Add.
+7. Open Work type schemes again and check which schemes now list the new type and which spaces use them: each of those spaces now offers it.
+
+![Jira Cloud Add work type dialog: Name, Description, a Work type scheme field filled in with Default Issue Type Scheme and the note An optional work type scheme to associate the work type to, and Type with Standard work type (Level 0) and Subtask work type (Level -1)](../../../assets/blog/screens/jira-add-work-type.webp)
+
+To change its icon later, Atlassian's page says to find the work type, select Edit, and "Edit the work type name, description, or avatar".
+
+## Add it to a space
+
+The work type now exists, but a space offers it only once it is in that space's scheme. If you chose the space's scheme in step 4, the type is already there, and the Types page below confirms it. To see which scheme a space uses, go to the space, select More actions (•••) next to its name, then Space settings, then Work items, then Types. On the site checked, that page showed the scheme's name and the note "The work type scheme defines which work types apply to this project. To change the work types used, you can select a different work type scheme, or modify the currently selected scheme.", listed each work type with its workflow, field scheme and screen scheme, and had an Actions menu with Edit work types, Use a different scheme and Optimize scheme. As that note says, changing the work types there modifies the scheme, so the change reaches every space that uses it, not only this one.
+
+There are two ways to make the new type available.
+
+**Add it to the scheme the space already uses**, when every space on that scheme should offer the type. In Settings, then Work items, then Work type schemes, open the scheme's actions (on the site checked: Edit, Associate, Copy and Optimize) and select Edit. Atlassian's page on [editing a work type scheme](https://support.atlassian.com/jira-cloud-administration/docs/add-edit-and-delete-an-issue-type-scheme/) says: "To add a work type to the scheme, drag it from Available Work Types to Work Types for Current Scheme", then select Save. On the site checked, the page that opened (Modify Issue Type Scheme) still used the old term, issue type, in the names of those two lists: Available Issue Types and Issue Types for Current Scheme.
+
+**Give the space its own scheme**, when it shares its scheme with spaces that should not get the new type. Select Copy on the scheme (the same page: "You can also create a new scheme by copying an existing one and modifying the name, description, and selected work types"), add the new type to the copy and leave every work type of the original in it, since the space's existing work items use them, then select Associate on the copy and choose the space. Atlassian's page on [associating work types with spaces](https://support.atlassian.com/jira-cloud-administration/docs/associate-issue-types-with-projects/) gives the steps: "Select Associate for the scheme you want to associate with a space", then "Find the spaces you want to associate with the scheme and select Associate." The same page gives a route from the space itself: on the space's Types page above, select Actions, then Use a different scheme, choose the option to select an existing work type scheme, pick the copy, and select OK.
+
+Removing a work type from a scheme later is a bigger step than adding one: the editing page says Jira prompts you to use the work type migration wizard "whenever you're removing an existing work type", to move the work items of that type to another one.
+
+## Give it a workflow, screens and fields
+
+Once the new type is in the space's scheme, open the space's Types page again: on the site checked, it listed each work type with the workflow, field scheme and screen scheme it uses, so you can see what the new type got. When it needs something different:
+
+- **Workflow.** A [workflow scheme](https://support.atlassian.com/jira-cloud-administration/docs/configure-workflow-schemes/) maps work types to workflows. To give the new type a workflow of its own, once that workflow exists, check the space's workflow scheme before you edit it. The page warns that "changing a shared workflow scheme will affect all spaces using that scheme" and that "Default workflow schemes cannot be configured. To change these schemes, you can create a copy or associate your spaces with a different scheme." So when the space's scheme is a default one, or shared with spaces that should not get the change, copy it and switch the space to the copy first, as our guide to [making a field required](/blog/jira-make-field-required/) shows. Then edit the space's scheme, which is the copy if you made one (Atlassian's page gives the route: Settings, then Work items, then Workflow schemes, then Edit on that scheme), select Add Workflow, then Add Existing, and select the workflow and the new work type. Editing an active scheme creates a draft: "Publish your draft to make your changes active."
+- **Screens.** A [work type screen scheme](https://support.atlassian.com/jira-cloud-administration/docs/manage-issue-type-screens/) picks the screens per work type, and "If there is no specific entry for a work type, the screen scheme associated with the Default entry will be used." Add an entry for the new type only if it needs different screens, once a screen scheme with those screens exists. Before you change the space's work type screen scheme, check whether other spaces use it; when they should not get the change, copy it (Copy on the Work type screen schemes page) and switch the space to the copy (Atlassian's page gives the route: Settings, then Spaces, then the space's name, then Screens, then Actions, then Use a different scheme, choose the copy, and select Associate). Then, in Settings, then Work items, then Work type screen schemes, select Configure on the space's scheme (the copy, if you made one), then Associate a work type with a Screen Scheme, choose the new type and the screen scheme, and select Add.
+- **Fields.** On sites that show Field schemes, Atlassian's page on [field schemes](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-schemes/) says a field scheme can "Apply the same set of field rules to multiple spaces at once", so before you change the space's field scheme (the Types page names it), check which spaces use it. When other spaces use it and should not get the change, give the space a field scheme of its own first, as our guides to [adding a custom field](/blog/jira-add-custom-field/) and [making a field required](/blog/jira-make-field-required/) show. Then, as Atlassian's page on [field behavior by work type](https://support.atlassian.com/jira-cloud-administration/docs/change-the-way-fields-behave-for-different-work-types/) describes, a Jira admin chooses, within the space's field scheme (the new one, if you made one), field by field, which work types display it and which require it (More actions on the field, then Change field behavior by work type). The same guides cover these steps, and what differs on sites that don't show Field schemes yet.
+
+## Team-managed spaces
+
+In a team-managed space, a space admin adds work types in the space's settings. Atlassian's page on [work types in team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/) lists the role Administrator and the permission Administer spaces, and these steps:
+
+1. Next to the space's name in the sidebar, select More actions (•••), then Space settings, then Work types.
+2. Select Add work type. On the site checked, the menu offered suggested types (Bug and Story there) and Create work type.
+3. To add your own, select Create work type, give it a name, description and icon, and select Create.
+
+From the same page: "You can add up to 30 work types"; for now you can only create custom standard work types, not parent or subtask ones; and Jira uses its suggested Epic and Subtask types to power features such as roadmaps and swimlanes on the board, so the page says to avoid creating your own types called Epic or Subtask. Each team-managed work type has its own fields (with a Required checkbox), set on that work type's page in the space settings; the same page has Edit workflow, and Atlassian's page says that when you save a changed workflow you choose which work types it applies to.
+
+## Retiring a work type
+
+If a work type turns out to be wrong, move its work items before you delete it. The adding a work type page says: "Before deleting a work type, we recommend searching for all work items of that type and bulk editing them to select another existing work type." Find them in JQL by the type's name, as in `type = Bug`, and check the spaces in the results before you change anything, since other spaces can have a type with the same name. Then follow our guide to [Jira bulk edit](/blog/jira-bulk-edit/), which covers changing the work type of many work items at once.
+
+## The short version
+
+An issue type and a work type are the same thing. In a company-managed space, a Jira admin creates the work type under Settings, then Work items, then Work types (Jira also adds every new work type to Default Issue Type Scheme, so spaces on that scheme offer it in any case), and then adds the type to the scheme of each space that needs it: edit that scheme when every space on it should get the type, or copy it, keeping its work types, and associate the copy with the space. The space's Types page is where to see what the new type got: on the site checked, it listed each work type with its workflow, field scheme and screen scheme, so you can tell whether the new type needs a workflow, screens or field settings of its own. In a team-managed space, a space admin adds it under Space settings, then Work types (up to 30 types; for now, custom types only at the standard level). Before deleting a work type, move its work items to another type.

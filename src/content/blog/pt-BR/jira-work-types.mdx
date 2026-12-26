@@ -1,0 +1,86 @@
+---
+lang: pt-BR
+translationKey: jira-work-types
+title: "Tipos de item de trabalho no Jira: como criar um e usá-lo só nos espaços que precisam dele"
+metaTitle: "Tipos de item de trabalho no Jira: como criar"
+description: "Como adicionar um tipo de item de trabalho (issue type, hoje work type) no Jira Cloud: criar como admin do Jira, colocar no esquema de tipos certo para que só os espaços que precisam o ofereçam, definir fluxo de trabalho, telas e campos, e adicionar um em um espaço gerenciado pela equipe."
+metaDescription: "Tipos de item de trabalho no Jira, passo a passo: crie o tipo, coloque no esquema certo e defina fluxo, telas e campos. Inclui espaços gerenciados pela equipe."
+pubDate: 2026-12-26
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-work-types.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com uma bandeja organizadora azul-marinho de três divisões, com fichas redondas laranja suave, peças quadradas verde-azuladas e triângulos dourados, um hexágono cinza-claro maior apoiado ao lado da bandeja, à direita, e uma faixa verde-azulada com borda pêssego na base.'
+draft: false
+---
+*Num espaço gerenciado pela empresa, adicionar um tipo de item de trabalho leva dois passos, não um: criá-lo para o site inteiro e depois colocá-lo no esquema de tipos de cada espaço que deve oferecê-lo. Se você pular o segundo passo, ou escolher o esquema errado, ele aparece no lugar errado ou em lugar nenhum.*
+
+Os tipos de item de trabalho no Jira Cloud, que o Jira chamava de issue types e a Atlassian agora chama de work types, são criados por um admin do Jira em `Settings`, depois `Work items`, depois `Work types`, e entram no esquema de tipos (work type scheme) de cada espaço gerenciado pela empresa (company-managed, antes chamado de projeto) que precisa deles. Num espaço gerenciado pela equipe (team-managed), um admin do espaço adiciona o tipo nas configurações do próprio espaço. Este guia mostra os dois caminhos e o que um novo tipo precisa em seguida: fluxo de trabalho, telas e campos. Os nomes de menus e botões aparecem em inglês, como na interface em inglês e nas páginas da Atlassian citadas aqui.
+
+## Issue type ou work type?
+
+São a mesma coisa. A documentação da Atlassian agora diz work type onde o Jira dizia issue type, enquanto a API REST mantém o nome antigo (`/rest/api/3/issuetype`). Na JQL, a [referência de campos](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) da Atlassian lista o campo como `type`, com `workType` como alias, e dá `type = Bug` como exemplo; num site do Jira Cloud verificado em dezembro de 2026, `issuetype = Bug` também foi aceito.
+
+Antes de adicionar um, confira que tipo de espaço é o seu. A página da Atlassian sobre [tipos em espaços gerenciados pela equipe](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/) manda selecionar `More actions` (•••) ao lado do nome do espaço: os detalhes do espaço aparecem no fim do menu que abre. Os espaços gerenciados pela empresa recebem os tipos por meio de esquemas; os gerenciados pela equipe configuram os seus nas configurações do próprio espaço (veja "Espaços gerenciados pela equipe", abaixo).
+
+## Decida onde ele entra
+
+Nos espaços gerenciados pela empresa, um tipo é criado uma vez para o site inteiro, mas cada espaço só oferece os tipos do seu esquema de tipos. A página da Atlassian sobre [esquemas de tipos](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-type-schemes/) diz que um esquema serve para definir os tipos disponíveis num espaço e para compartilhar o mesmo grupo de tipos entre vários espaços. As páginas da Atlassian descrevem criar o tipo e editar, copiar e associar esquemas como tarefas de um administrador do Jira. Antes de criar qualquer coisa, responda a duas perguntas:
+
+- **Quais espaços precisam dele?** Em `Settings`, depois `Work items`, depois `Work type schemes`, cada esquema lista seus tipos e os espaços que o usam. Um esquema merece atenção à parte: no site verificado, `Default Issue Type Scheme` trazia a nota `All newly created issue types will automatically be added to this scheme.`, então todo espaço que o usa oferece todo tipo novo. Se houver espaços nesse esquema que não devam oferecer o novo tipo, dê a eles outro esquema antes de criar o tipo (uma só cópia serve para todos: copie o esquema e associe a cópia, como em "Dê ao espaço um esquema próprio", na seção "Coloque o tipo num espaço", abaixo, pulando o passo de colocar o novo tipo na cópia). No site verificado, nenhum espaço gerenciado pela empresa usava esse esquema.
+- **Em que nível?** A janela de criação oferece um tipo padrão (nível 0, ao lado de história, tarefa e bug) ou um tipo de subtarefa (nível -1). Colocar um tipo no nível do épico, ou criar níveis acima dele, é um recurso dos planos Premium e Enterprise, tratado no nosso guia sobre [hierarquia acima do épico no Jira](/pt-BR/blog/jira-hierarchy-above-epic/).
+
+Controle também a quantidade. A página da Atlassian sobre [otimizar tipos por espaço](https://support.atlassian.com/jira-cloud-administration/docs/optimize-work-types-per-space/) diz que um espaço pode ter até 150 tipos por meio do esquema associado a ele.
+
+## Crie o tipo (espaço gerenciado pela empresa)
+
+Você precisa ser admin do Jira: a página da Atlassian sobre [adicionar um tipo](https://support.atlassian.com/jira-cloud-administration/docs/add-edit-and-delete-an-issue-type/) diz que é preciso ser administrador do Jira com a permissão `Administer Jira` para adicionar, editar ou excluir tipos em espaços gerenciados pela empresa. Os passos, com os rótulos que um site do Jira Cloud mostrava em dezembro de 2026:
+
+1. Selecione `Settings` (a engrenagem), depois `Work items` e então `Work types` na barra lateral.
+2. Selecione `Add work type`.
+3. Preencha `Name` e, se quiser, `Description`.
+4. Olhe o campo `Work type scheme`. A nota dele diz `An optional work type scheme to associate the work type to`, e no site verificado ele já vinha preenchido com `Default Issue Type Scheme`, que recebe todo tipo novo, seja qual for a escolha aqui. Para colocar o tipo logo no esquema do espaço que precisa dele, escolha esse esquema aqui, depois de conferir que só espaços que precisam do tipo o usam; senão, deixe o campo como está e coloque o tipo num esquema como na próxima seção.
+5. Em `Type`, escolha `Standard work type (Level 0)` ou `Subtask work type (Level -1)`.
+6. Selecione `Add`.
+7. Abra de novo `Work type schemes` e confira quais esquemas agora listam o novo tipo e quais espaços usam esses esquemas: todos esses espaços passam a oferecê-lo.
+
+![Janela Add work type do Jira Cloud: Name, Description, o campo Work type scheme preenchido com Default Issue Type Scheme e a nota An optional work type scheme to associate the work type to, e Type com Standard work type (Level 0) e Subtask work type (Level -1)](../../../assets/blog/screens/jira-add-work-type.webp)
+
+Para trocar o ícone depois, a página da Atlassian manda encontrar o tipo, selecionar `Edit` e editar o nome, a descrição ou o avatar.
+
+## Coloque o tipo num espaço
+
+O tipo agora existe, mas um espaço só o oferece depois que ele entra no esquema desse espaço. Se você escolheu o esquema do espaço no passo 4, o tipo já está lá, e a página `Types` abaixo confirma isso. Para ver qual esquema um espaço usa, vá ao espaço, selecione `More actions` (•••) ao lado do nome dele, depois `Space settings`, depois `Work items` e então `Types`. No site verificado, essa página mostrava o nome do esquema e a nota `The work type scheme defines which work types apply to this project. To change the work types used, you can select a different work type scheme, or modify the currently selected scheme.`, listava cada tipo com o fluxo de trabalho, o esquema de campos e o esquema de telas, e tinha um menu `Actions` com `Edit work types`, `Use a different scheme` e `Optimize scheme`. Como diz essa nota, mudar os tipos ali modifica o esquema, então a mudança chega a todos os espaços que o usam, não só a este.
+
+Há dois jeitos de disponibilizar o novo tipo.
+
+**Coloque-o no esquema que o espaço já usa**, quando todos os espaços desse esquema devem oferecer o tipo. Em `Settings`, depois `Work items`, depois `Work type schemes`, abra as ações do esquema (no site verificado: `Edit`, `Associate`, `Copy` e `Optimize`) e selecione `Edit`. A página da Atlassian sobre [editar um esquema de tipos](https://support.atlassian.com/jira-cloud-administration/docs/add-edit-and-delete-an-issue-type-scheme/) manda arrastar o tipo da lista de tipos disponíveis para a lista de tipos do esquema atual e depois selecionar `Save`. No site verificado, a página que se abriu (`Modify Issue Type Scheme`) ainda usava o termo antigo, issue type, nos nomes dessas duas listas: `Available Issue Types` e `Issue Types for Current Scheme`.
+
+**Dê ao espaço um esquema próprio**, quando ele divide o esquema com espaços que não devem receber o novo tipo. Selecione `Copy` no esquema (a mesma página diz que dá para criar um esquema novo copiando um existente e mudando o nome, a descrição e os tipos selecionados), coloque o novo tipo na cópia e deixe nela todos os tipos do original, porque os itens de trabalho que já existem no espaço os usam; depois selecione `Associate` na cópia e escolha o espaço. A página da Atlassian sobre [associar tipos a espaços](https://support.atlassian.com/jira-cloud-administration/docs/associate-issue-types-with-projects/) dá os passos: selecionar `Associate` no esquema que você quer associar a um espaço, encontrar os espaços e selecionar `Associate`. A mesma página dá um caminho a partir do próprio espaço: na página `Types` do espaço, citada acima, selecione `Actions`, depois `Use a different scheme`, escolha a opção de selecionar um esquema existente, escolha a cópia e selecione `OK`.
+
+Tirar um tipo de um esquema depois é um passo maior do que colocar: a página de edição diz que o Jira pede o assistente de migração de tipos sempre que você remove um tipo existente, para mover os itens de trabalho desse tipo para outro.
+
+## Dê a ele fluxo de trabalho, telas e campos
+
+Depois que o novo tipo entra no esquema do espaço, abra de novo a página `Types` do espaço: no site verificado, ela listava cada tipo com o fluxo de trabalho, o esquema de campos e o esquema de telas que ele usa, e assim você vê o que o novo tipo recebeu. Quando ele precisa de algo diferente:
+
+- **Fluxo de trabalho.** Um [esquema de fluxos de trabalho](https://support.atlassian.com/jira-cloud-administration/docs/configure-workflow-schemes/) liga os tipos aos fluxos. Para dar ao novo tipo um fluxo próprio, depois que esse fluxo existir, confira o esquema de fluxos do espaço antes de editá-lo. A página avisa que mudar um esquema de fluxos compartilhado afeta todos os espaços que o usam, e que os esquemas de fluxos padrão não podem ser configurados: para mudá-los, dá para criar uma cópia ou associar os espaços a outro esquema. Por isso, quando o esquema do espaço for padrão, ou compartilhado com espaços que não devem receber a mudança, copie-o e passe o espaço para a cópia primeiro, como mostra nosso guia sobre [tornar um campo obrigatório](/pt-BR/blog/jira-make-field-required/). Depois edite o esquema do espaço, que é a cópia se você fez uma (a página da Atlassian dá o caminho: `Settings`, depois `Work items`, depois `Workflow schemes` e `Edit` nesse esquema), selecione `Add Workflow`, depois `Add Existing`, e selecione o fluxo e o novo tipo. Editar um esquema ativo cria um rascunho, que só vale depois de publicado.
+- **Telas.** Um [esquema de telas por tipo](https://support.atlassian.com/jira-cloud-administration/docs/manage-issue-type-screens/) (`work type screen scheme`) escolhe as telas de cada tipo, e, quando não há uma entrada específica para um tipo, vale o esquema de telas da entrada `Default`. Adicione uma entrada para o novo tipo só se ele precisar de telas diferentes, depois que existir um esquema de telas com essas telas. Antes de mudar o esquema de telas por tipo do espaço, confira se outros espaços o usam; quando eles não devem receber a mudança, copie-o (`Copy` na página `Work type screen schemes`) e passe o espaço para a cópia (a página da Atlassian dá o caminho: `Settings`, depois `Spaces`, o nome do espaço, `Screens`, depois `Actions` e `Use a different scheme`, escolha a cópia e selecione `Associate`). Depois, em `Settings`, depois `Work items` e `Work type screen schemes`, selecione `Configure` no esquema do espaço (a cópia, se você fez uma), depois `Associate a work type with a Screen Scheme`, escolha o novo tipo e o esquema de telas, e selecione `Add`.
+- **Campos.** Nos sites que mostram `Field schemes`, a página da Atlassian sobre [esquemas de campos](https://support.atlassian.com/jira-cloud-administration/docs/what-are-field-schemes/) diz que um esquema de campos pode aplicar as mesmas regras de campos a vários espaços de uma vez, então, antes de mudar o esquema de campos do espaço (a página `Types` dá o nome dele), confira quais espaços o usam. Quando outros espaços o usam e não devem receber a mudança, dê primeiro ao espaço um esquema de campos próprio, como mostram nossos guias sobre [adicionar um campo personalizado](/pt-BR/blog/jira-add-custom-field/) e [tornar um campo obrigatório](/pt-BR/blog/jira-make-field-required/). Depois, como explica a página da Atlassian sobre [o comportamento dos campos por tipo](https://support.atlassian.com/jira-cloud-administration/docs/change-the-way-fields-behave-for-different-work-types/), um admin do Jira escolhe, dentro do esquema de campos do espaço (o novo, se você criou um), campo a campo, em quais tipos ele aparece e em quais é obrigatório (`More actions` no campo, depois `Change field behavior by work type`). Os mesmos guias mostram esses passos e o que muda nos sites que ainda não mostram `Field schemes`.
+
+## Espaços gerenciados pela equipe
+
+Num espaço gerenciado pela equipe, um admin do espaço adiciona os tipos nas configurações do espaço. A página da Atlassian sobre [tipos em espaços gerenciados pela equipe](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/) indica a função `Administrator` e a permissão `Administer spaces`, e estes passos:
+
+1. Ao lado do nome do espaço, na barra lateral, selecione `More actions` (•••), depois `Space settings` e então `Work types`.
+2. Selecione `Add work type`. No site verificado, o menu oferecia tipos sugeridos (`Bug` e `Story` ali) e `Create work type`.
+3. Para criar o seu, selecione `Create work type`, dê nome, descrição e ícone, e selecione `Create`.
+
+Da mesma página: dá para adicionar até 30 tipos; por enquanto, só dá para criar tipos personalizados de nível padrão, não de nível pai nem de subtarefa; e o Jira usa os tipos sugeridos Epic e Subtask para alimentar recursos como roadmaps e as raias (swimlanes) do quadro, então a página pede para não criar tipos próprios chamados Epic ou Subtask. Cada tipo num espaço gerenciado pela equipe tem seus próprios campos (com uma caixa `Required`), configurados na página desse tipo nas configurações do espaço; a mesma página tem `Edit workflow`, e a página da Atlassian diz que, ao salvar um fluxo alterado, você escolhe a quais tipos ele se aplica.
+
+## Aposentar um tipo
+
+Se um tipo se mostrar errado, mova os itens de trabalho dele antes de excluí-lo. A página sobre adicionar um tipo recomenda, antes de excluir um tipo, buscar todos os itens de trabalho desse tipo e editá-los em massa para escolher outro tipo existente. Encontre-os na JQL pelo nome do tipo, como em `type = Bug`, e confira os espaços nos resultados antes de mudar qualquer coisa, porque outros espaços podem ter um tipo com o mesmo nome. Depois siga nosso guia de [edição em massa no Jira](/pt-BR/blog/jira-bulk-edit/), que mostra como mudar o tipo de muitos itens de trabalho de uma vez.
+
+## Resumo
+
+Issue type e work type são a mesma coisa. Num espaço gerenciado pela empresa, um admin do Jira cria o tipo em `Settings`, depois `Work items`, depois `Work types` (o Jira também coloca todo tipo novo em `Default Issue Type Scheme`, então os espaços desse esquema o oferecem de qualquer forma), e depois coloca o tipo no esquema de cada espaço que precisa dele: edite esse esquema quando todos os espaços dele devem receber o tipo, ou copie-o, mantendo os tipos dele, e associe a cópia ao espaço. É na página `Types` do espaço que se vê o que o novo tipo recebeu: no site verificado, ela listava cada tipo com o fluxo de trabalho, o esquema de campos e o esquema de telas, e assim dá para ver se o novo tipo precisa de um fluxo de trabalho, de telas ou de campos configurados só para ele. Num espaço gerenciado pela equipe, um admin do espaço adiciona o tipo em `Space settings`, depois `Work types` (até 30 tipos; por enquanto, tipos personalizados só no nível padrão). Antes de excluir um tipo, mova os itens de trabalho dele para outro.
