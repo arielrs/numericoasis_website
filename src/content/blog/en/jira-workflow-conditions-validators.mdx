@@ -1,0 +1,151 @@
+---
+lang: en
+translationKey: jira-workflow-conditions-validators
+title: "Jira workflow conditions vs validators vs post functions, with examples"
+metaTitle: "Jira workflow conditions vs validators, explained"
+description: "Jira workflow conditions vs validators vs post functions: what Restrict transition, Validate details and Perform actions each do, the order they run in on a transition, the old names and the new ones, three examples on a company-managed space, shared workflows and team-managed spaces."
+metaDescription: "Jira workflow conditions vs validators: a condition hides a transition, a validator checks details before the move, a post function runs after it. Examples."
+pubDate: 2026-12-27
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-workflow-conditions-validators.jpg
+heroImageAlt: 'Flat illustration: a cream background with a light grey tiled path running diagonally down from the left edge to the lower right, a deep navy arch standing over the path on the left, a teal bowl dotted with small holes on three short navy legs in the middle, a gold post holding a round soft orange lamp on the right, one small teal ball and one small orange ball on the path between them, and a teal wave with a peach edge along the bottom.'
+draft: false
+---
+*A condition, a validator and a post function can sit on the same Jira transition. They differ in when they run, and in what the person moving the work item sees when a condition or a validator says no.*
+
+In a Jira workflow, conditions vs validators comes down to timing: a condition decides whether a transition is offered at all, a validator checks the work item's details when someone uses the transition, and a post function runs after the work item has moved. Jira Cloud's workflow editor now calls them Restrict transition, Validate details and Perform actions, with a fourth category, Request input, for the screen shown along the way; [Atlassian's page on the workflow editor](https://support.atlassian.com/jira-cloud-administration/docs/what-is-the-new-workflow-editor/) maps the old names to the new ones. This guide explains each category, the order they run in, three examples on a company-managed space (formerly called a project), and what to check when a workflow is shared or the space is team-managed.
+
+## Conditions vs validators vs post functions
+
+On a Jira Cloud site checked in December 2026, the workflow editor's Add rule dialog described each category in its own words:
+
+- **Restrict transition (conditions):** "Hide the transition when certain conditions aren't met. Your team won't be able to use the transition or see it in the work item's status dropdown."
+- **Validate details (validators):** "Make sure details are correct before moving work items. Your team can still use the transition, but the transition won't complete unless these rules are met."
+- **Perform actions (post functions):** "Automatically perform an action when moving work items." [Atlassian's page on workflow rules](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) adds: "These actions run automatically as soon as the transition is completed."
+- **Request input (transition screens):** the Show a screen rule, which the same page suggests "to ask users to select a resolution or add a comment when they transition a work item to Done."
+
+![Jira Cloud workflow editor, Add rule dialog with Restrict transition selected among the rule types Restrict transition, Request input, Validate details and Perform actions, listing Block transition until approval, Restrict based on the status of subtasks, Restrict from all users, Restrict to when a field is a specific value, Restrict to when a work item has been through a specific status and Restrict users who have previously updated a work item's status](../../../assets/blog/screens/jira-workflow-add-rule-restrict.webp)
+
+## The order on one transition
+
+When someone moves a work item, the rules on that transition come into play in this order:
+
+1. **Conditions decide whether the transition is offered.** When one isn't met, the transition isn't there to pick. Atlassian's page on [advanced workflows](https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/) puts it as "If a condition fails, the user will not see the transition button".
+2. **A Show a screen rule opens its screen,** where the person fills in the fields it shows.
+3. **Validators check the details.** [Atlassian's page on workflow rules](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) says this "can include inputs gathered from a screen shown upon transition", and: "If the validator fails, the work item won't progress to the destination status, and any actions set up for after the transition will also not be performed."
+4. **The work item moves, and the Perform actions rules run.**
+
+That order is the practical difference. The same [advanced workflows page](https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/) says conditions cannot validate input gathered from the user on the transition's screen, and that you need a validator for that.
+
+## Which one should you use?
+
+- **A condition (Restrict transition)** when some people, or work items in some state, should not get the transition at all. On the site checked, the list offered Block transition until approval, Restrict based on the status of subtasks, Restrict from all users, Restrict to when a field is a specific value, Restrict to when a work item has been through a specific status, Restrict users who have previously updated a work item's status, and Restrict who can move a work item.
+- **A validator (Validate details)** when the transition should stay visible but complete only when the details are right, such as a field filled on the transition screen. The list offered Validate a field, Validate that a work item has been through a specific status, Validate that parent work items are in a specific status, Validate that people have a specific permission, and two form rules (Require a work item to have a form attached, Require form submission on a work item). Validate a field has an Error message box, so people learn what to fix; its form says a default error message is shown if you leave it empty.
+- **A post function (Perform actions)** when something should change by itself after the move. The list offered Assign a work item, Copy the value of one field to another, Set a work item's security level, Trigger a webhook, Trigger agent action, and Update a work item field.
+
+When the question is who may move a work item, both categories have a rule: Restrict who can move a work item hides the transition from everyone else, while Validate that people have a specific permission leaves it visible and stops the move for people without that permission.
+
+Two notes from Atlassian's pages before you choose:
+
+- **A validator can block more than you meant.** The [workflow rules page](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) warns that a Validate details rule set up incorrectly can block work items from being created or transitioned, and it points to Restrict transition rules for complex logic.
+- **Rovo can show some of a validator's settings.** Atlassian's page on [understanding workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) says Rovo's workflow skill can show the parameters of validation rules that identify a user, group, permission or custom field "to anyone using this skill", but not those of condition rules. For a validation rule whose parameters you don't want exposed, the page suggests you "replace it with conditions or delete the validation rule."
+
+## Old names and new names
+
+If you learned Jira with conditions, validators and post functions, this is where they went. The left column is from Atlassian's [workflow editor page](https://support.atlassian.com/jira-cloud-administration/docs/what-is-the-new-workflow-editor/); the right column uses the labels the editor showed on the site checked.
+
+| Old editor | Workflow editor today |
+|---|---|
+| Only Assignee Condition, Only Reporter Condition, Permission Condition, User Is In Group, User Is In Any Group, User Is In Project Role, User Is In Any Project Role, User Is In Custom field, User Is In Group Custom Field | Restrict who can move a work item |
+| Value Field, Compare Number Custom Field | Restrict to when a field is a specific value |
+| Previous Status Condition | Restrict to when a work item has been through a specific status |
+| Separation of Duties condition | Restrict users who have previously updated a work item's status |
+| Sub-Task Blocking Condition | Restrict based on the status of subtasks |
+| Block transition until approval | Block transition until approval |
+| Hide From User Condition, Always False Condition | Restrict from all users |
+| Screen field (in transition details) | Show a screen (Request input) |
+| Field Required Validator, Field has been modified Validator, Field has single value Validator, Date Compare Validator, Date Window Validator, Regular Expression Check | Validate a field |
+| Forms: Forms attached | Require a work item to have a form attached |
+| Forms: Forms submitted | Require form submission on a work item |
+| Previous State Validator | Validate that a work item has been through a specific status |
+| Parent Status Validator | Validate that parent work items are in a specific status |
+| Permission Validator, and User Permission Validator (sunsetted) | Validate that people have a specific permission |
+| Update Issue Field, Update Issue Custom Field, Clear Field Value | Update a work item field |
+| Assign to Current User, Assign to Lead Developer, Assign to Reporter, Update Issue Field (for assignee field) | Assign a work item |
+| Copy Value From Other Field | Copy the value of one field to another |
+| Set issue security level based on user's project role | Set a work item's security level |
+| Trigger a Webhook | Trigger a webhook |
+
+On the site checked, Validate a field's Validate that field list offered Has a single value, Isn't empty, Compares to another date, Has been modified and Matches regular expression. Atlassian's [advanced workflows page](https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/) still describes the older editor, with Conditions, Validators and Post functions in a properties panel.
+
+## Example 1: only the QA team can move work to Done (a condition)
+
+Atlassian's page on [restricting workflows based on user groups](https://support.atlassian.com/jira-cloud-administration/docs/restrict-workflows-based-on-user-groups/) uses this case. It is written for company-managed spaces and says you need the App admin role and the Administer spaces permission. With the labels the site showed:
+
+1. Find the workflow for the work types that need the rule: in Space settings, then Workflows, Jira shows the space's workflow scheme and which workflow each work type uses. If they use more than one, repeat the example you are following for each workflow. Then select Settings, then Work items, then Workflows; find the workflow, select More actions (•••), then Edit (a built-in workflow can't be edited: read Shared workflows, below, first).
+2. Before you change anything, look at the toolbar: on the site checked, it said how many spaces use the workflow (Used in 1 space). If other spaces share it and should not get the rule, read Shared workflows, below, first.
+3. Select a transition to Done (its arrow or label) to open its details. A rule belongs to one transition, so if more than one transition leads to Done, repeat steps 3 to 5 on each before step 6.
+4. Under Restrict transition, select Add restrict transition rule (Atlassian's page says Add next to Rules). Choose Restrict who can move a work item, then Select.
+5. Check that Transition names the transition you selected. Under Restrict to, choose Groups, pick the group, and select Add. If the workflow serves several spaces, each with its own QA people, choose Roles instead: a space role is filled space by space, as the [guide to space roles in Jira](/blog/jira-project-roles/) explains. (The other options were Users, Permissions, Users in custom field and Groups in custom field.) Before step 6, make sure the group, or that role in every space that uses the workflow, includes everyone who must move work to Done: everyone else loses the transition.
+6. Select Update workflow. In Atlassian's words, doing so "will update all spaces that use this workflow."
+
+## Example 2: a field must be filled before Done (a validator)
+
+Validate a field checks the field as the work item moves. If the transition shows no screen with the field, people have to fill it on the work item before they move it, and Atlassian's article on [requiring a field edit](https://support.atlassian.com/jira/kb/require-field-edit-when-transitioning-the-status-of-a-jira-work-item/) warns that "users may not be prompted to edit the field". So this example adds a screen as well as the rule.
+
+1. Open the workflow and check how many spaces use it, as in Example 1, steps 1 and 2. Then select a transition to Done and look under Request input. If no screen is listed, select Add request input rule, choose Show a screen, then Select; under Select a screen, pick a screen that has the field, and select Add ([Atlassian's page on mapping a screen to a transition](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/) notes that the screen must already be set up with the fields you want to display).
+2. If a screen is already listed, such as one that asks for the Resolution, keep it: the rule shows the one screen picked under Select a screen, so swapping in another would drop the fields the current one asks for. Before you add your field to it, check where else it is used: screens are set up outside the editor, so open a new browser tab and, there, go to Settings, then Work items, then Screens; each screen lists the screen schemes and workflows that use it, and the field will show in all of them. If that is fine, add the field to the screen; if not, the guide to [making a field required in Jira](/blog/jira-make-field-required/) shows how to give the transition a new screen with the current screen's fields as well as yours.
+3. Under Validate details, select Add validate details rule, choose Validate a field, then Select. Under Validate that field, choose Isn't empty; under For field(s), pick the field; write an Error message that says what to fill in. Select Add.
+4. A rule belongs to one transition: if more than one transition leads to Done, select each of the others and repeat on it the Request input part of step 1 (adding a screen if none is listed), then steps 2 and 3. Then select Update workflow.
+
+The [make a field required guide](/blog/jira-make-field-required/) gives this route step by step, including how to give the work types that need the check a workflow of their own.
+
+## Example 3: set the resolution at Done and clear it on reopen (post functions)
+
+Atlassian's page on [configuring resolutions in a workflow](https://support.atlassian.com/jira-cloud-administration/docs/configure-resolutions-in-a-jira-workflow/) gives steps 1, 3 and 5 below; step 2 and the clicks in step 4 come from the site checked, and the rule in step 4 from the workflow rules page:
+
+1. Open the workflow and check how many spaces use it, as in Example 1, steps 1 and 2. Then select a transition connecting to a Done status; if more than one does, do steps 2 and 3 on each.
+2. Read its Perform actions first. If an Update a work item field rule already sets Resolution, skip step 3 for that transition: a second rule on the same field is not needed. On the site checked, the Done transition of a Software Simplified Workflow already had one that set Resolution to Done.
+3. Otherwise, select Add perform actions rule, choose Update a work item field (Atlassian's page calls it Update an issue field), then Select. Under Update this field, choose Resolution, pick the resolution, and select Add.
+4. For the way back, the [workflow rules page](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) says that "if you need to clear the Resolution field when reopening a work item, add the Update a work item field perform action to the transition so it's sequenced accurately." Select each transition that takes work out of Done (on the site checked, the transitions to To Do and to In Progress, both from Any Status), select Add perform actions rule, choose Update a work item field, then Select. Under Update this field, choose Resolution, turn on Clear this field (a toggle under the resolution), and select Add.
+5. Select Update workflow.
+
+The guide to [the Jira Resolution field](/blog/jira-resolution-field/) covers both directions and how to fix work items already in Done.
+
+## Shared workflows: check before Update workflow
+
+A rule lands on every space that uses the workflow. Atlassian's page on [mapping a screen to a transition](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/) says Update workflow "will update all spaces that use this workflow", and the page on [understanding workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) adds: "You can't edit the built-in workflows, but you can copy them and use them as a base to create your own."
+
+To keep a rule to one space, or to some work types:
+
+1. Copy the workflow: under Settings, then Work items, then Workflows, select More actions (•••), then Copy, as the troubleshooting part of the [screen mapping page](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/) shows. Add the rule to the copy, as in the example you are following, and select Update workflow there: no space uses the copy yet.
+2. Check the space's workflow scheme before you map anything: Space settings, then Workflows, shows which scheme the space uses. If it is a default scheme, or another space uses it, or you can't tell, give the space a scheme of its own first. Atlassian's page on [workflow schemes](https://support.atlassian.com/jira-cloud-administration/docs/configure-workflow-schemes/) says "Default workflow schemes cannot be configured" and that "changing a shared workflow scheme will affect all spaces using that scheme"; under Settings, then Work items, then Workflow schemes, Copy on a scheme creates an inactive copy whose name starts with "Copy of".
+3. Under Workflow schemes, select Edit on the space's own scheme (or on the copy you just made), then Add workflow, then Add existing. Pick the copied workflow and the work types that should get the rule, then publish the change if the scheme is in use.
+4. If you copied the scheme, switch the space to it: Space settings, then Workflows, then Switch Scheme, pick the scheme, then Associate. Atlassian's page on [enabling a workflow](https://support.atlassian.com/jira-cloud-administration/docs/manage-issue-workflows/) warns that "you may need to assign statuses to a select number of work items after you switch workflow schemes".
+
+The [make a field required guide](/blog/jira-make-field-required/) walks through the same steps for a validator, and the guide to [simplifying Jira workflows](/blog/simplifying-jira-workflows/) covers sharing one workflow on purpose.
+
+## Team-managed spaces
+
+In a team-managed space, open the workflow from Space settings, then Work types: select a work type, then Edit workflow ([Atlassian's page on workflow rules](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/)). The page on [understanding workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) lists site admins and space admins as the people who can edit it.
+
+On the site checked in December 2026, a team-managed transition showed Restrict transition, Validate details and Perform actions, but no Request input category, so there was no transition screen to add: for a Validate a field rule there, write an error message that tells people to fill the field on the work item before they move it. Its Restrict transition list did not offer Block transition until approval or Restrict from all users, and its Perform actions list did not offer Set a work item's security level or Trigger a webhook. Atlassian's [list of team-managed workflow rules](https://support.atlassian.com/jira-software-cloud/docs/available-workflow-rules-in-team-managed-projects/) explains several of these rules with examples, and notes two things about Update a work item field there: on a text field, "It won't replace any existing text in the field", and on a date field, "You can't specify a static time or date."
+
+If you are still choosing a space type, the guide to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) compares them.
+
+## Which rule for which need?
+
+| You want to | Category | Rule |
+|---|---|---|
+| Let only a group or role use a transition into a status | Restrict transition | Restrict who can move a work item |
+| Offer a transition only when a field has a specific value | Restrict transition | Restrict to when a field is a specific value |
+| Move a parent only when its subtasks have a status | Restrict transition | Restrict based on the status of subtasks |
+| Require a field when someone moves work | Request input, then Validate details | Show a screen, then Validate a field (Isn't empty) |
+| Stop the move for people without a permission | Validate details | Validate that people have a specific permission |
+| Set or clear the Resolution | Perform actions | Update a work item field |
+| Assign work as it moves | Perform actions | Assign a work item |
+
+## The short version
+
+Conditions vs validators in a Jira workflow: a condition (Restrict transition) hides a transition from the people or work items it doesn't apply to; a validator (Validate details) lets people use the transition but stops the move until the details are right, such as a field on the transition screen; a post function (Perform actions) changes the work item after it has moved, such as setting the resolution. Before you add a rule, check the toolbar for how many spaces use the workflow. If the rule should reach them all and the workflow is not a built-in one, add it from the transition's Rules, on every transition it should cover, and select Update workflow. If not, do the same on a copy of the workflow, select Update workflow there, and then, for each space that should get the rule, map the copy in that space's own scheme.

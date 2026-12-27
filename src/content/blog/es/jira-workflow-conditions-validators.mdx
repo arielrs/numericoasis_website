@@ -1,0 +1,151 @@
+---
+lang: es
+translationKey: jira-workflow-conditions-validators
+title: "Condiciones y validadores en el flujo de trabajo de Jira, y las postfunciones, con ejemplos"
+metaTitle: "Condiciones y validadores en el flujo de Jira"
+description: "Condiciones y validadores en el flujo de trabajo de Jira, y las postfunciones: qué hacen Restrict transition, Validate details y Perform actions, en qué orden se ejecutan en una transición, los nombres antiguos y los nuevos, tres ejemplos en un espacio gestionado por la empresa, workflows compartidos y espacios gestionados por el equipo."
+metaDescription: "Condiciones y validadores en el flujo de trabajo de Jira: la condición oculta la transición, el validador comprueba antes y la postfunción actúa después."
+pubDate: 2026-12-27
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-workflow-conditions-validators.jpg
+heroImageAlt: 'Ilustración plana: fondo crema con un camino de baldosas gris claro que baja en diagonal desde el borde izquierdo hasta la esquina inferior derecha, un arco azul marino sobre el camino a la izquierda, un cuenco verde azulado salpicado de agujeritos sobre tres patas cortas azul marino en el centro, un poste dorado con una lámpara redonda naranja suave a la derecha, una bolita verde azulada y una bolita naranja en el camino entre ellos, y una ola verde azulada con el borde color melocotón en la base.'
+draft: false
+---
+*Una condición, un validador y una postfunción pueden estar en la misma transición de Jira. Se diferencian en cuándo se ejecutan y en lo que ve la persona que mueve el elemento de trabajo cuando una condición o un validador dice que no.*
+
+Entre condiciones y validadores en el flujo de trabajo de Jira, la diferencia es el momento: la condición decide si la transición aparece, el validador comprueba los datos del elemento de trabajo cuando alguien usa la transición, y la postfunción (post function) se ejecuta cuando el elemento ya ha cambiado de estado. El editor de workflow de Jira Cloud llama ahora a estas categorías `Restrict transition`, `Validate details` y `Perform actions`, con una cuarta categoría, `Request input`, para la pantalla que aparece por el camino; la [página de Atlassian sobre el editor de workflow](https://support.atlassian.com/jira-cloud-administration/docs/what-is-the-new-workflow-editor/) relaciona los nombres antiguos con los nuevos. Los nombres de menú y de botón aquí van en inglés, como en la interfaz de Jira en inglés. Esta guía explica cada categoría, el orden en que se ejecutan, tres ejemplos en un espacio gestionado por la empresa (antes llamado proyecto) y qué comprobar cuando el workflow está compartido o el espacio lo gestiona el equipo.
+
+## Condiciones, validadores y postfunciones: la diferencia
+
+En un sitio de Jira Cloud revisado en diciembre de 2026, el cuadro `Add rule` del editor de workflow describía cada categoría así:
+
+- **`Restrict transition` (condiciones):** oculta la transición cuando no se cumplen ciertas condiciones; el equipo no puede usar la transición ni verla en la lista de estados del elemento de trabajo.
+- **`Validate details` (validadores):** se asegura de que los datos son correctos antes de mover elementos de trabajo; el equipo puede seguir usando la transición, pero esta no se completa hasta que se cumplen esas reglas.
+- **`Perform actions` (postfunciones):** realiza una acción automáticamente al mover elementos de trabajo. La [página de Atlassian sobre reglas de workflow](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) añade que estas acciones se ejecutan automáticamente en cuanto se completa la transición.
+- **`Request input` (pantallas de transición):** la regla `Show a screen`, que la misma página sugiere para pedir a las personas que elijan una resolución o añadan un comentario al mover un elemento de trabajo a `Done`.
+
+![Editor de workflow de Jira Cloud, cuadro Add rule con Restrict transition seleccionado entre los tipos de regla Restrict transition, Request input, Validate details y Perform actions, con reglas de restricción como Block transition until approval, Restrict based on the status of subtasks, Restrict from all users y Restrict to when a field is a specific value](../../../assets/blog/screens/jira-workflow-add-rule-restrict.webp)
+
+## El orden en una transición
+
+Cuando alguien mueve un elemento de trabajo, las reglas de esa transición entran en juego en este orden:
+
+1. **Las condiciones deciden si la transición aparece.** Cuando una no se cumple, la transición no está ahí para elegirla. La página de Atlassian sobre [workflows avanzados](https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/) dice que, si una condición falla, la persona no ve el botón de la transición.
+2. **Una regla `Show a screen` abre su pantalla,** donde la persona rellena los campos que muestra.
+3. **Los validadores comprueban los datos.** La [página de Atlassian sobre reglas de workflow](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) dice que esto puede incluir lo que se ha rellenado en una pantalla mostrada en la transición, y que, si el validador falla, el elemento de trabajo no avanza al estado de destino y las acciones previstas para después de la transición tampoco se ejecutan.
+4. **El elemento de trabajo cambia de estado y se ejecutan las reglas `Perform actions`.**
+
+Ese orden es la diferencia en la práctica. La misma [página sobre workflows avanzados](https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/) dice que las condiciones no pueden validar lo que la persona rellena en la pantalla de la transición, y que para eso hace falta un validador.
+
+## ¿Cuál usar?
+
+- **Una condición (`Restrict transition`)** cuando algunas personas, o elementos de trabajo en cierta situación, no deben tener la transición en absoluto. En el sitio revisado, la lista ofrecía `Block transition until approval`, `Restrict based on the status of subtasks`, `Restrict from all users`, `Restrict to when a field is a specific value`, `Restrict to when a work item has been through a specific status`, `Restrict users who have previously updated a work item's status` y `Restrict who can move a work item`.
+- **Un validador (`Validate details`)** cuando la transición debe seguir visible, pero completarse solo con los datos correctos, como un campo rellenado en la pantalla de la transición. La lista ofrecía `Validate a field`, `Validate that a work item has been through a specific status`, `Validate that parent work items are in a specific status`, `Validate that people have a specific permission` y dos reglas de formulario (`Require a work item to have a form attached`, `Require form submission on a work item`). `Validate a field` tiene un cuadro `Error message`, para que las personas sepan qué corregir; el formulario indica que se muestra un mensaje de error predeterminado si lo dejas vacío.
+- **Una postfunción (`Perform actions`)** cuando algo debe cambiar solo después de la transición. La lista ofrecía `Assign a work item`, `Copy the value of one field to another`, `Set a work item's security level`, `Trigger a webhook`, `Trigger agent action` y `Update a work item field`.
+
+Cuando la pregunta es quién puede mover un elemento de trabajo, las dos categorías tienen una regla: `Restrict who can move a work item` oculta la transición a todos los demás, mientras que `Validate that people have a specific permission` la deja visible e impide el cambio a quien no tiene ese permiso.
+
+Dos observaciones de las páginas de Atlassian antes de elegir:
+
+- **Un validador puede bloquear más de lo que querías.** La [página sobre reglas de workflow](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) avisa de que una regla `Validate details` mal configurada puede impedir que se creen o se muevan elementos de trabajo, y recomienda las reglas `Restrict transition` para la lógica compleja.
+- **Rovo puede mostrar parte de la configuración de un validador.** La página de Atlassian sobre [entender los workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) dice que la habilidad de workflow de Rovo puede mostrar, a cualquiera que la use, los parámetros de las reglas de validación que identifican un usuario, un grupo, un permiso o un campo personalizado, pero no los de las reglas de condición. Para una regla de validación cuyos parámetros no quieres exponer, la página sugiere sustituirla por condiciones o eliminarla.
+
+## Nombres antiguos y nombres nuevos
+
+Si aprendiste Jira con condiciones, validadores y postfunciones, aquí es donde han ido a parar. La columna de la izquierda viene de la [página de Atlassian sobre el editor de workflow](https://support.atlassian.com/jira-cloud-administration/docs/what-is-the-new-workflow-editor/); la de la derecha usa las etiquetas que mostraba el editor en el sitio revisado.
+
+| Editor antiguo | Editor de workflow hoy |
+|---|---|
+| `Only Assignee Condition`, `Only Reporter Condition`, `Permission Condition`, `User Is In Group`, `User Is In Any Group`, `User Is In Project Role`, `User Is In Any Project Role`, `User Is In Custom field`, `User Is In Group Custom Field` | `Restrict who can move a work item` |
+| `Value Field`, `Compare Number Custom Field` | `Restrict to when a field is a specific value` |
+| `Previous Status Condition` | `Restrict to when a work item has been through a specific status` |
+| `Separation of Duties condition` | `Restrict users who have previously updated a work item's status` |
+| `Sub-Task Blocking Condition` | `Restrict based on the status of subtasks` |
+| `Block transition until approval` | `Block transition until approval` |
+| `Hide From User Condition`, `Always False Condition` | `Restrict from all users` |
+| `Screen field (in transition details)` | `Show a screen` (`Request input`) |
+| `Field Required Validator`, `Field has been modified Validator`, `Field has single value Validator`, `Date Compare Validator`, `Date Window Validator`, `Regular Expression Check` | `Validate a field` |
+| `Forms: Forms attached` | `Require a work item to have a form attached` |
+| `Forms: Forms submitted` | `Require form submission on a work item` |
+| `Previous State Validator` | `Validate that a work item has been through a specific status` |
+| `Parent Status Validator` | `Validate that parent work items are in a specific status` |
+| `Permission Validator` y `User Permission Validator` (retirado) | `Validate that people have a specific permission` |
+| `Update Issue Field`, `Update Issue Custom Field`, `Clear Field Value` | `Update a work item field` |
+| `Assign to Current User`, `Assign to Lead Developer`, `Assign to Reporter`, `Update Issue Field (for assignee field)` | `Assign a work item` |
+| `Copy Value From Other Field` | `Copy the value of one field to another` |
+| `Set issue security level based on user's project role` | `Set a work item's security level` |
+| `Trigger a Webhook` | `Trigger a webhook` |
+
+En el sitio revisado, la lista `Validate that field` de `Validate a field` ofrecía `Has a single value`, `Isn't empty`, `Compares to another date`, `Has been modified` y `Matches regular expression`. La [página de Atlassian sobre workflows avanzados](https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/) todavía describe el editor antiguo, con `Conditions`, `Validators` y `Post functions` en un panel de propiedades.
+
+## Ejemplo 1: solo el equipo de QA mueve el trabajo a Done (una condición)
+
+La página de Atlassian sobre [restringir workflows según grupos de usuarios](https://support.atlassian.com/jira-cloud-administration/docs/restrict-workflows-based-on-user-groups/) usa este caso. Está escrita para espacios gestionados por la empresa y dice que necesitas el rol `App admin` y el permiso `Administer spaces`. Con las etiquetas que mostraba el sitio:
+
+1. Averigua el workflow de los tipos de trabajo que necesitan la regla: en `Space settings`, luego `Workflows`, Jira muestra el esquema de workflow del espacio y qué workflow usa cada tipo de trabajo. Si usan más de uno, repite el ejemplo que estás siguiendo con cada workflow. Después selecciona `Settings`, luego `Work items`, luego `Workflows`; busca el workflow, selecciona `More actions` (•••) y luego `Edit` (un workflow integrado no se puede editar: lee antes Workflows compartidos, más abajo).
+2. Antes de cambiar nada, mira la barra de herramientas: en el sitio revisado, decía cuántos espacios usan el workflow (`Used in 1 space`). Si otros espacios lo comparten y no deben recibir la regla, lee antes Workflows compartidos, más abajo.
+3. Selecciona una transición a `Done` (su flecha o su etiqueta) para abrir sus detalles. Una regla pertenece a una sola transición: si más de una transición lleva a `Done`, repite los pasos 3 a 5 en cada una antes del paso 6.
+4. En `Restrict transition`, selecciona `Add restrict transition rule` (la página de Atlassian dice `Add` junto a `Rules`). Elige `Restrict who can move a work item` y luego `Select`.
+5. Comprueba que `Transition` indica la transición que has elegido. En `Restrict to`, elige `Groups`, elige el grupo y selecciona `Add`. Si el workflow sirve a varios espacios, cada uno con su propia gente de QA, elige `Roles` en su lugar: un rol de espacio se rellena espacio por espacio, como explica la [guía sobre los roles de espacio de Jira](/es/blog/jira-project-roles/). (Las otras opciones eran `Users`, `Permissions`, `Users in custom field` y `Groups in custom field`.) Antes del paso 6, comprueba que el grupo, o ese rol en cada espacio que usa el workflow, incluye a todas las personas que deben mover el trabajo a `Done`: las demás pierden la transición.
+6. Selecciona `Update workflow`. Según Atlassian, esto actualiza todos los espacios que usan ese workflow.
+
+## Ejemplo 2: un campo debe estar rellenado antes de Done (un validador)
+
+`Validate a field` comprueba el campo cuando el elemento de trabajo cambia de estado. Si la transición no muestra una pantalla con el campo, las personas tienen que rellenarlo en el elemento de trabajo antes de moverlo, y el artículo de Atlassian sobre [exigir la edición de un campo](https://support.atlassian.com/jira/kb/require-field-edit-when-transitioning-the-status-of-a-jira-work-item/) avisa de que puede que no se pida a las personas que editen el campo. Por eso este ejemplo añade una pantalla además de la regla.
+
+1. Abre el workflow y comprueba cuántos espacios lo usan, como en los pasos 1 y 2 del Ejemplo 1. Después selecciona una transición a `Done` y mira en `Request input`. Si no aparece ninguna pantalla, selecciona `Add request input rule`, elige `Show a screen` y luego `Select`; en `Select a screen`, elige una pantalla que tenga el campo y selecciona `Add` (la [página de Atlassian sobre asociar una pantalla a una transición](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/) señala que la pantalla con los campos que quieres mostrar ya tiene que existir).
+2. Si ya aparece una pantalla, como una que pide la resolución (`Resolution`), mantenla: la regla muestra la única pantalla elegida en `Select a screen`, así que cambiarla por otra quitaría los campos que pide la actual. Antes de añadirle tu campo, comprueba en qué otros lugares se usa: las pantallas se configuran fuera del editor, así que abre una pestaña nueva del navegador y, en ella, ve a `Settings`, luego `Work items`, luego `Screens`; cada pantalla indica los esquemas de pantallas y los workflows que la usan, y el campo aparecerá en todos ellos. Si eso está bien, añade el campo a la pantalla; si no, la guía sobre [hacer obligatorio un campo en Jira](/es/blog/jira-make-field-required/) explica cómo dar a la transición una pantalla nueva con los campos de la pantalla actual y también el tuyo.
+3. En `Validate details`, selecciona `Add validate details rule`, elige `Validate a field` y luego `Select`. En `Validate that field`, elige `Isn't empty`; en `For field(s)`, elige el campo; escribe en `Error message` qué hay que rellenar. Selecciona `Add`.
+4. Una regla pertenece a una sola transición: si más de una transición lleva a `Done`, selecciona cada una de las demás y repite en ella la parte de `Request input` del paso 1 (añadiendo una pantalla si no aparece ninguna) y luego los pasos 2 y 3. Después selecciona `Update workflow`.
+
+La [guía sobre hacer obligatorio un campo](/es/blog/jira-make-field-required/) explica esta vía paso a paso, incluido cómo dar un workflow propio a los tipos de trabajo que necesitan la comprobación.
+
+## Ejemplo 3: fijar la resolución en Done y borrarla al reabrir (postfunciones)
+
+La página de Atlassian sobre [configurar resoluciones en un workflow](https://support.atlassian.com/jira-cloud-administration/docs/configure-resolutions-in-a-jira-workflow/) da los pasos 1, 3 y 5 de abajo; el paso 2 y los clics del paso 4 vienen del sitio revisado, y la regla del paso 4, de la página sobre reglas de workflow:
+
+1. Abre el workflow y comprueba cuántos espacios lo usan, como en los pasos 1 y 2 del Ejemplo 1. Después selecciona una transición que lleve a un estado `Done`; si hay más de una, haz los pasos 2 y 3 en cada una.
+2. Lee antes sus reglas `Perform actions`. Si una regla `Update a work item field` ya fija `Resolution`, sáltate el paso 3 en esa transición: no hace falta una segunda regla sobre el mismo campo. En el sitio revisado, la transición `Done` de un `Software Simplified Workflow` ya tenía una, que fijaba `Resolution` en `Done`.
+3. Si no aparece esa regla, selecciona `Add perform actions rule`, elige `Update a work item field` (la página de Atlassian la llama `Update an issue field`) y luego `Select`. En `Update this field`, elige `Resolution`, elige la resolución y selecciona `Add`.
+4. Para el camino de vuelta, la [página sobre reglas de workflow](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/) dice que, si necesitas borrar el campo `Resolution` al reabrir un elemento de trabajo, debes añadir la acción `Update a work item field` a la transición de reapertura, para que se ejecute en el orden correcto. Selecciona cada transición que saca el trabajo de `Done` (en el sitio revisado, las transiciones a `To Do` y a `In Progress`, ambas desde `Any Status`), selecciona `Add perform actions rule`, elige `Update a work item field` y luego `Select`. En `Update this field`, elige `Resolution`, activa `Clear this field` (un interruptor debajo de la resolución) y selecciona `Add`.
+5. Selecciona `Update workflow`.
+
+La guía sobre [el campo Resolution de Jira](/es/blog/jira-resolution-field/) cubre los dos sentidos y cómo corregir los elementos de trabajo que ya están en `Done`.
+
+## Workflows compartidos: comprueba antes de Update workflow
+
+Una regla se aplica en todos los espacios que usan el workflow. La página de Atlassian sobre [asociar una pantalla a una transición](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/) dice que `Update workflow` actualiza todos los espacios que usan ese workflow, y la página sobre [entender los workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) añade que los workflows integrados no se pueden editar, pero se pueden copiar y usar como base para crear los tuyos.
+
+Para limitar una regla a un espacio, o a algunos tipos de trabajo:
+
+1. Copia el workflow: en `Settings`, luego `Work items`, luego `Workflows`, selecciona `More actions` (•••) y luego `Copy`, como muestra la parte de resolución de problemas de la [página sobre asociar pantallas](https://support.atlassian.com/jira-cloud-administration/docs/map-a-screen-to-a-workflow-transition/). Añade la regla a la copia, como en el ejemplo que estás siguiendo, y selecciona `Update workflow` en ella: ningún espacio usa la copia todavía.
+2. Comprueba el esquema de workflow del espacio antes de asignar nada: `Space settings`, luego `Workflows`, muestra qué esquema usa el espacio. Si es un esquema predeterminado, o si es posible que otro espacio lo use, da antes al espacio un esquema propio. La página de Atlassian sobre [esquemas de workflow](https://support.atlassian.com/jira-cloud-administration/docs/configure-workflow-schemes/) dice que los esquemas de workflow predeterminados no se pueden configurar y que cambiar un esquema de workflow compartido afecta a todos los espacios que lo usan; en `Settings`, luego `Work items`, luego `Workflow schemes`, `Copy` en un esquema crea una copia inactiva cuyo nombre empieza por `Copy of`.
+3. En `Workflow schemes`, selecciona `Edit` en el esquema propio del espacio (o en la copia que acabas de crear), luego `Add workflow`, luego `Add existing`. Elige el workflow copiado y los tipos de trabajo que deben recibir la regla, y luego publica el cambio si el esquema está en uso.
+4. Si has copiado el esquema, pasa el espacio a él: `Space settings`, luego `Workflows`, luego `Switch Scheme`, elige el esquema y luego `Associate`. La página de Atlassian sobre [activar un workflow](https://support.atlassian.com/jira-cloud-administration/docs/manage-issue-workflows/) avisa de que puede que tengas que asignar un estado a algunos elementos de trabajo después de cambiar de esquema de workflow.
+
+La [guía sobre hacer obligatorio un campo](/es/blog/jira-make-field-required/) recorre los mismos pasos para un validador, y la guía sobre [simplificar los workflows de Jira](/es/blog/simplifying-jira-workflows/) trata de compartir un workflow a propósito.
+
+## Espacios gestionados por el equipo
+
+En un espacio gestionado por el equipo, abre el workflow desde `Space settings`, luego `Work types`: selecciona un tipo de trabajo y luego `Edit workflow` ([página de Atlassian sobre reglas de workflow](https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/)). La página sobre [entender los workflows](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) indica a los administradores del sitio y a los administradores del espacio como las personas que pueden editarlo.
+
+En el sitio revisado en diciembre de 2026, una transición de un espacio gestionado por el equipo mostraba `Restrict transition`, `Validate details` y `Perform actions`, pero ninguna categoría `Request input`, así que no había pantalla de transición que añadir: si añades allí una regla `Validate a field`, escribe un mensaje de error que diga a las personas que rellenen el campo en el elemento de trabajo antes de moverlo. Su lista `Restrict transition` no ofrecía `Block transition until approval` ni `Restrict from all users`, y su lista `Perform actions` no ofrecía `Set a work item's security level` ni `Trigger a webhook`. La [lista de Atlassian de reglas de workflow de los espacios gestionados por el equipo](https://support.atlassian.com/jira-software-cloud/docs/available-workflow-rules-in-team-managed-projects/) explica varias de estas reglas con ejemplos y señala dos cosas sobre `Update a work item field` allí: en un campo de texto, la regla no sustituye el texto que ya hay en el campo, y en un campo de fecha no se puede indicar una fecha u hora fija.
+
+Si todavía estás eligiendo el tipo de espacio, la guía sobre [espacios gestionados por el equipo y por la empresa](/es/blog/team-managed-vs-company-managed-spaces/) los compara.
+
+## ¿Qué regla para cada necesidad?
+
+| Quieres | Categoría | Regla |
+|---|---|---|
+| Que solo un grupo o un rol use una transición a un estado | `Restrict transition` | `Restrict who can move a work item` |
+| Ofrecer una transición solo cuando un campo tiene un valor concreto | `Restrict transition` | `Restrict to when a field is a specific value` |
+| Mover un elemento padre solo cuando sus subtareas están en un estado | `Restrict transition` | `Restrict based on the status of subtasks` |
+| Exigir un campo cuando alguien mueve el trabajo | `Request input`, luego `Validate details` | `Show a screen`, luego `Validate a field` (`Isn't empty`) |
+| Impedir el cambio a quien no tiene un permiso | `Validate details` | `Validate that people have a specific permission` |
+| Fijar o borrar la resolución | `Perform actions` | `Update a work item field` |
+| Asignar el trabajo al cambiar de estado | `Perform actions` | `Assign a work item` |
+
+## Resumen
+
+Condiciones y validadores en el flujo de trabajo de Jira: la condición (`Restrict transition`) oculta la transición a las personas o los elementos de trabajo a los que no se aplica; el validador (`Validate details`) deja usar la transición, pero impide el cambio hasta que los datos son correctos, como un campo en la pantalla de la transición; la postfunción (`Perform actions`) cambia el elemento de trabajo después de la transición, como al fijar la resolución. Antes de añadir una regla, comprueba en la barra de herramientas cuántos espacios usan el workflow. Si la regla debe llegar a todos ellos y el workflow no es uno de los integrados, añádela en `Rules`, en cada transición que deba cubrir, y selecciona `Update workflow`. Si no, haz lo mismo en una copia del workflow, selecciona `Update workflow` en ella y después, para cada espacio que deba recibir la regla, añade la copia al esquema propio de ese espacio.
