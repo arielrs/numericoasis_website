@@ -1,0 +1,95 @@
+---
+lang: pt-BR
+translationKey: jira-create-project
+title: "Criar projeto no Jira (agora um espaço): template, tipo, acesso e chave"
+metaTitle: "Criar projeto no Jira (agora um espaço)"
+description: "Como criar projeto no Jira, agora chamado de espaço: os passos de Create space, quem pode criar um, a escolha do template, gerenciado pela equipe ou pela empresa, o acesso, a chave do espaço, compartilhar configurações com outro espaço e o que dá ou não dá para mudar depois."
+metaDescription: "Criar projeto no Jira (agora um espaço): Create space, escolha o template, defina se é gerenciado pela equipe ou pela empresa, o acesso e a chave."
+pubDate: 2026-12-28
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-create-project.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com três cartões arredondados em branco em leque à esquerda, azul-marinho, verde-azulado e laranja suave, cada um com duas barras claras, um arco de pontinhos cor de pêssego levando a um grande quadro cinza-claro à direita dividido em três colunas vazias, um bloco dourado em meia-lua apoiado na borda de cima do quadro, e uma onda verde-azulada na base.'
+draft: false
+---
+*Criar um espaço no Jira leva um minuto. Duas das escolhas da tela `Name your space`, como o espaço é gerenciado e a chave dele, são difíceis de desfazer.*
+
+Para criar um projeto no Jira Cloud, que a Atlassian agora chama de espaço, selecione `Create space` ao lado de `Spaces` na barra lateral, escolha um template e depois dê um nome ao espaço, escolha como ele é gerenciado e confira a chave. Os nomes de menu e de botão aqui ficam em inglês, como na interface do Jira em inglês. Este guia mostra os passos como um site do Jira Cloud os mostrava em dezembro de 2026, quem pode criar um espaço, como escolher o template e o tipo de espaço, e quais configurações dá para mudar depois.
+
+## Como criar um espaço no Jira Cloud
+
+A [página da Atlassian sobre criar um espaço](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) resume o fluxo; os passos e os rótulos abaixo são os que o site mostrava:
+
+1. Passe o mouse sobre `Spaces` na barra lateral e selecione `Create space`.
+2. Escolha um template. A biblioteca abriu em `Made for you`, com categorias como `Software development`, `Service management` e `Work management`, e uma lista de produtos. Selecione um template para ver os detalhes dele (no `Scrum`: os recursos, o workflow `To Do`, `In Progress`, `Done`, e os tipos de trabalho `Epic`, `Story`, `Bug`, `Task` e `Subtask`) e depois selecione `Use template`. Se o template for de um app do Jira a que você não tem acesso, a página da Atlassian sobre [criar e editar um espaço](https://support.atlassian.com/jira-cloud-administration/docs/create-and-edit-a-project/) diz que o Jira mostra uma caixa de seleção para você se dar acesso a esse app; marcá-la adiciona você ao grupo padrão do app e faz você contar como usuário da licença dele.
+3. Em `Name your space`, preencha `Name` e depois `How your space is managed`: `Team-managed` ou `Company-managed` (leia a seção sobre os dois tipos, mais abaixo, antes de escolher: isso não pode ser mudado depois). Os nomes de espaço ficam sempre visíveis para os administradores do Jira, então evite termos confidenciais ([página da Atlassian sobre espaços gerenciados pela equipe](https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-team-managed-projects/)). Um espaço gerenciado pela equipe também pede `Access`, que vem com `Open` pré-selecionado: qualquer pessoa com acesso ao site pode ver, criar e editar os itens de trabalho dele, então escolha `Private` ou `Limited` se isso for aberto demais. Um espaço gerenciado pela empresa mostra no lugar uma caixa de seleção `Share settings with an existing space` (para administradores do Jira, e não no plano Free, segundo a [página da Atlassian sobre criar um espaço](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/)). Confira o campo `Key`, que o Jira preenche a partir do nome, antes de seguir (veja a seção sobre a chave, mais abaixo).
+4. Selecione `Next`. Os passos abaixo são os de um espaço `Scrum` gerenciado pela equipe; outros templates e tipos podem variar. O passo 2 de 5 mostrava os tipos de trabalho, status e visualizações sugeridos, com o aviso de que dá para mudá-los depois, e `Back to Name your space`, para voltar ao passo 1. O passo 3 oferecia agentes para adicionar, com `I'll do this later`.
+5. **No fluxo verificado, selecionar `Next` no passo 3 de 5 (o dos agentes) começou a criar o espaço**: o passo 4 dizia `We're setting up your space...` e o passo 5, `Jira space successfully created`. Então conte que sair do passo dos agentes, com `Next` ou com `I'll do this later`, já cria o espaço; os passos seguintes, convidar a equipe e conectar ferramentas, podem esperar.
+
+A [página da Atlassian](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) acrescenta que você passa a ser o dono do espaço por padrão e que o Jira lembra o template escolhido para o próximo espaço.
+
+![Formulário Name your space do Jira Cloud: campo Name, lista How your space is managed aberta com Team-managed e Company-managed e suas descrições, o cartão do template Scrum, e Step 1 of 5 com um botão Next](../../../assets/blog/screens/jira-create-space-managed.webp)
+
+## Quem pode criar um espaço?
+
+Depende do tipo de espaço. A página da Atlassian sobre [criar e editar um espaço](https://support.atlassian.com/jira-cloud-administration/docs/create-and-edit-a-project/) diz que, para criar espaços gerenciados pela empresa, é preciso a permissão global `Administer Jira`, e que, para criar espaços gerenciados pela equipe, é preciso a permissão global `Create team-managed spaces`.
+
+A [página da Atlassian sobre criar um espaço](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) acrescenta que qualquer usuário pode criar o próprio espaço gerenciado pela equipe, a menos que um administrador do Jira mude isso nas permissões globais. No site verificado, a página `Global permissions` descrevia `Create team-managed spaces` dizendo que só usuários com licença podem criar espaços gerenciados pela equipe. A página da Atlassian sobre [espaços gerenciados pela equipe](https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-team-managed-projects/) diz que, se você não vê a opção `Create space`, deve falar com o administrador do Jira; o guia sobre [administradores de espaço e administradores do Jira](/pt-BR/blog/jira-project-admin-vs-jira-admin/) explica quem pode fazer o quê.
+
+## Qual template escolher?
+
+Em resumo: `Scrum` se a equipe planeja em sprints, `Kanban` se o trabalho flui de forma contínua, `Bug tracking` para uma lista de bugs a corrigir. A [página da Atlassian sobre templates de espaço](https://support.atlassian.com/jira-software-cloud/docs/what-are-the-project-templates/) diz que os templates incluem tipos de trabalho, workflows e outros recursos já configurados conforme o tipo de cada template, e descreve os três:
+
+- **`Kanban`:** para equipes que controlam o volume de trabalho a partir de um backlog ou conectam o trabalho entre as suas ferramentas. O trabalho flui de forma contínua num quadro, com limites de trabalho em andamento.
+- **`Scrum`:** para equipes que entregam trabalho num ritmo regular, com backlog, sprints e relatórios como o relatório de sprint e o gráfico de velocidade.
+- **`Bug tracking`:** para equipes que registram, acompanham e resolvem bugs.
+
+No site verificado, além de `Kanban` e `Scrum`, `Made for you` listava `On-call and alerts`, `Product roadmap`, `Process control` e `Cross-team planning` (marcado como `Premium`), e as categorias seguiam com `Marketing`, `Human resources`, `Finance`, `Legal`, `IT` e outras. Os templates que você vê dependem dos seus apps: a página da Atlassian sobre [criar e editar um espaço](https://support.atlassian.com/jira-cloud-administration/docs/create-and-edit-a-project/) diz que eles aparecem de acordo com os apps do Jira que você assina.
+
+O seu site também pode oferecer `Custom templates`. A [página da Atlassian sobre templates personalizados](https://support.atlassian.com/jira-software-cloud/docs/use-a-custom-template-to-create-a-new-project/) diz que eles estão disponíveis em todos os planos pagos para espaços gerenciados pela equipe, e só no plano Enterprise para espaços gerenciados pela empresa.
+
+Para levar uma equipe direto ao template certo, selecione `Copy link` ao lado do nome de um template: o link abre a criação de espaço nesse template ([página da Atlassian sobre criar um espaço](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/)).
+
+## Gerenciado pela equipe ou pela empresa?
+
+Se você não é administrador do Jira, gerenciado pela equipe é o tipo que você talvez possa criar sozinho: gerenciado pela empresa exige a permissão global `Administer Jira`. A [página da Atlassian sobre os dois tipos](https://support.atlassian.com/jira-software-cloud/docs/what-are-team-managed-and-company-managed-spaces/) sugere o gerenciado pela empresa se você quer padronizar a configuração em vários espaços da organização ou personalizar permissões e workflows de forma complexa, e o gerenciado pela equipe se a equipe quer uma configuração mais simples para começar rápido ou um espaço independente para cuidar do próprio trabalho.
+
+Em qualquer caso, a escolha é definitiva: a página da Atlassian sobre [criar espaços em pacotes](https://support.atlassian.com/jira-software-cloud/docs/quick-start-project-creation-with-bundles/) diz que o tipo de gerenciamento não pode ser mudado depois.
+
+A lista descrevia as duas opções assim:
+
+- **`Team-managed`:** para equipes que querem controlar os próprios processos e práticas de trabalho num espaço independente.
+- **`Company-managed`:** para equipes que trabalham com outras em vários espaços de um jeito padronizado.
+
+A mesma página sobre os dois tipos acrescenta que os espaços gerenciados pela empresa precisam de um administrador do Jira para configurar as telas e os esquemas em que se baseiam, e que, quando um administrador do Jira muda um esquema ou uma tela, todo espaço gerenciado pela empresa que usa essa configuração muda junto. O guia sobre [espaços gerenciados pela equipe e pela empresa](/pt-BR/blog/team-managed-vs-company-managed-spaces/) compara os dois em detalhe.
+
+## Acesso: quem vê um espaço gerenciado pela equipe
+
+Num espaço gerenciado pela equipe, o campo `Access` oferecia três níveis, cada um com a sua descrição no site verificado:
+
+- **`Private`:** só os administradores e as pessoas ou agentes que você adicionar ao espaço podem buscar, ver, criar ou editar os itens de trabalho dele.
+- **`Limited`:** qualquer pessoa com acesso ao site do Jira pode buscar, ver e comentar os itens de trabalho do espaço; só as pessoas ou agentes que você adicionar podem criá-los e editá-los.
+- **`Open`:** qualquer pessoa com acesso ao site do Jira pode buscar, ver, criar e editar os itens de trabalho do espaço.
+
+`Open` vinha pré-selecionado no site verificado, então escolha com cuidado. Um espaço gerenciado pela empresa não mostrava o campo `Access`: o acesso a ele vem do esquema de permissões, que o guia sobre [papéis de espaço no Jira](/pt-BR/blog/jira-project-roles/) explica; antes de colocar trabalho sensível nele, pergunte ao administrador do Jira qual esquema de permissões o espaço novo recebe.
+
+## A chave do espaço
+
+A chave é o prefixo de toda chave de item de trabalho do espaço. A [página da Atlassian sobre os detalhes do espaço](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-projects-details/) diz que a chave do espaço, junto com o número sequencial de um item de trabalho, forma um identificador único chamado chave do item de trabalho. No site verificado, o Jira preencheu o campo `Key` a partir do nome assim que um nome foi digitado; a página da Atlassian sobre [espaços gerenciados pela equipe](https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-team-managed-projects/) diz que a chave é gerada para você e que dá para mudá-la se quiser.
+
+Uma chave precisa ter pelo menos dois caracteres, começar com uma letra maiúscula e ter só letras maiúsculas ou números. Ela pode ser mudada depois, mas as páginas da Atlassian divergem sobre quem pode: a [página sobre os detalhes do espaço](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-projects-details/) diz que só administradores da organização, do site e do Jira podem editar a chave, enquanto a página sobre espaços gerenciados pela equipe descreve os passos para quem tem permissões no espaço. A página sobre os detalhes do espaço acrescenta que não dá para criar um espaço novo com a chave antiga, e que depois da mudança é preciso atualizar filtros de quadro, gadgets de filtro de dashboard e outras consultas globais com a chave nova. Então escolha agora uma chave curta e estável.
+
+## Compartilhar configurações com um espaço existente
+
+Num espaço gerenciado pela empresa, a caixa `Share settings with an existing space` reaproveita a configuração de outro espaço: marque-a e escolha o espaço existente no campo que aparece, que, no site verificado, se chamava `Select an existing space to share settings with` (a página da Atlassian o chama de `Choose space`). A [página da Atlassian sobre criar um espaço](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) descreve esses dois passos, diz que só administradores do Jira podem criar espaços com configuração compartilhada, que isso não está disponível no plano Free, e lista o que é compartilhado: tipos de trabalho, workflows, telas, campos, permissões e notificações. O aviso dela: se você muda a configuração num espaço, isso afeta todos os outros espaços que compartilham essa configuração.
+
+Use essa opção quando o espaço novo deve compartilhar essas configurações com um espaço existente e continuar igual a ele. Se o espaço novo vai precisar de workflow ou campos próprios depois, crie-o sem configurações compartilhadas.
+
+## Depois de criar o espaço
+
+- **Detalhes:** na barra lateral do espaço, selecione `Space settings` e depois `Details` para mudar o nome, a chave, o dono e o resto ([página da Atlassian sobre os detalhes do espaço](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-projects-details/)).
+- **Outro template ou tipo depois:** a página da Atlassian sobre [converter um espaço](https://support.atlassian.com/jira-cloud-administration/docs/convert-a-project-to-a-different-template-or-type/) descreve como criar um espaço novo e mover para ele os itens de trabalho com uma movimentação em massa; segundo essa página, é preciso a permissão global `Administer Jira` para todo o processo. Passar de gerenciado pela empresa para gerenciado pela equipe pode perder vínculos, subtarefas, campos personalizados e pontos de história, como essa página lista; o guia sobre [edição em massa no Jira](/pt-BR/blog/jira-bulk-edit/) explica a movimentação em massa.
+
+## Resumo
+
+Para criar um espaço no Jira Cloud, selecione `Create space` ao lado de `Spaces` na barra lateral, escolha um template e preencha `Name your space`. Decida com cuidado entre gerenciado pela equipe ou pela empresa, porque o tipo de gerenciamento não pode ser mudado depois; num espaço gerenciado pela equipe, troque `Access` de `Open` se o site inteiro não deve editar o trabalho dele; e confira a chave gerada, porque a Atlassian diz que é preciso atualizar filtros e consultas depois de mudá-la. No fluxo verificado, `Next` no passo 3 de 5 (o dos agentes) já começou a criar o espaço. Um administrador do Jira pode fazer um espaço gerenciado pela empresa compartilhar as configurações de outro espaço (exceto no plano Free), e uma mudança posterior nessa configuração compartilhada num espaço afeta todos os espaços que a compartilham.

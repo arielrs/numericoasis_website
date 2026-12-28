@@ -1,0 +1,95 @@
+---
+lang: en
+translationKey: jira-create-project
+title: "Jira how to create a project (now a space): template, type, access and key"
+metaTitle: "Jira: how to create a project (now a space)"
+description: "Jira how to create a project, now called a space: the Create space steps, who can create one, choosing a template, team-managed or company-managed, access, the space key, sharing settings with another space, and what you can and can't change later."
+metaDescription: "Jira how to create a project (now a space): Create space, pick a template, choose team-managed or company-managed, set access and the key. What changes later."
+pubDate: 2026-12-28
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-create-project.jpg
+heroImageAlt: 'Flat illustration: a cream background with three blank rounded cards standing in a fan on the left, deep navy, teal and soft orange, each with two light bars, an arc of small peach dots leading to a large light grey board on the right divided into three empty columns, a gold half-round block sitting on the top edge of the board, and a teal wave along the bottom.'
+draft: false
+---
+*Creating a Jira space takes a minute. Two of the choices on the Name your space screen, how the space is managed and its key, are hard to undo.*
+
+To create a project in Jira Cloud, which Atlassian now calls a space, select Create space next to Spaces in the sidebar, pick a template, then give the space a name, choose how it is managed and check its key. This guide walks through the steps as a Jira Cloud site showed them in December 2026, who is allowed to create a space, how to pick the template and the space type, and which settings you can change afterwards.
+
+## How to create a space in Jira Cloud
+
+[Atlassian's page on creating a space](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) outlines the flow; the steps and labels below are the ones the site showed:
+
+1. Hover over Spaces in the sidebar, then select Create space.
+2. Pick a template. The library opened on Made for you, with categories such as Software development, Service management and Work management, and a list of products. Select a template to see its details (for Scrum: its features, its workflow To Do, In Progress, Done, and its work types Epic, Story, Bug, Task and Subtask), then select Use template. If the template belongs to a Jira app you don't have access to, Atlassian's page on [creating and editing a space](https://support.atlassian.com/jira-cloud-administration/docs/create-and-edit-a-project/) says Jira shows a checkbox to give yourself access to that app; ticking it adds you to the app's default group, "and you will count as a user for that license".
+3. On Name your space, fill in Name, then How your space is managed: Team-managed or Company-managed (read the section on the two types below before you choose: it can't be changed later). Space names are always visible to Jira administrators, so avoid confidential terms ([Atlassian's page on team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-team-managed-projects/)). A team-managed space also asks for Access, preselected to Open: anyone with access to the site can view, create and edit its work items, so pick Private or Limited if that is too wide. A company-managed space shows a Share settings with an existing space checkbox instead (for Jira admins, and not on the Free plan, as [Atlassian's page on creating a space](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) says). Check the Key field, which Jira fills in from the name, before you go on (see the section on the space key, below).
+4. Select Next. The steps below are what a team-managed Scrum space showed; other templates and types can differ. Step 2 of 5 showed the suggested work types, statuses and views ("You can change these settings later.") and Back to Name your space, to return to step 1. Step 3 offered agents to add, with I'll do this later.
+5. **On the flow checked, selecting Next on step 3 of 5 (the agents step) started creating the space**: step 4 read "We're setting up your space..." and step 5 "Jira space successfully created". So assume that leaving the agents step, with Next or with I'll do this later, creates the space; the later steps, inviting teammates and connecting tools, can wait.
+
+[Atlassian's page](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) adds that "you'll be set as the space owner by default", and that Jira remembers your template choice for the next space.
+
+![Jira Cloud Name your space form: Name field, How your space is managed drop-down open with Team-managed and Company-managed and their descriptions, the Scrum template card, and Step 1 of 5 with a Next button](../../../assets/blog/screens/jira-create-space-managed.webp)
+
+## Who can create a space?
+
+It depends on the space type. Atlassian's page on [creating and editing a space](https://support.atlassian.com/jira-cloud-administration/docs/create-and-edit-a-project/) says: "To create company-managed spaces, you must have the Administer Jira global permissions", and "To create team-managed spaces, you must have the Create team-managed spaces global permission."
+
+[Atlassian's page on creating a space](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) adds: "Any user can create their own team-managed space unless a Jira admin changes this in global permissions." On the site checked, the Global permissions page described Create team-managed spaces this way: "Only licensed users can create team-managed spaces." Atlassian's page on [team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-team-managed-projects/) says that if you don't see the Create space option, you should check with your Jira admin; the guide to [space admins and Jira admins](/blog/jira-project-admin-vs-jira-admin/) explains who can do what.
+
+## Which template should you pick?
+
+In short: Scrum if your team plans in sprints, Kanban if work flows continuously, Bug tracking for a list of bugs to fix. [Atlassian's page on space templates](https://support.atlassian.com/jira-software-cloud/docs/what-are-the-project-templates/) says templates "include pre-configured work types, workflows and other features relevant to their type", and describes the three:
+
+- **Kanban:** "for teams that control work volume from a backlog or connect work across their tools". Work flows continuously across a board, with work in progress limits.
+- **Scrum:** for "teams that deliver work on a regular cadence", with a backlog, sprints and reports such as the sprint report and velocity chart.
+- **Bug tracking:** for "teams that are capturing, tracking, and resolving bugs."
+
+On the site checked, besides Kanban and Scrum, Made for you listed On-call and alerts, Product roadmap, Process control and Cross-team planning (marked Premium), and the categories went on to Marketing, Human resources, Finance, Legal, IT and others. Which templates you see depends on your apps: Atlassian's page on [creating and editing a space](https://support.atlassian.com/jira-cloud-administration/docs/create-and-edit-a-project/) says templates "appear based on the Jira apps you have subscribed to."
+
+Your site may also offer Custom templates. [Atlassian's page on custom templates](https://support.atlassian.com/jira-software-cloud/docs/use-a-custom-template-to-create-a-new-project/) says they "are available for all paid plans in team-managed spaces, and exclusively for Enterprise plans in company-managed spaces."
+
+To send a team straight to the right template, select Copy link next to a template's name: the link opens space creation on that template ([Atlassian's page on creating a space](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/)).
+
+## Team-managed or company-managed?
+
+If you are not a Jira admin, team-managed is the type you may be able to create yourself: company-managed needs the Administer Jira global permission. [Atlassian's page on the two types](https://support.atlassian.com/jira-software-cloud/docs/what-are-team-managed-and-company-managed-spaces/) suggests company-managed if you "want to standardize configuration across multiple spaces in your organization" or "want complex customization for permissions and workflows", and team-managed if "Your team wants easier space configuration to get started quickly" or "You want a self-contained space to manage your team's work."
+
+Either way, the choice is final: Atlassian's page on [creating spaces in bundles](https://support.atlassian.com/jira-software-cloud/docs/quick-start-project-creation-with-bundles/) says "The management type can't be changed later."
+
+The drop-down described the two options like this:
+
+- **Team-managed:** "For teams who want to control their own working processes and practices in a self-contained space."
+- **Company-managed:** "For teams who work with others across many spaces in a standard way."
+
+The same page on the two types adds that company-managed spaces "require a Jira admin to configure screens and schemes that spaces are based on", and that "When a Jira admin changes a scheme or screen, every company-managed space that uses that configuration changes accordingly." The guide to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) compares them in detail.
+
+## Access: who can see a team-managed space
+
+For a team-managed space, the Access field offered three levels, each with its description on the site checked:
+
+- **Private:** "Only admins, and people or agents you add to the space can search for, view, create or edit its work items."
+- **Limited:** anyone with access to the Jira site "can search for, view, and comment on this space's work items. Only people or agents you add to the space can create and edit its work items."
+- **Open:** anyone with access to the Jira site "can search for, view, create and edit this space's work items."
+
+Open was preselected on the site checked, so choose deliberately. A company-managed space showed no Access field: its access comes from its permission scheme, which the guide to [space roles in Jira](/blog/jira-project-roles/) covers; before you add sensitive work, ask your Jira admin which permission scheme the new space gets.
+
+## The space key
+
+The key is the prefix of every work item key in the space. [Atlassian's page on space details](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-projects-details/) says space keys "Together with a work item's sequential number, they form a unique identifier called a work item key." On the site checked, Jira filled the Key field from the name as soon as a name was typed; Atlassian's page on [team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-team-managed-projects/) says "a space key is generated for you, you can change it if you like".
+
+A key must "be at least two characters long", "start with an uppercase letter" and "contain only uppercase letters or numbers". It can be changed later, but Atlassian's pages differ on who can: the [space details page](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-projects-details/) says "Only organization, site, and Jira admins can edit a space key", while the page on team-managed spaces gives the steps for anyone with space permissions. The space details page adds that "You won't be able to create a new space with the old space key", and that after a change you'll "need to update board filters, dashboard filter gadgets, and any other global queries with the new key." So pick a short, stable key now.
+
+## Share settings with an existing space
+
+For a company-managed space, the Share settings with an existing space checkbox reuses another space's configuration: tick it, then pick the existing space in the field that appears, which, on the site checked, read "Select an existing space to share settings with" (Atlassian's page calls it Choose space). [Atlassian's page on creating a space](https://support.atlassian.com/jira-software-cloud/docs/create-a-new-project/) gives those two steps, says "Only Jira admins can create spaces with a shared configuration. This setting isn't available on the Free plan", and lists what is shared: work types, workflows, screens, fields, permissions and notifications. Its warning: "If you change the configuration in one space, it affects all other spaces sharing that setup."
+
+Use it when the new space should share those settings with an existing one and stay in step with it. If the new space will need its own workflow or fields later, start it without shared settings.
+
+## After you create the space
+
+- **Details:** from the space's sidebar, select Space settings, then Details to change the name, key, owner and the rest ([Atlassian's page on space details](https://support.atlassian.com/jira-cloud-administration/docs/edit-a-projects-details/)).
+- **A different template or type later:** Atlassian's page on [converting a space](https://support.atlassian.com/jira-cloud-administration/docs/convert-a-project-to-a-different-template-or-type/) describes creating a new space and moving the work items into it with a bulk move, and says "You must have the Administer Jira global permission to do the things on this page." Moving from company-managed to team-managed can lose links, subtasks, custom fields and story points, as that page lists; the guide to [Jira bulk edit](/blog/jira-bulk-edit/) covers the bulk move.
+
+## The short version
+
+To create a space in Jira Cloud, select Create space next to Spaces in the sidebar, pick a template, and fill in Name your space. Decide team-managed or company-managed carefully, since the management type can't be changed later; for a team-managed space, change Access from Open if the whole site should not edit its work; and check the generated key, since Atlassian says you'll need to update filters and queries after changing it. On the flow checked, Next on step 3 of 5 (the agents step) already started creating the space. A Jira admin can make a company-managed space share another space's settings (except on the Free plan), and a later change to that shared configuration in one space affects every space sharing it.
