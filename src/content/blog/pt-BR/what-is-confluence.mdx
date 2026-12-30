@@ -1,0 +1,120 @@
+---
+lang: pt-BR
+translationKey: what-is-confluence
+title: "O que é Confluence? Espaços, páginas, live docs e o resto, explicados"
+metaTitle: "O que é Confluence? Um guia simples do básico"
+description: "O que é Confluence? O espaço de trabalho da Atlassian para o conhecimento escrito de um time. Como os espaços o organizam, para que servem páginas, live docs, posts de blog, quadros brancos, bancos de dados, slides, Smart Links e pastas, quem vê o quê, como ele funciona com o Jira e o que cada plano acrescenta."
+metaDescription: "O que é Confluence? Como espaços organizam o conhecimento do time, para que servem páginas, live docs, quadros brancos e bancos de dados, e o elo com o Jira."
+pubDate: 2026-12-30
+tags: ["confluence-governance", "atlassian-cloud", "how-to"]
+author: team
+heroImage: ../../../assets/blog/what-is-confluence.jpg
+heroImageAlt: 'Ilustração plana: fundo creme com uma bandeja larga cinza-clara que guarda três objetos lado a lado, uma pilha de folhas creme em branco com um canto dobrado azul-marinho, um quadro verde-azulado com pezinhos coberto por nove notas adesivas laranja e douradas, e uma grade azul-marinho como uma tabela vazia, com arcos pontilhados cor de pêssego ligando os três e uma onda verde-azulada e pêssego na base.'
+draft: false
+---
+*O Confluence é onde um time registra o próprio trabalho e o mantém fácil de achar: documentação, planos, atas de reunião e decisões, organizados em espaços. Veja para que serve cada parte.*
+
+O que é Confluence? É o espaço de trabalho da Atlassian para o conhecimento escrito de um time. A [introdução da Atlassian ao Confluence Cloud](https://support.atlassian.com/confluence-cloud/docs/what-is-confluence-cloud/) o define como uma ferramenta de colaboração que reúne pessoas, conhecimento e ideias num espaço de trabalho compartilhado. O trabalho fica em espaços, e num espaço você cria páginas, live docs, posts de blog, quadros brancos, bancos de dados, slides e mais. Este guia trata do Confluence Cloud: como os espaços organizam o conteúdo, para que serve cada tipo de conteúdo, como uma página difere de um live doc, quem vê o quê, como o Confluence funciona com o Jira e o que cada plano acrescenta. As descrições das telas vêm de um site do Confluence Cloud verificado em dezembro de 2026 (o "site verificado" daqui em diante).
+
+## O que é o Confluence e para que serve?
+
+A introdução da Atlassian mostra o alcance: dá para criar de tudo, de atas de reunião e requisitos de produto a planos de marketing e políticas de RH. O [artigo sobre espaços](https://support.atlassian.com/confluence-cloud/docs/what-is-a-space/) diz que a maioria dos times usa os espaços para colaborar ou como base de conhecimento de informações importantes. Na prática, isso significa:
+
+- **Documentação e políticas** que as pessoas consultam por meses. O [artigo da Atlassian sobre organizar um espaço](https://support.atlassian.com/confluence-cloud/docs/organize-your-space/) recomenda criar conteúdo versionado, como documentação ou uma política que deve servir de fonte da verdade, e publicá-lo como página.
+- **Documentos de trabalho** que mudam toda semana, como atas de reunião e planos de projeto, que o mesmo artigo sugere escrever como live docs.
+- **Notícias do time**, publicadas no blog do espaço.
+- **Artigos de ajuda para uma central de serviços.** O [artigo da Atlassian sobre usar Jira e Confluence juntos](https://support.atlassian.com/confluence-cloud/docs/use-jira-and-confluence-together/) diz que, quando clientes do Jira Service Management pesquisam no portal do cliente, as páginas do espaço de base de conhecimento vinculado são sugeridas. Nosso guia de [base de conhecimento do Jira Service Management](/pt-BR/blog/jsm-knowledge-base-with-confluence/) mostra essa configuração.
+
+## Espaços: como o Confluence se organiza
+
+A Atlassian define um espaço como um contêiner onde você e seu time criam, guardam e colaboram no trabalho de um time, projeto compartilhado ou iniciativa, e diz para criar quantos espaços forem necessários. A introdução lista o que um espaço tem: uma visão geral (overview) com informações sobre o time ou o projeto, um blog para anúncios e novidades, e páginas e live docs, que você organiza em hierarquia ou com etiquetas (labels). A visão geral é a página de entrada do espaço: o [artigo da Atlassian sobre navegar pelos espaços](https://support.atlassian.com/confluence-cloud/docs/navigate-spaces/) diz que é a primeira página que você vê ao entrar nele.
+
+A hierarquia é a árvore de conteúdo na barra lateral do espaço: páginas e live docs se aninham, e cada um pode ter os próprios itens filhos, segundo o artigo sobre organizar um espaço. Etiquetas são palavras-chave que você adiciona a páginas, live docs, posts de blog e anexos, para que o conteúdo relacionado seja encontrado onde quer que esteja na árvore.
+
+No site verificado, a barra lateral do Confluence listava `For you`, `Templates`, `Recent`, `Starred`, `Spaces` e `Apps` no alto. Com um espaço aberto, ela mostrava o nome do espaço e depois `Shortcuts`, `Content` (uma caixa `Search by title` acima da árvore de conteúdo), `Blogs` e `Calendars`. Selecionar `Spaces` abria uma lista de espaços seguida de `View all spaces`, `Create a space` e `Import from other tools`. O [artigo da Atlassian sobre criar um espaço](https://support.atlassian.com/confluence-cloud/docs/create-a-space/) diz que sua conta precisa da permissão global `Create Space` (uma permissão que vale para o Confluence inteiro e é atribuída pelos administradores do Confluence) e que cada espaço recebe uma chave (space key), um identificador curto e único que faz parte da URL do espaço. Para achar o resto, use a caixa de busca na barra superior (`Search across all your apps` no site verificado).
+
+## O que você pode criar num espaço
+
+Para adicionar algo a um espaço, passe o mouse sobre `Content` na barra lateral do espaço e selecione `+`, o mesmo caminho que o [artigo da Atlassian sobre pastas](https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/) indica. No site verificado, o menu oferecia `Create with Rovo` (o Rovo é a IA da Atlassian) e depois `Live Doc`, `Page`, `Whiteboard`, `Database`, `Slides`, `Smart Link` e `Folder`:
+
+![Barra lateral de um espaço de demonstração no Confluence Cloud, Test Space A, com Shortcuts, Content com uma caixa Search by title e três páginas de demonstração, Blogs e Calendars, e o menu aberto pelo + ao lado de Content listando Create with Rovo, Live Doc, Page, Whiteboard, Database, Slides, Smart Link e Folder](../../../assets/blog/screens/confluence-space-create-menu.webp)
+
+| Tipo | Para que usar | Como a Atlassian o descreve |
+|---|---|---|
+| Página (`Page`) | Documentação, políticas, tudo o que você publica e depois mantém atualizado | Conteúdo estruturado que você publica e atualiza ao longo do tempo, com histórico de versões ([conteúdo escrito](https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/)) |
+| Live doc (`Live Doc`) | Atas de reunião, planos, tudo o que o time edita junto | Toda alteração é salva automaticamente e aparece para todos os leitores em tempo real ([live docs](https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/)) |
+| Post de blog | Anúncios e novidades | Posts de blog servem para publicar notícias e novidades do momento ([conteúdo escrito](https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/)) |
+| Quadro branco (`Whiteboard`) | Brainstorms, retrospectivas, diagramas | Uma tela infinita para explorar ideias ([quadros brancos](https://support.atlassian.com/confluence-cloud/docs/create-and-edit-confluence-whiteboards/)) |
+| Banco de dados (`Database`) | Planilhas de acompanhamento e listas com campos, como quem faz o quê e até quando | Bancos de dados permitem guardar e organizar dados estruturados num só lugar ([bancos de dados](https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/)) |
+| `Slides` | Uma apresentação rascunhada a partir de um prompt ou do seu conteúdo | Uma apresentação gerada por IA que você cria e edita no próprio Confluence ([slides](https://support.atlassian.com/confluence-cloud/docs/create-ai-generated-slides-with-rovo/)) |
+| `Smart Link` | Um link para um trabalho em outro app, guardado na árvore de conteúdo | Smart Links permitem vincular conteúdo direto na árvore de conteúdo ([Smart Links](https://support.atlassian.com/confluence-cloud/docs/get-started-with-smart-link-embeds/)) |
+| Pasta (`Folder`) | Agrupar itens, sem nada escrito no próprio contêiner | Pastas são contêineres simples, sem informação ou contexto no próprio contêiner ([pastas](https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/)) |
+
+Alguns detalhes que a tabela não mostra:
+
+- **Posts de blog** não estavam no menu `+` no site verificado: eles têm um item próprio, `Blogs`, na barra lateral do espaço.
+- **Live docs** dependem do espaço: segundo o artigo sobre live docs, os admins podem ativá-los ou desativá-los em cada espaço.
+- **Quadros brancos** se ligam ao Jira: o artigo da Atlassian sobre quadros brancos diz que você pode transformar notas adesivas e formas em um ou vários itens de trabalho do Jira.
+- **Bancos de dados** mostram as entradas como tabela, cartões ou quadro, e uma página ou um live doc também pode exibir um: o artigo da Atlassian sobre bancos de dados diz que dá para adicionar ou alterar entradas direto num banco de dados vinculado a uma página ou live doc.
+- **Slides** começam pelo Rovo: o artigo sobre slides diz que são um tipo de conteúdo nativo de IA e que você começa interagindo com o Rovo. O [artigo da Atlassian sobre planos](https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/) lista recursos de IA, incluindo o Rovo, nos planos Standard, Premium e Enterprise, e o artigo sobre slides diz ainda que os slides consomem créditos do Rovo.
+- **Pastas** só são criadas pela árvore de conteúdo: segundo o artigo sobre pastas, não é possível adicionar uma pasta pelo botão global de criação.
+
+O botão azul `Create` na barra superior funciona de outro jeito. No site verificado, selecionar `Create` abria uma janela do Rovo, `What will you create today?`, onde você descreve o que quer, e a seta ao lado do botão listava `Live Doc`, `Page`, `Whiteboard`, `Database`, `Slides` e `More`. Uma dica no site dizia `We're evolving how work starts`, e o próprio artigo da Atlassian sobre conteúdo escrito diz que selecionar `Create` abre um menu suspenso, então no seu site o botão pode abrir esse menu em vez da janela do Rovo. O `+` ao lado de `Content` tem uma vantagem, segundo a Atlassian: criar no contexto põe o conteúdo onde ele vai ficar desde o início.
+
+## Página ou live doc: qual usar?
+
+Os dois guardam conteúdo escrito. A regra prática da própria Atlassian, no artigo sobre organizar um espaço: live doc para conteúdo muito colaborativo e em evolução contínua, como atas de reunião ou planejamento de projeto; página publicada para conteúdo versionado, como documentação ou uma política; e post de blog para notícias do momento. A diferença entre os dois primeiros é a publicação:
+
+- **Uma página** começa como rascunho, e o artigo da Atlassian sobre conteúdo escrito diz que ninguém encontra nem abre seus rascunhos, a menos que você faça algo específico para colaborar. Quando o rascunho está pronto, você o publica, e as edições seguintes são publicadas como atualizações: o Confluence cria uma nova versão a cada vez que você edita e atualiza.
+- **Um live doc** não tem rascunho nem etapa de publicação. As alterações são salvas enquanto você digita e todos com acesso as veem, e o artigo sobre live docs avisa: ao criar um live doc, ele aparece na hora na barra lateral, e qualquer pessoa com acesso ao espaço pode vê-lo. Ele acrescenta que você pode torná-lo privado quando quiser.
+
+Dá para trocar depois. O artigo sobre live docs descreve `Convert to page` no menu `More actions` de um live doc e `Convert to live doc` para uma página publicada; no site verificado, o menu `More actions` (•••) de uma página publicada, no canto superior direito, tinha um item `Convert`. Um cuidado, do mesmo artigo: quando uma página vira live doc, os comentários no rodapé da página deixam de aparecer, mas voltam se ele for convertido e publicado de novo.
+
+## Trabalhando junto no conteúdo
+
+- **Comentários.** O [artigo da Atlassian sobre comentários](https://support.atlassian.com/confluence-cloud/docs/comment-on-pages-and-blog-posts/) descreve comentários gerais, que valem para a página, o live doc ou o post de blog inteiro, e comentários em linha sobre um trecho destacado. Para um comentário em linha, destaque o texto e selecione `Comment` na barra de ferramentas flutuante que aparece acima dele.
+- **Menções e tarefas.** Mencione alguém com @ e a pessoa recebe uma notificação; mencione-a numa tarefa e, segundo o artigo sobre organizar um espaço, a tarefa é atribuída a ela.
+- **Acompanhar (watch).** Segundo o artigo sobre organizar um espaço, acompanhar um conteúdo significa receber notificações por e-mail de todas as edições, exclusões, anexos ou comentários feitos nele. No site verificado, `Watch settings` ficava no menu `More actions` de uma página.
+- **Versões.** A introdução da Atlassian diz que, sempre que você envia uma nova versão de um arquivo, edita um live doc em tempo real ou atualiza uma página, o Confluence guarda um instantâneo, e você pode voltar a uma versão anterior. `Version history` ficava no mesmo menu `More actions`.
+- **Templates.** Se é algo que você cria com frequência, a introdução da Atlassian sugere economizar tempo com um template. Nosso guia sobre [como criar um template no Confluence](/pt-BR/blog/confluence-create-template/) mostra como.
+
+## Quem vê o quê
+
+O [artigo da Atlassian sobre a estrutura de permissões](https://support.atlassian.com/confluence-cloud/docs/what-are-confluence-cloud-permissions-and-restrictions/) diz que há três níveis de permissão no Confluence: permissões globais, permissões de espaço e restrições de conteúdo. As permissões globais valem para o Confluence inteiro e são atribuídas pelos administradores do Confluence. Cada espaço tem o próprio conjunto independente de permissões, com o qual os admins do espaço dão ou tiram a permissão de ver, adicionar, editar e excluir conteúdo naquele espaço. E o conteúdo fica aberto para leitura e edição por padrão, mas você pode restringir a leitura ou a edição a certos usuários ou grupos.
+
+O acesso aos espaços está passando para papéis (roles). O [artigo da Atlassian sobre papéis](https://support.atlassian.com/confluence-cloud/docs/what-are-confluences-roles/) diz que o Confluence tem quatro papéis padrão, além da opção de criar papéis personalizados: `Admin` (gerencia tudo no espaço), `Manager` (gerencia pessoas e conteúdo, mas não as configurações), `Collaborator` (adiciona e edita conteúdo no espaço) e `Viewer` (vê e comenta o conteúdo do espaço). No site verificado, o menu `More actions` (•••) ao lado do nome de um espaço na barra lateral listava `Users` em `Space tools`, e as configurações do espaço também tinham um item `Users`; um dos caminhos que o artigo sobre papéis indica é `Space settings` e depois `Users`, e o mesmo artigo diz que, se você não vê essas opções, sua instância ainda não foi habilitada para papéis.
+
+No plano Free nada disso pode ser ajustado: as permissões e restrições não são personalizáveis, e o artigo sobre planos acrescenta que todos que conseguem entrar no Confluence Free podem ver, adicionar e editar espaços e conteúdo. O mesmo artigo aponta uma exceção: um site que passa para o Free vindo de um plano pago, ou do Confluence Data Center, mantém as permissões que já tinha, mas elas continuam sem poder ser alteradas. Nosso guia de [permissões do Confluence](/pt-BR/blog/confluence-cloud-permissions-explained/) detalha as camadas, os convidados e o acesso anônimo.
+
+## Confluence e Jira
+
+O [guia da Atlassian para começar no Confluence](https://www.atlassian.com/software/confluence/resources/guides/get-started/overview) resume a divisão: o Jira ajuda o time a planejar e acompanhar o trabalho dos projetos, e o Confluence organiza as ideias, o conteúdo e os arquivos criados ao longo do caminho. São produtos separados que se conectam quando os dois estão no mesmo site Cloud: o artigo da Atlassian sobre usá-los juntos diz que, então, você pode criar itens de trabalho do Jira sem sair do conteúdo do Confluence em que está trabalhando. Três coisas que um iniciante encontra primeiro:
+
+- **Links do Jira ganham vida.** Segundo a Atlassian, o jeito mais simples de levar um item de trabalho do Jira ao Confluence é colar a URL dele numa página ou documento do Confluence. Um link para um filtro salvo ou uma pesquisa mostra uma lista de itens de trabalho.
+- **Itens de trabalho a partir do texto.** Você pode criar um item de trabalho a partir de um texto destacado, ou vários a partir de uma tabela, sem sair da página.
+- **Páginas vinculadas a itens de trabalho.** O artigo da Atlassian sobre usar Jira e Confluence juntos diz que, quando uma página tem link para um item de trabalho, ou um item de trabalho tem link para a página, o botão `Jira Links` aparece no alto da página ou do documento. No site verificado, uma página vinculada a itens de trabalho não mostrou nenhum botão `Jira Links`, e o painel `Details` da página listava `Jira work items` com uma contagem.
+
+Para times de software, o mesmo artigo também sugere registrar os requisitos com o template `Product requirements` e criar o épico e as histórias do Jira direto desse documento.
+
+## Planos do Confluence: o que cada um acrescenta
+
+O [artigo sobre planos](https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/) descreve quatro planos; os preços estão na [página de preços do Confluence da Atlassian](https://www.atlassian.com/software/confluence/pricing).
+
+- **Free:** para times pequenos de até 10 pessoas que estão começando no Confluence, com espaços e páginas ilimitados e suporte da Atlassian Community. As permissões não podem ser personalizadas (veja Quem vê o quê).
+- **Standard** acrescenta controle das permissões globais, de espaço e de conteúdo, recursos de IA incluindo o Rovo, logs de auditoria, arquivamento, links públicos e residência de dados.
+- **Premium** acrescenta análises de quem viu o conteúdo, Team Calendars, automação, uma chave de admin para contornar restrições de conteúdo, lista de IPs permitidos e armazenamento ilimitado de arquivos.
+- **Enterprise** acrescenta várias instâncias do app, até 150, no mesmo plano e inclui o Atlassian Guard Standard.
+
+O mesmo artigo diz que, no plano Free, você pode testar o Standard por 14 dias e o Premium por 30 dias. Além dos planos, a introdução lembra que o Confluence tem um Marketplace inteiro de apps gratuitos e pagos que acrescentam funções.
+
+## Sua primeira hora no Confluence
+
+1. **Abra ou crie um espaço.** Selecione `Spaces` na barra lateral e depois um espaço ou `Create a space`. Criar um espaço exige a permissão global `Create Space`, dada pelos administradores do Confluence; sem ela, peça a um deles ou comece num espaço que seu time já usa.
+2. **Escreva a visão geral (overview).** Num espaço sob sua responsabilidade, abra a visão geral e selecione `Edit` no canto superior direito. O artigo sobre organizar um espaço sugere incluir ali informações sobre o que há no espaço. Para publicar as mudanças, selecione `Update` no canto superior direito do editor, como indica o artigo da Atlassian sobre conteúdo escrito.
+3. **Adicione conteúdo pelo `+` ao lado de `Content`:** um live doc para anotações que o time vai continuar editando, uma página para algo que você vai publicar e manter. A página fica como rascunho até você publicá-la: segundo o artigo da Atlassian sobre conteúdo escrito, o botão `Publish` fica no canto superior direito da barra de ferramentas do editor. O mesmo artigo diz que, para criar uma página ou um post de blog, você precisa da permissão para adicionar conteúdo naquele espaço; se não conseguir, peça ao admin do espaço.
+4. **Compartilhe.** Selecione `Share` no canto superior direito. No site verificado, o botão `Share` de uma página ficava ao lado de `Edit`, e o artigo sobre live docs diz que você pode rever quem tem acesso para ver e editar o documento a qualquer momento, selecionando `Share` na barra de ferramentas.
+5. **Marque com estrela o que você usa.** O menu `More actions` (•••) de um espaço tem `Star space`, e o de uma página tem `Star`; o artigo da Atlassian sobre conteúdo escrito diz que uma página com estrela fica mais fácil de achar na seção `Starred` da barra lateral.
+
+## Em resumo
+
+O Confluence é o espaço de trabalho da Atlassian para o conhecimento escrito de um time. Os espaços guardam o trabalho, cada um com uma visão geral, um blog e uma árvore de conteúdo. Num espaço você cria páginas (rascunhadas, depois publicadas e versionadas), live docs (sem etapa de publicação, visíveis ao espaço enquanto você digita), posts de blog, quadros brancos, bancos de dados, slides (feitos com o Rovo, que a Atlassian lista nos planos Standard, Premium e Enterprise), Smart Links e pastas. O acesso tem três níveis, permissões globais, permissões de espaço e restrições de conteúdo, e o acesso aos espaços está passando para quatro papéis padrão; no plano Free, para até 10 pessoas, as permissões não podem ser personalizadas. Links do Jira ganham vida numa página, e itens de trabalho podem ser criados a partir de um texto destacado. Comece com um espaço, sua visão geral e um live doc, e depois compartilhe.

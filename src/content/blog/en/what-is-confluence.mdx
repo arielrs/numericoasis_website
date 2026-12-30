@@ -1,0 +1,120 @@
+---
+lang: en
+translationKey: what-is-confluence
+title: "What is Confluence? Spaces, pages, live docs and the rest, explained"
+metaTitle: "What is Confluence? A plain guide to the basics"
+description: "What is Confluence? Atlassian's workspace for a team's written knowledge. How spaces organize it, what pages, live docs, blog posts, whiteboards, databases, slides, Smart Links and folders are for, who can see what, how it works with Jira, and what each plan adds."
+metaDescription: "What is Confluence? How spaces organize a team's knowledge, what pages, live docs, whiteboards and databases are for, who sees what, and the link to Jira."
+pubDate: 2026-12-30
+tags: ["confluence-governance", "atlassian-cloud", "how-to"]
+author: team
+heroImage: ../../../assets/blog/what-is-confluence.jpg
+heroImageAlt: 'Flat illustration: a cream background with a wide light grey tray holding three objects side by side, a stack of blank cream sheets with a navy folded corner, a teal board on short legs covered with nine orange and gold sticky notes, and a navy grid like an empty table, with dotted peach arcs linking them and a teal and peach wave along the bottom.'
+draft: false
+---
+*Confluence is where a team writes its work down and keeps it findable: documentation, plans, meeting notes and decisions, organized into spaces. Here is what each part is for.*
+
+What is Confluence? It is Atlassian's workspace for a team's written knowledge. [Atlassian's introduction to Confluence Cloud](https://support.atlassian.com/confluence-cloud/docs/what-is-confluence-cloud/) calls it "a collaboration tool that brings people, knowledge, and ideas together in a shared workspace". Work lives in spaces, and in a space you create pages, live docs, blog posts, whiteboards, databases, slides and more. This guide covers Confluence Cloud: how spaces organize content, what each content type is for, how a page differs from a live doc, who can see what, how Confluence works with Jira, and what each plan adds. The guide's descriptions of the screens come from a Confluence Cloud site checked in December 2026 ("the site checked" below).
+
+## What is Confluence used for?
+
+Atlassian's introduction gives the range: "Create anything from meeting notes and product requirements to marketing plans and HR policies." Its [article on spaces](https://support.atlassian.com/confluence-cloud/docs/what-is-a-space/) says most teams use spaces "to aid collaboration or as a knowledge base for important information". In practice that means:
+
+- **Documentation and policies** that people come back to for months. Atlassian's [article on organizing a space](https://support.atlassian.com/confluence-cloud/docs/organize-your-space/) says to create versioned content "like documentation or a policy that you want to serve as a source of truth" and publish it as a page.
+- **Working documents** that change every week, such as meeting notes and project plans, which the same article suggests writing as live docs.
+- **Team news**, posted to the space's blog.
+- **Help articles for a service desk.** Atlassian's [article on using Jira and Confluence together](https://support.atlassian.com/confluence-cloud/docs/use-jira-and-confluence-together/) says that when Jira Service Management customers search in the customer portal, "pages in the linked knowledge base space will be suggested". Our guide to a [Jira Service Management knowledge base](/blog/jsm-knowledge-base-with-confluence/) covers that setup.
+
+## Spaces: how Confluence is organized
+
+Atlassian defines a space as "a container where you and your team create, store, and collaborate on work related to a team, shared project, or initiative", and tells you to "Create as many spaces as you need". The introduction lists what a space has: "An overview on which you can keep information about your team or project", "A blog, which you can use for announcements and updates", and pages and live docs, which you organize "in a hierarchy or using labels". The overview is the space's front page: [Atlassian's article on navigating spaces](https://support.atlassian.com/confluence-cloud/docs/navigate-spaces/) calls it "the first page you'll see when you visit the space".
+
+The hierarchy is the content tree in the space's sidebar: pages and live docs nest, "so every one can have its own sub, or “child”, items", in the words of the article on organizing a space. Labels are keywords you add to pages, live docs, blog posts and attachments, so related content can be found wherever it sits in the tree.
+
+On the site checked, Confluence's sidebar listed For you, Templates, Recent, Starred, Spaces and Apps at the top. With a space open, it showed the space's name, then Shortcuts, Content (a Search by title box above the content tree), Blogs and Calendars. Selecting Spaces opened a list of spaces followed by View all spaces, Create a space and Import from other tools. [Atlassian's article on creating a space](https://support.atlassian.com/confluence-cloud/docs/create-a-space/) says "your account must have the Create Space global permission" (a Confluence-wide permission that Confluence administrators assign), and that each space gets a space key, "a short unique identifier that forms part of the URL for a space". To find anything else, use the search box in the top bar ("Search across all your apps" on the site checked).
+
+## What you can create in a space
+
+To add something to a space, hover over Content in the space's sidebar and select +, the route [Atlassian's article on folders](https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/) gives too. On the site checked, the menu offered Create with Rovo (Rovo is Atlassian's AI), then Live Doc, Page, Whiteboard, Database, Slides, Smart Link and Folder:
+
+![Confluence Cloud space sidebar for a demo space, Test Space A, showing Shortcuts, Content with a Search by title box and three demo pages, Blogs and Calendars, with the menu opened by the + beside Content listing Create with Rovo, Live Doc, Page, Whiteboard, Database, Slides, Smart Link and Folder](../../../assets/blog/screens/confluence-space-create-menu.webp)
+
+| Type | Use it for | How Atlassian describes it |
+|---|---|---|
+| Page | Documentation, policies, anything you publish and then keep up to date | For "structured content that you publish and update over time with version history" ([written content](https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/)) |
+| Live doc | Meeting notes, plans, anything the team edits together | "Any changes made to a live doc are automatically saved and reflected to all viewers in real time." ([live docs](https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/)) |
+| Blog post | Announcements and updates | Blog posts "let you publish timely news and updates" ([written content](https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/)) |
+| Whiteboard | Brainstorms, retrospectives, diagrams | "one infinite canvas to explore your ideas" ([whiteboards](https://support.atlassian.com/confluence-cloud/docs/create-and-edit-confluence-whiteboards/)) |
+| Database | Trackers and lists with fields, such as who does what and by when | Databases "allow teams to store and organize structured data in one place" ([databases](https://support.atlassian.com/confluence-cloud/docs/get-started-with-confluence-databases/)) |
+| Slides | A presentation drafted from a prompt or from your content | "an AI-generated presentation you can create and edit directly in Confluence" ([slides](https://support.atlassian.com/confluence-cloud/docs/create-ai-generated-slides-with-rovo/)) |
+| Smart Link | A link to work in another app, kept in the content tree | They "let you link content directly in your content tree" ([Smart Links](https://support.atlassian.com/confluence-cloud/docs/get-started-with-smart-link-embeds/)) |
+| Folder | Grouping items, with nothing written in the container itself | Folders "are simple containers, without any information or context built into the container itself" ([folders](https://support.atlassian.com/confluence-cloud/docs/use-folders-to-organize-your-work/)) |
+
+A few details the table leaves out:
+
+- **Blog posts** were not in the + menu on the site checked: they have their own Blogs item in the space's sidebar.
+- **Live docs** depend on the space: the article on live docs says "Live docs can be turned on or off in any given space by admins."
+- **Whiteboards** connect to Jira: Atlassian's article on whiteboards says you can "Quickly turn sticky notes and shapes into single or multiple Jira work items".
+- **Databases** show their entries as a table, cards or a board, and a page or live doc can show one too: Atlassian's article on databases says entries "can be added directly to or modified when viewing a database linked on a page or live doc".
+- **Slides** start from Rovo: the article on slides says "Slides are an AI-native content type. You start by interacting with Rovo". Atlassian's [article on plans](https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/) lists "AI features, including Rovo" in the Standard, Premium and Enterprise plans, and the article on slides adds that slides consume Rovo credits.
+- **Folders** come only from the content tree. The article on folders says: "It is not possible to add a folder using the global create button."
+
+The blue Create button in the top bar works differently. On the site checked, selecting Create opened a Rovo dialog, "What will you create today?", where you describe what you want, and the arrow beside the button listed Live Doc, Page, Whiteboard, Database, Slides and More. A tip on the site read "We're evolving how work starts", and Atlassian's article on written content says that selecting Create opens "a drop-down menu", so on your site the button may open that menu instead of the Rovo dialog. The + beside Content has one advantage, in Atlassian's words: "Adding content contextually puts it where you want it to live from the start."
+
+## Page or live doc: which one?
+
+Both hold written content. Atlassian's rule of thumb, from its article on organizing a space: a live doc for "content that’s highly collaborative and continuously evolving, like meeting notes or project planning", a published page for versioned content such as documentation or a policy, and a blog post for news that belongs to its moment. The difference between the first two is publishing:
+
+- **A page** starts as a draft, and Atlassian's article on written content says of drafts: "No one can find or view your drafts unless you take specific actions to collaborate with them." When the draft is ready you publish it, and later edits are published as updates: "Confluence creates a new version of your work each time you edit and update."
+- **A live doc** has no draft and no publish step. Changes save as you type and everyone with access sees them, and the article on live docs warns: "Whenever you create a new live doc, it is immediately visible in the sidebar, and anyone with access to the space can see it." It adds that "You can make it private anytime."
+
+You can switch later. The article on live docs describes Convert to page in a live doc's More actions menu and Convert to live doc for a published page; on the site checked, a published page's More actions (•••) menu, at the top right, held a Convert item. One catch from the same article: once a page becomes a live doc, "comments at the footer of the page will not be visible in your live doc", though they come back if it is converted and published again.
+
+## Working together on content
+
+- **Comments.** [Atlassian's article on comments](https://support.atlassian.com/confluence-cloud/docs/comment-on-pages-and-blog-posts/) describes general comments, which apply to the whole page, live doc or blog post, and inline comments on a highlighted part. For an inline comment: "Highlight the text you want to comment on", then "Select Comment from the floating toolbar that appears above the highlighted text".
+- **Mentions and tasks.** Mention someone with @ and they get a notification; mention them in a task and, says the article on organizing a space, the task is assigned to them.
+- **Watching.** The article on organizing a space says: "Watching any content means that you will receive email notifications for all edits, deletions, attachments or comments made to that content." On the site checked, Watch settings was in a page's More actions menu.
+- **Versions.** Atlassian's introduction says that "every time you upload a new version of a file, make realtime changes to a live doc, or update a page, Confluence saves a snapshot of that", and you can go back to an earlier one. Version history was in the same More actions menu.
+- **Templates.** Atlassian's introduction advises: "If it's something you have to create regularly, save time and create it as a template." Our guide on [how to create a template in Confluence](/blog/confluence-create-template/) shows how.
+
+## Who can see what
+
+[Atlassian's article on the permissions structure](https://support.atlassian.com/confluence-cloud/docs/what-are-confluence-cloud-permissions-and-restrictions/) says: "There are three levels of permissions in Confluence: global permissions, space permissions, and content restrictions." Global permissions are Confluence-wide and set by Confluence administrators. Each space "has its own independent set of permissions", which its space admins use to grant or take away permission "to view, add, edit, and delete content within that space". And "Content is open to viewing or editing by default, but you can restrict either viewing or editing to certain users or groups if you need to."
+
+Space access is moving to roles. [Atlassian's article on roles](https://support.atlassian.com/confluence-cloud/docs/what-are-confluences-roles/) says "Confluence has four default roles, as well as the ability to define custom roles": Admin ("Manages everything in the space."), Manager ("Manages people and content but not settings."), Collaborator ("Adds and edits content in the space.") and Viewer ("Views and comments on content in the space."). On the site checked, the More actions (•••) menu next to a space's name in the sidebar listed Users under Space tools, and the space's settings had a Users item too; the article on roles gives one way in as Space settings, then Users, and says: "If you don't see these options, your instance hasn’t been enabled for roles yet."
+
+On the Free plan none of this can be tuned: "Permissions and restrictions aren’t customizable on the Free plan", and the article on plans adds that "Everyone who can log in to your Confluence Free instance can view, add, and edit spaces and content." The same article notes an exception: a site that moves to Free from a paid plan, or from Confluence Data Center, keeps its existing permissions, though they still can't be changed. Our guide to [Confluence permissions](/blog/confluence-cloud-permissions-explained/) covers the layers, guests and anonymous access in detail.
+
+## Confluence and Jira
+
+[Atlassian's getting-started guide to Confluence](https://www.atlassian.com/software/confluence/resources/guides/get-started/overview) sums up the split: "Jira helps your team plan and track project work, and Confluence organizes the ideas, content, and files you create along the way." They are separate products that connect when both are on the same Cloud site: Atlassian's article on using them together says that then you can "create Jira work items without leaving the Confluence content you're working on". Three things a beginner meets first:
+
+- **Jira links become live.** "The simplest way to add a Jira work item to Confluence is to paste a Jira URL on a Confluence page or doc." A link to a saved filter or a search shows a list of work items instead.
+- **Work items from text.** You can create a work item from highlighted text, or several from a table, without leaving the page.
+- **Pages linked to work items.** Atlassian's article on using Jira and Confluence together says that when a page links to a work item, or a work item links to the page, "the Jira Links button appears at the top of the Confluence page or doc". On the site checked, a page linked to work items showed no Jira Links button, and the page's Details panel had a row labeled Jira work items, with a count.
+
+For software teams, the same article suggests capturing requirements with the Product requirements template, then creating the Jira epic and stories right from that document.
+
+## Confluence plans: what each one adds
+
+The [article on plans](https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/) describes four plans; prices are on [Atlassian's Confluence pricing page](https://www.atlassian.com/software/confluence/pricing).
+
+- **Free:** "The Free plan is for small teams of up to 10 people who are just getting started with Confluence", with "Unlimited spaces and pages" and support from the Atlassian Community. Permissions can't be customized (see Who can see what).
+- **Standard** adds "Control of global, space, and content permissions", "AI features, including Rovo", audit logs, archiving, public links and data residency.
+- **Premium** adds analytics on who viewed content, Team Calendars, automation, an admin key to bypass content restrictions, IP allowlisting and unlimited file storage.
+- **Enterprise** adds "Multiple app instances, up to 150, in the same plan" and includes Atlassian Guard Standard.
+
+The same article says that "If you’re on the Free plan, you can try the Standard plan for 14 days and the Premium plan for 30 days." Beyond the plans, the introduction notes that "Confluence has an entire Marketplace of free and paid apps that let you add extra functionality to it".
+
+## Your first hour in Confluence
+
+1. **Open or create a space.** Select Spaces in the sidebar, then a space or Create a space. Creating a space needs the Create Space global permission, which Confluence administrators grant; without it, ask one of them, or start in a space your team already uses.
+2. **Write the overview.** In a space you look after, open its overview and select Edit at the top right. The article on organizing a space suggests "including information about what is in your space" there. To publish your changes, "select Update from the top right corner of the editor", in the words of Atlassian's article on written content.
+3. **Add content with the + beside Content:** a live doc for notes the team will keep editing, a page for something you will publish and maintain. A page stays a draft until you publish it: Atlassian's article on written content puts the Publish button at "the top right corner of the editor toolbar". The same article says "To create a page or blog post, you need the Add content permissions for that space"; if you can't add content, ask the space's admin.
+4. **Share it.** Select Share at the top right. On the site checked, a page's Share button sat next to Edit, and the article on live docs says you can review "who has access to view and edit your doc at any time by selecting Share on the toolbar".
+5. **Star what you use.** A space's More actions (•••) menu has Star space, and a page's has Star; Atlassian's article on written content says a starred page is easier to find "from the Starred section of the sidebar".
+
+## The short version
+
+Confluence is Atlassian's workspace for a team's written knowledge. Spaces hold the work, each with an overview, a blog and a content tree. In a space you create pages (drafted, then published and versioned), live docs (no publish step, visible to the space as you type), blog posts, whiteboards, databases, slides (made with Rovo, which Atlassian lists in the Standard, Premium and Enterprise plans), Smart Links and folders. Access has three levels, global permissions, space permissions and content restrictions, and space access is moving to four default roles; on the Free plan, for up to 10 people, permissions can't be customized. Jira links come alive on a page, and work items can be created from highlighted text. Start with a space, its overview and a live doc, then share it.
