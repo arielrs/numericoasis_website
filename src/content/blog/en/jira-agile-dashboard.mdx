@@ -1,0 +1,117 @@
+---
+lang: en
+translationKey: jira-agile-dashboard
+title: "Jira dashboard for Scrum masters: sprint gadgets, filters and a wallboard"
+metaTitle: "Jira dashboard for Scrum masters: sprint setup"
+description: "A Jira dashboard for Scrum masters, built from what Jira Cloud includes: which kind of dashboard to create, the three sprint gadgets, saved filters for flagged, blocked and unassigned work, sharing, automatic refresh and a wallboard for the stand-up."
+metaDescription: "A Jira dashboard for Scrum masters: the three sprint gadgets, saved filters for flagged and blocked work, sharing, and a wallboard for the daily stand-up."
+pubDate: 2026-12-31
+tags: ["jira-administration", "atlassian-cloud", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-agile-dashboard.jpg
+heroImageAlt: 'Flat illustration: a cream background with a wide light grey panel like a wall screen holding four tiles, a falling line of navy dots on two axes like a burndown, a bar split into teal and orange blocks above a grey one, a calendar of gold squares, and a list of navy strips with a small orange flag, with a teal and peach wave along the bottom.'
+draft: false
+---
+*Before the stand-up, a Scrum master wants three answers: how much work is left, what is stuck, and how many days remain. Jira Cloud has a gadget or a saved filter for each.*
+
+A Jira dashboard for Scrum masters puts the running sprint on one page: the burndown, the days left, and short lists of the work that needs a conversation. This guide builds one in Jira Cloud with what Jira includes: which kind of dashboard to create, the three sprint gadgets, the saved filters that feed the rest, who can see it, and how to show it on the team's screen. The guide's descriptions of the screens come from a Jira Cloud site checked in December 2026 ("the site checked" below).
+
+## Jira dashboard for Scrum masters: classic or new?
+
+Jira now offers two kinds. On the site checked, the Create dashboard button opened a window titled "Create a new dashboard", with a blank new dashboard, three templates (Space and team overview, DevOps overview and My work) and a button labeled Create a classic Jira Dashboard.
+
+[Atlassian's article comparing the two](https://support.atlassian.com/jira-software-cloud/docs/move-to-the-new-dashboard-experience/) says: "New dashboards are the right choice for almost everything. Stick to classic Jira dashboards if you need a wallboard or want to embed a dashboard in a Confluence page." The same article describes the classic kind as "The gadget-based Jira dashboard. Around 30 built-in gadgets, driven by saved filters and JQL."
+
+For a sprint dashboard, we suggest the classic kind, for two reasons:
+
+- **The sprint gadgets are classic gadgets.** On the site checked, a search for "sprint" in a classic dashboard's gadget list returned three: Days remaining in sprint gadget, Sprint burndown gadget and Sprint health gadget. (This guide did not check new dashboards for a sprint widget; the comparison article says "most gadgets have a direct widget equivalent in new dashboards".)
+- **The stand-up screen is a wallboard.** The comparison article lists wallboard mode among the things that "haven't moved across to the new dashboard experience yet".
+
+New dashboards can answer a different question: how sprints compare with each other. The section on reports below comes back to new dashboards. The comparison article also says that "most teams run both for a while".
+
+## Before you start
+
+- **A Scrum board whose sprint has started.** On the site checked, each of the three sprint gadgets stores a board and a sprint, so each gadget follows one team's board.
+- **Permission to create the dashboard and add gadgets.** Atlassian's [article on classic dashboards](https://support.atlassian.com/jira-software-cloud/docs/create-and-edit-dashboards/) says "Any Jira user can create a dashboard." Its [article on widgets and gadgets](https://support.atlassian.com/jira-software-cloud/docs/add-edit-and-manage-widgets-and-gadgets/) says "You must be a space admin to add widgets to your classic Jira dashboard." The two articles don't say the same thing, so if you can create the dashboard but can't add gadgets, ask your Jira admin.
+
+## Step 1: Create the dashboard
+
+1. Select **Dashboards** in the sidebar, then the **Create dashboard** button on the Dashboards page.
+2. In the "Create a new dashboard" window, select **Create a classic Jira Dashboard**.
+3. Give it a name the team will recognize, such as "Mobile team: current sprint". On the site checked, Name was the only required field, with Description below it.
+4. Set who sees it. Viewers and Editors both started as Private, "Only you". For Viewers, the picker offered Space, Group, My organization, User and Private: choose the team's space or group, then **Add**. The article on classic dashboards adds: "If your space or group isn't listed in the Viewers or Editors field, start typing keywords to search." Keep Editors to the people who maintain the dashboard: the article on widgets and gadgets says "If you have permission to update a shared dashboard, the other people with access to the dashboard will see your changes, too."
+5. Select **Save**. To change the sharing later, the article on classic dashboards gives "More actions (•••), then Rename or share", which matched the dashboard's ••• menu on the site checked.
+
+## Step 2: Add the three sprint gadgets
+
+Open the classic dashboard you just saved (Dashboards in the sidebar, View all dashboards, then its name) and select **Edit**. Use your own dashboard, not the Default dashboard: on the site checked, the Default dashboard's Edit led to Jira admin settings, with the note "Changes made here will affect all users using the default dashboard." On a custom dashboard, edit mode showed Add gadget, Change layout and Done. Select **Add gadget** (the list may already be open), type *sprint* in its search box, and select **Add** under each of the three gadgets:
+
+![The Add a Gadget panel in Jira Cloud with "sprint" typed in its search box, filtered to three results tagged Jira and Wallboard, each with an Add button: Days remaining in sprint gadget, Display days remaining in a sprint; Sprint burndown gadget, Chart remaining work in a sprint; Sprint health gadget, Display a snapshot of sprint health](../../../assets/blog/screens/jira-add-gadget-sprint.webp)
+
+The article on widgets and gadgets says: "The gadgets that you add will appear at the top of the leftmost column on your dashboard. You can configure each gadget to customize the data displayed and how often it refreshes." On the site checked, each sprint gadget opened with its own settings and a **Save** button inside it. The settings included a **Board** list, which already showed a board, not necessarily the team's, and a **Sprint** list set to Next Sprint Due (auto) by default; once a board was chosen, the Sprint list also offered that board's running sprint by name. In each gadget, choose the team's board, then that board's running sprint, and select that gadget's **Save**; when all three show their content, select **Done**. Only Sprint health showed the sprint's name after **Save**; its **Show sprint name** box was ticked by default and the other two's were not (this guide did not try ticking them).
+
+This guide did not check which sprint Next Sprint Due (auto) picks, nor what a gadget shows once its sprint is completed. Once the next sprint has started, select **Edit** and, in each of the three sprint gadgets, select **Configure** in its More actions (•••) menu: on the site checked, that reopened the gadget's settings, and the Sprint list of Days remaining in sprint and Sprint health showed Next Sprint Due (auto) again, though the running sprint had been saved. Choose the new sprint in the **Sprint** list and select that gadget's **Save**; if the list does not offer it, select **Cancel** and check on the board that the sprint has started (on the site checked, the list offered the board's running sprint but not one that had not started). When all three are updated, select **Done**. [Atlassian's list of gadgets](https://support.atlassian.com/jira-cloud-administration/docs/use-dashboard-gadgets/) describes the three this way:
+
+| Gadget | Atlassian's description | What it gives the stand-up |
+|---|---|---|
+| Days remaining in sprint | "Displays days remaining in a sprint." | The countdown, at the top of the page |
+| Sprint burndown | "Sprint burndown chart to track remaining work." | How the remaining work goes down over the sprint |
+| Sprint health | "Visual snapshot of the health of a sprint." | A quick look at the sprint as a whole |
+
+The board also has its own Burndown Chart report. Atlassian's [article on that report](https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-burndown-chart/) gives three points worth knowing, written for the report rather than the gadget: it says "The vertical axis represents the estimation statistic that you have configured for your board", that "Story Points on subtasks are not included in the Burndown Chart", and that "If the grey 'Guideline' line does not show, the sprint may have been started before any work items were assigned to it."
+
+## Step 3: Saved filters for the work that needs a conversation
+
+A burndown shows how much is left, not which work items are stuck. For those, save a few searches as filters and show each one in a **Filter results** gadget ("Displays the results when you filter work items", in Atlassian's list of gadgets). Atlassian's [article on saving searches](https://support.atlassian.com/jira-software-cloud/docs/save-your-search-as-a-filter/) lists "Display the search results in a dashboard gadget" among the things a filter is for.
+
+To save one, select the search bar in the top navigation, then **Work items (JQL)**: on the site checked, that opened the work item search in JQL mode. Replace the query with one from the table below, select **Search**, then **Save filter**. Start each new filter from the search bar: with a saved filter open, the **Save** button would "overwrite the current search criteria of the filter with the updated criteria", in the words of Atlassian's [article on managing filters](https://support.atlassian.com/jira-software-cloud/docs/manage-filters/). The Save filter dialog asked for a Name and had its own Viewers and Editors, both Private by default:
+
+- **Viewers:** set them to the dashboard's space or group. The article on managing filters says a Private filter "can only be viewed or edited by the owner and Jira admins", so the rest of the team could not view the filter behind the gadget.
+- **Editors:** keep them to yourself, since anyone who can edit the filter can change what its gadgets show.
+- **If sharing is not offered:** the same article says "You can only share filters with groups or roles of which you're a member." and "If you can't see the filter's sharing configuration, you'll need your Jira administrator to give you the Create Shared Object global permission."
+
+The queries use JQL's `project` field to pick the space, so replace `APP` with your space's key. If several teams' boards share the space, these filters also list work items from the other teams' sprints.
+
+| Filter | JQL | What it lists |
+|---|---|---|
+| Sprint: all work | `project = APP AND sprint in openSprints() ORDER BY Rank ASC` | Everything in the running sprint, in rank order |
+| Sprint: flagged | `project = APP AND sprint in openSprints() AND Flagged = Impediment` | Work someone flagged |
+| Sprint: blocked | `project = APP AND sprint in openSprints() AND workItemLinkType = "is blocked by" AND statusCategory != Done` | Unfinished work linked as blocked by other work |
+| Sprint: no assignee | `project = APP AND sprint in openSprints() AND statusCategory != Done AND assignee is EMPTY` | Unfinished work nobody has picked up |
+| Sprint: quiet | `project = APP AND sprint in openSprints() AND statusCategory = "In Progress" AND updated <= "-2d"` | Work in progress not updated for two days or more |
+| Sprint: carried over | `project = APP AND sprint in openSprints() AND sprint in closedSprints()` | Work that was already in a completed sprint |
+| Future sprints | `project = APP AND sprint in futureSprints() ORDER BY Rank ASC` | Work in sprints that haven't started yet, for refinement |
+
+Why these work, from Atlassian's articles on [JQL functions](https://support.atlassian.com/jira-software-cloud/docs/jql-functions/) and [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/):
+
+- `openSprints()` finds work items "assigned to a sprint that was started, but has not yet been completed", and `futureSprints()` those in "a sprint that hasn't been started yet".
+- The carried-over filter relies on a line from the article on JQL functions: "It is possible for a work item to belong to both a completed Sprint(s) and an incomplete Sprint(s)."
+- `Flagged = Impediment` comes from Atlassian's [article on flagging](https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/), which says you flag a work item "to indicate that it's important or blocked", and that the flag is stored in a custom checkbox field called Flagged, "which has only one value: Impediment".
+- The article on JQL fields gives `workItemLinkType = "is blocked by"` for work items "that are blocked by other work items", and for relative dates such as `-2d` it says "Be sure to use quote-marks".
+
+Every query above passed Jira's strict JQL check on the site checked. If the team's board covers more than one space, list them all, as in `project in (APP, WEB)`; our guide to [one Jira board for several spaces](/blog/jira-board-multiple-projects/) covers that setup, and our [JQL queries for administrators](/blog/jira-jql-queries-for-administrators/) has more patterns.
+
+To show a filter on the dashboard, open the dashboard, select **Edit**, then **Add gadget**, type *filter results* and select **Add** under Filter results, then choose the saved filter in the gadget's settings. On the site checked, the Filter results gadget stores a saved filter and a number of results to show (10 by default).
+
+Two more gadgets work well on the "Sprint: all work" filter. A **Pie chart** grouped by assignee shows who holds how much of the sprint: Atlassian's list of gadgets says its work items "can be grouped by any statistic type (e.g. Status, Priority, Assignee, etc)". **Two dimensional filter statistics** "Displays tabular data based on a filter": a table that crosses two fields of the filter's work items.
+
+## Step 4: Arrange it and put it on the team's screen
+
+A layout to start from: the days remaining and sprint health gadgets in the top row, the burndown under them, then the filter lists, most urgent first (flagged, blocked, no assignee, quiet), with the pie chart at the end.
+
+- **Layout.** In edit mode, select **Change layout** to pick the number of columns (the article on classic dashboards gives "three columns instead of two" as an example). On the site checked, each gadget had a drag handle beside its title for moving it. Select **Done** when you finish.
+- **Automatic refresh.** The dashboard's ••• menu had Configure automatic refresh on the site checked. Atlassian's [article on custom dashboards](https://support.atlassian.com/jira-cloud-administration/docs/configure-custom-dashboards/) says to "Enter the frequency of refresh you’d like in minutes." Then select **Save**.
+- **The wallboard.** In the same menu, select **View as wallboard**. Atlassian's [article on wallboards](https://support.atlassian.com/jira-software-cloud/docs/set-up-a-wallboard/) says: "A wallboard is full-screen display of a dashboard. It hides any navigation menus and rotates through the gadgets of the dashboard." On the site checked, the three sprint gadgets carried a Wallboard tag in the gadget list (screenshot above), and the list's Wallboard category held 5 of the 33 gadgets. This guide did not check what that tag changes or how any gadget looks on a wallboard, the sprint gadgets included, so try View as wallboard once before the first stand-up. A Scrum master with several teams can set up a wallboard slide show (Configure wallboard slide show, in the ••• menu of a dashboard you can edit), which the same article says "lets you rotate through multiple dashboards", with one limit: "you can only configure one wallboard slide show".
+- **A link for the sprint review page.** Atlassian's [article on sharing dashboards in Confluence](https://support.atlassian.com/jira-software-cloud/docs/share-jira-dashboards-in-confluence/) says to select the link icon in the dashboard's top section and paste the link into a Confluence page, where "It will render as a Smart Link in embed view."
+
+## What stays in the space's reports
+
+There was no velocity gadget on the site checked: a search for "velocity" in the gadget list returned "No gadgets matched your search." The velocity chart is one of the space's reports. Atlassian's [article on the velocity chart](https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-velocity-chart/) says it "displays the average amount of work a scrum team completes during a sprint" and opens from the space's sidebar: "Reports then Velocity Chart". On the site checked, a company-managed Scrum space's Reports page listed Velocity Chart under a More reports button, along with Burndown Chart and Sprint Report. The [article on the sprint report](https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-sprint-report/) calls that report "useful for your Sprint Retrospective meetings, and also for mid-sprint progress checks."
+
+Both articles are written for company-managed spaces. Team-managed spaces have their own [velocity report](https://support.atlassian.com/jira-software-cloud/docs/what-is-the-velocity-report/), which, in Atlassian's words, needs the Sprints feature: "To use this report, you must enable the Sprints feature." Our guide to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) explains the difference.
+
+For sprint-by-sprint numbers on a dashboard, this is where new dashboards come in. Atlassian's [article on metrics](https://support.atlassian.com/jira-software-cloud/docs/use-metrics-in-a-new-dashboard/) lists "Total story points" and "Count of work items" among the Jira metrics, and its [article on groups and segments](https://support.atlassian.com/jira-software-cloud/docs/create-groups-and-segments-in-new-dashboards/) says the Sprint group "Breaks down Jira metrics by sprint. Sprint is available when the selected Jira space and metric contain sprint data."
+
+## The short version
+
+Create a classic dashboard (Dashboards, Create dashboard, Create a classic Jira Dashboard), share it with the team's space or group, and add the three sprint gadgets: Days remaining in sprint, Sprint burndown and Sprint health, each set to the team's board and sprint. Save a handful of filters for the running sprint (flagged, blocked, no assignee, in progress but quiet for two days, carried over), share them like the dashboard, and show each in a Filter results gadget. Turn on automatic refresh, use View as wallboard for the stand-up, and leave velocity and the sprint report to the space's Reports. New dashboards, which can break metrics down by sprint, sit well alongside it.
