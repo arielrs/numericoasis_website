@@ -1,0 +1,114 @@
+---
+lang: es
+translationKey: jira-epic-story-task
+title: "Diferencia entre épica, historia y tarea en Jira: qué tipo usar y cómo encajan"
+metaTitle: "Jira: diferencia entre épica, historia y tarea"
+description: "Épica, historia y tarea en Jira, con error y subtarea también: para qué sirve cada tipo de trabajo, los tres niveles en los que están, cómo enlazarlos con el campo Parent, cómo elegir entre historia y tarea, cómo cambiar el tipo después y cómo encontrar cada uno con JQL."
+metaDescription: "Jira: diferencia entre épica, historia y tarea, los tres niveles, cómo enlazarlos con el campo Parent y cómo cambiar el tipo o buscar cada uno con JQL."
+pubDate: 2027-01-02
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-epic-story-task.jpg
+heroImageAlt: 'Ilustración plana: un fondo crema con una caja abierta y ancha de color verde azulado que guarda tres tarjetas redondeadas de pie, una al lado de otra, azul marino a la izquierda, naranja en el centro y gris claro a la derecha, tres cuadraditos dorados en fila en el suelo delante de la caja y una ola verde azulada y melocotón en el borde inferior.'
+draft: false
+---
+*Una épica agrupa otro trabajo, una historia o una tarea es el trabajo en sí, y una subtarea es un trozo de él. La elección más difícil es entre historia y tarea, y Jira pone las dos en el mismo nivel.*
+
+La diferencia entre épica, historia y tarea en Jira es de tamaño y de punto de vista: una épica es un trabajo grande, a menudo hecho de varios elementos de trabajo más pequeños; una historia describe una función o un requisito desde el punto de vista del usuario; y una tarea es un trabajo que hay que hacer, como una acción concreta o un trabajo técnico, y no un objetivo del usuario. Historia y tarea están en el mismo nivel, por debajo de la épica, con el error (`Bug`) al lado y las subtareas debajo. En Jira Cloud son tipos de trabajo (`work types`, antes llamados `issue types`), y cada espacio (antes llamado proyecto) ofrece su propio conjunto. Esta guía explica para qué sirve cada uno, cómo encajan los niveles, cómo enlazarlos, cómo elegir entre historia y tarea, cómo cambiar el tipo después y cómo encontrar cada uno con JQL. Los nombres de menús, botones y tipos aparecen en inglés, como en la interfaz en inglés y en las páginas de Atlassian citadas aquí.
+
+## Diferencia entre épica, historia y tarea en Jira: los cinco tipos
+
+La [introducción a los elementos de trabajo de Jira](https://www.atlassian.com/software/jira/guides/issues/overview), de Atlassian, define los tipos predeterminados con un mismo ejemplo de principio a fin, un puesto de limonada. Sus definiciones y ejemplos, con el nivel de cada tipo según la página de la jerarquía (consulta la sección siguiente):
+
+| Tipo | Nivel | Qué representa | Ejemplo de Atlassian |
+|---|---|---|---|
+| `Epic` (épica) | 1 | Un trabajo grande, a menudo hecho de varios elementos de trabajo | Montar un puesto de limonada |
+| `Story` (historia) | 0 | Una función o un requisito descrito desde el punto de vista del usuario | Que los clientes puedan pagar con tarjeta |
+| `Task` (tarea) | 0 | Un trabajo que hay que hacer | Comprar vasos y limones |
+| `Bug` (error) | 0 | Un problema o fallo que hay que corregir | El cajón de la caja registradora no se abre |
+| `Subtask` (subtarea) | -1 | Una parte más pequeña y detallada de un elemento de trabajo estándar | Exprimir los limones |
+
+Cuáles de ellos ofrece un espacio de forma predeterminada depende de la clase de espacio. La página de Atlassian sobre [qué son los tipos de trabajo](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/) enumera `Epic`, `Bug`, `Story`, `Task` y `Subtask` para los espacios de software, mientras que los espacios de negocio traen de forma predeterminada un solo tipo estándar, `Task`, más `Subtask` por debajo. En un espacio de negocio, por tanto, de entrada no hay que elegir entre historia y tarea.
+
+## Cómo encajan los niveles
+
+La página de Atlassian sobre [configurar la jerarquía de tipos de trabajo](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/) dice que Jira empieza con tres niveles: el nivel 1 para los trabajos más grandes (llamado `Epic` de forma predeterminada), el nivel 0 para los elementos de trabajo estándar (llamado `Story`) y el nivel -1 para los trabajos más pequeños (llamado `Subtask`). En un sitio de Jira Cloud revisado en diciembre de 2026, la página `Work type hierarchy`, que un administrador de Jira abre desde `Settings`, después `Work items` y después `Work type hierarchy`, mostraba qué hay en cada nivel: el tipo `Epic` en el nivel `Epic`, `All other standard work types` en el nivel `Story` y `All subtask work types` en el nivel `Subtask`. Es decir, el nivel llamado `Story` guarda todos los demás tipos estándar, tarea y error incluidos.
+
+![Página Work type hierarchy de Jira Cloud: tres niveles, Epic con el tipo Epic, Story con All other standard work types y Subtask con All subtask work types, la nota Try Jira Premium to expand the hierarchy beyond the epic level y el aviso de que los cambios se aplican a todos los espacios gestionados por la empresa](../../../assets/blog/screens/jira-work-type-hierarchy.webp)
+
+Padre e hijo (`parent` y `child`) describen cómo se enlazan los niveles. La introducción resume la regla en una frase: cualquier tipo puede ser padre e hijo a la vez, con una excepción, la subtarea, que solo puede ser hija, porque no hay nada por debajo de ella en la jerarquía. La página sobre los tipos de trabajo da el caso predeterminado: como padre, una épica puede tener historias, tareas y errores como hijos, y una tarea puede tener subtareas como hijas. Una historia dentro de una épica es, a la vez, hija de la épica y el elemento padre de sus propias subtareas.
+
+Dos datos más de la página de la jerarquía importan antes de tocarla:
+
+- **Una jerarquía para todos los espacios gestionados por la empresa.** Los cambios en la jerarquía se aplican a todos los espacios gestionados por la empresa (`company-managed`) del sitio. Cambiar el nombre de un nivel, por ejemplo de `Epic` a `Feature`, es tarea de un administrador de Jira y afecta a todos los espacios gestionados por la empresa; el nombre del nivel es un campo propio en la página `Work type hierarchy` de Jira, y la página de Atlassian sobre la jerarquía dice que añadir otros tipos de trabajo al nivel `Epic` solo está disponible en Jira Cloud Premium y Enterprise.
+- **Los niveles por encima de la épica necesitan Premium o Enterprise.** La página dice que los clientes de Jira Premium y Enterprise también pueden crear y gestionar niveles adicionales en la jerarquía. En el sitio revisado, que no tiene Premium, la página decía `Try Jira Premium to expand the hierarchy beyond the epic level.` Nuestra guía sobre [la jerarquía por encima de la épica en Jira](/es/blog/jira-hierarchy-above-epic/) trata las iniciativas y los demás niveles.
+
+## Épica: el contenedor
+
+La página de Atlassian [What is an epic?](https://support.atlassian.com/jira-software-cloud/docs/what-is-an-epic/) llama a la épica el tipo predeterminado para recoger un trabajo grande y dice que es, en el fondo, una historia de usuario grande que se puede dividir en varias historias más pequeñas. La misma página añade que las épicas casi siempre se entregan a lo largo de varios sprints, y que `Epic` es solo el nombre predeterminado: se puede cambiar y la funcionalidad sigue siendo la misma.
+
+Otro artículo de Atlassian, sobre [épicas, historias e iniciativas](https://www.atlassian.com/agile/project-management/epics-stories-themes), da una idea de la escala: los equipos suelen tener dos o tres épicas que completar cada trimestre. También dice en qué conversaciones aparece ese nivel: quien informa del avance del equipo a la dirección de ingeniería habla en términos de épicas. Y dice que la épica es opcional: no todas las historias de usuario tienen que formar parte de una épica, porque algunas son lo bastante pequeñas para existir solas y aportar valor por sí mismas.
+
+Así que crea una épica cuando el trabajo tenga un solo objetivo, dure más de un sprint y se divida en varias historias o tareas sobre las que quieras informar en conjunto. Dos cosas que conviene tener en cuenta:
+
+- **Hijos por épica.** La página sobre los tipos de trabajo avisa de que un elemento de trabajo solo puede mostrar hasta 500 elementos hijos; por encima de eso, ves los hijos en la búsqueda en lugar de en el elemento padre, y el consejo de la página es dividir el elemento padre.
+- **Espacios gestionados por el equipo.** La página de Atlassian sobre [tipos de trabajo en espacios gestionados por el equipo](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/) dice que Jira usa el tipo `Epic` sugerido para ofrecer otras funciones de esos espacios, como las hojas de ruta y los informes, así que usa ese tipo `Epic` en lugar de un tipo personalizado con el mismo nombre.
+
+## ¿Historia o tarea?
+
+Las dos son tipos estándar del nivel 0, así que Jira deja que las dos estén dentro de una épica y tengan subtareas. La diferencia está en lo que describen:
+
+- **Historia.** La página sobre tipos en espacios gestionados por el equipo dice que los equipos ágiles usan historias para recoger peticiones de funciones y trabajo de desarrollo expresados como objetivos del usuario. El artículo de Atlassian sobre [historias de usuario](https://www.atlassian.com/agile/project-management/user-stories) da el formato habitual: como [usuario], quiero [objetivo] para [motivo].
+- **Tarea.** El artículo de Atlassian sobre épicas, historias e iniciativas dice que las tareas sirven para acciones concretas o trabajo técnico, y la página sobre espacios gestionados por el equipo sugiere tareas para trabajos varios, como investigaciones técnicas y trabajo administrativo.
+
+Una prueba que se deduce de esas definiciones: escribe el trabajo como "como ..., quiero ... para ...". Si la frase nombra a alguien que va a usar el resultado y el porqué, es una historia. Si la única versión honesta es "el equipo tiene que ...", como actualizar una biblioteca, renovar un certificado o montar un entorno de pruebas, es una tarea. Tu espacio puede inclinarse ya hacia un lado: la página sobre tipos en espacios gestionados por el equipo dice que, de forma predeterminada, esos espacios registran el trabajo como `Task` si has empezado con un espacio Kanban, o como `Story` si has empezado con un espacio Scrum.
+
+Sea cual sea la línea que trace tu equipo, mantenla igual a lo largo del tiempo. La página sobre los tipos de trabajo dice que ayudan a buscar y ordenar el trabajo del equipo y a seguir el avance de tipos concretos de trabajo. Un equipo que registra trabajos parecidos como historia una semana y como tarea la siguiente acaba con recuentos y filtros por tipo en los que no puede confiar. Y si el administrador de Jira da a las historias y a las tareas flujos de trabajo, pantallas o campos distintos, la elección también decide qué pasos y campos recibe un elemento de trabajo; nuestra guía sobre [añadir un tipo de trabajo](/es/blog/jira-work-types/) muestra dónde se configuran.
+
+El **error** (`Bug`) está al lado de ellas y, según la página sobre los tipos de trabajo, es un problema que perjudica o impide el funcionamiento de un producto. Registra los defectos como errores y no como tareas, para que `type = Bug` los encuentre todos.
+
+## Subtarea: un trozo de un elemento de trabajo
+
+Las subtareas dividen un elemento de trabajo estándar en pasos. La página sobre los tipos de trabajo dice que se pueden describir y estimar por separado del elemento de trabajo estándar al que pertenecen, lo que ayuda cuando varias personas comparten una historia o una tarea. La introducción añade que se puede crear una subtarea en cualquier tipo estándar y que se añade cuando el elemento de trabajo ya existe.
+
+Para añadir una, la página de Atlassian sobre [crear un elemento de trabajo y una subtarea](https://support.atlassian.com/jira-software-cloud/docs/create-a-work-item-and-a-subtask/) empieza con una condición: en los espacios gestionados por la empresa, solo se pueden crear subtareas si el administrador las ha activado y ha añadido el tipo de subtarea al esquema de tipos del espacio. Los pasos: abre el elemento de trabajo, selecciona `Add to work item` (el botón + a la derecha del resumen), selecciona `Create subtask`, escribe un resumen en el campo que se abre y selecciona el botón con el símbolo de la tecla Intro en el extremo derecho del campo (la página de Atlassian llama a este botón `Create`). En el sitio revisado, el menú `Add to work item` de una historia mostraba `Create subtask`, y el campo que se abrió decía `Name this Sub-task`. La misma página dice que la subtarea hereda del padre el espacio, el nivel de seguridad y, en los espacios de software, el sprint.
+
+El nombre del tipo puede cambiar de un espacio a otro. En el sitio revisado, los espacios de software gestionados por la empresa lo ofrecían como `Sub-task` y los espacios de software gestionados por el equipo como `Subtask`, lo que importa al escribirlo en JQL (consulta "Encuentra cada uno con JQL", más abajo). Y cuando un elemento de trabajo acumula una lista larga de subtareas, la página sobre los tipos de trabajo da un consejo: si una tarea tiene demasiadas subtareas, puede ser señal de que se puede dividir en varias tareas.
+
+## Enlaza el trabajo con su épica mediante el campo Parent
+
+Las historias, las tareas y los errores entran en una épica mediante el campo `Parent`. La [página de campos de JQL](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) de Atlassian dice que, desde febrero de 2024, `Epic Link` se ha retirado y lo sustituye `Parent`. La página What is an epic? añade que los filtros antiguos que usan el campo `Epic Link` siguen funcionando, pero que en los filtros nuevos lo recomendable es usar `parent`.
+
+Necesitas poder editar el elemento de trabajo que añades a la épica: la página de Atlassian sobre [gestionar épicas en un espacio Scrum](https://support.atlassian.com/jira-software-cloud/docs/manage-epics-in-a-scrum-project/), escrita para espacios gestionados por la empresa, dice que hace falta el permiso `Edit work items` para añadir un elemento de trabajo a una épica. Después, con los nombres de botones y menús que mostraba un sitio de Jira Cloud en diciembre de 2026:
+
+- **Un elemento de trabajo nuevo dentro de una épica.** Abre la épica: su sección `Child work items` tiene un botón +, `Add child work item`. O fija el padre al crearlo: la página sobre épicas en Scrum dice que, al crear un elemento de trabajo, puedes añadirlo a un elemento padre del nivel inmediatamente superior eligiéndolo en el campo `Parent`.
+- **Un elemento de trabajo que ya existe y no tiene épica.** En el elemento de trabajo, la ruta de navegación encima del resumen muestra el nombre del espacio y, después, un botón con un signo más y la etiqueta `Add`. Selecciona `Add`: en una historia de un espacio gestionado por la empresa, en el sitio revisado, mostraba épicas recientes y `View all epics`; elige la épica.
+- **Pasar una historia a otra épica.** En la historia, la ruta de navegación encima del resumen muestra la clave de la épica con el icono de la épica delante. Selecciona ese icono: en el sitio revisado, mostraba épicas recientes, `Unlink parent` y `View all epics`. Elige la nueva épica, como indica la página sobre crear elementos de trabajo, o `Unlink parent` para sacar la historia de su épica.
+
+## Encuentra cada uno con JQL
+
+Cada una de estas consultas pasó la validación de JQL de Jira en el sitio revisado en diciembre de 2026, la de `parent` con una clave de épica real; cambia APP-12 por la clave de tu épica:
+
+- **Todas las épicas:** `type = Epic`.
+- **El trabajo justo por debajo de una épica:** `parent = APP-12`. La página de campos de JQL describe `Parent` como una búsqueda de todos los elementos hijos de un elemento padre y dice que el campo funciona tanto en espacios gestionados por el equipo como por la empresa. La búsqueda baja un nivel: la solución alternativa del informe de error de Atlassian [JRACLOUD-83661](https://jira.atlassian.com/browse/JRACLOUD-83661) señala que, en la configuración predeterminada de Jira, `parent` en una épica devuelve sus historias, pero no las subtareas de estas.
+- **Historias, tareas y errores:** `type in (Story, Task, Bug)`.
+- **Por nivel, se llame como se llame el tipo:** `hierarchyLevel = 1` para las épicas, `hierarchyLevel = 0` para los elementos de trabajo estándar y `hierarchyLevel = -1` para las subtareas, lo que recoge tanto `Sub-task` como `Subtask`. La página de campos de JQL da esos tres números y avisa de que, por ahora, el campo no admite los niveles personalizados creados en los planes.
+
+Nuestras [consultas JQL para administradores de Jira](/es/blog/jira-jql-queries-for-administrators/) tienen más.
+
+## Espacios gestionados por el equipo y por la empresa
+
+Los mismos cinco tipos se comportan de forma distinta en las dos clases de espacio. La página de Atlassian sobre [cómo cambian los tipos de trabajo según el tipo de espacio](https://support.atlassian.com/jira-software-cloud/docs/issue-types-how-do-team-managed-and-company-managed-projects-differ/) dice que, en los espacios gestionados por el equipo (`team-managed`), los tipos de trabajo son el contenedor principal del trabajo, con campos que pertenecen a ese espacio, mientras que en los gestionados por la empresa funcionan como etiquetas que ayudan a ordenar las tareas e informar sobre ellas, ligadas a esquemas, con campos que un administrador de Jira suele compartir entre muchos espacios. Para saber en cuál de los dos estás, la página sobre tipos en espacios gestionados por el equipo indica que selecciones `More actions` (•••) junto al nombre del espacio: los detalles del espacio aparecen al final del menú que se abre.
+
+- **Gestionado por el equipo.** Un administrador del espacio gestiona los tipos de trabajo en la configuración del espacio. La página sobre esos espacios dice que Jira usa el tipo sugerido `Subtask` para ofrecer las calles en el tablero y el seguimiento del avance, igual que usa el tipo `Epic` ya citado para las hojas de ruta y los informes, así que evita tipos personalizados llamados `Epic` o `Subtask`. También dice que, por ahora, solo se pueden crear tipos personalizados de nivel estándar y que un espacio admite hasta 30 tipos de trabajo.
+- **Gestionado por la empresa.** Un administrador de Jira crea los tipos de trabajo para todo el sitio y los añade al esquema de tipos de cada espacio, y la jerarquía de arriba se aplica a todos los espacios gestionados por la empresa. Nuestras guías sobre [añadir un tipo de trabajo](/es/blog/jira-work-types/) y sobre [espacios gestionados por el equipo y por la empresa](/es/blog/team-managed-vs-company-managed-spaces/) tratan el resto.
+
+## Cambia el tipo después
+
+¿Has elegido el tipo equivocado? La página sobre crear elementos de trabajo da los pasos: abre el elemento de trabajo, selecciona el icono del tipo actual junto a la clave, encima del resumen (en la ruta de navegación, el icono delante de la clave del propio elemento; el que va delante de la clave de la épica abre la lista de padres), y elige un tipo nuevo. En el sitio revisado, ese icono abría una lista con el título `Change work type`, con `Story`, `Task`, `Sub-task`, `Bug` y `Epic` en una historia de un espacio gestionado por la empresa, y `Story`, `Task` y `Bug` en una historia de un espacio gestionado por el equipo. La página añade que, si el tipo nuevo tiene campos distintos o otro flujo de trabajo, Jira abre la pantalla para mover el elemento de trabajo y completar el cambio.
+
+Pasar de un tipo estándar a subtarea, o al revés, es una conversión, con sus propios pasos en la misma página, y una regla que conviene saber antes: no se puede convertir en subtarea un elemento de trabajo que tenga subtareas propias. Para cambiar el tipo de muchos elementos de trabajo a la vez, consulta nuestra guía sobre la [edición masiva en Jira](/es/blog/jira-bulk-edit/).
+
+## En resumen
+
+Una épica es un trabajo grande del nivel 1 que agrupa historias, tareas y errores; esos tres son tipos estándar del nivel 0; una subtarea, en el nivel -1, es un trozo de uno de ellos y no puede tener hijos. Usa una épica para un trabajo con un solo objetivo, que abarca varios sprints y se divide en varios elementos de trabajo. Usa una historia cuando puedas escribir "como [usuario], quiero [objetivo] para [motivo]", una tarea cuando la única versión honesta sea "el equipo tiene que ...", y un error para un defecto, y mantén esa línea igual a lo largo del tiempo. Enlaza el trabajo con su épica mediante el campo `Parent` (`Epic Link` se ha retirado), cambia el tipo desde el icono junto a la clave y busca por `type`, `parent` o `hierarchyLevel`. Los niveles por encima de la épica necesitan Premium o Enterprise.

@@ -1,0 +1,114 @@
+---
+lang: en
+translationKey: jira-epic-story-task
+title: "Jira epic vs story vs task: which work type to use, and how they fit together"
+metaTitle: "Jira epic vs story vs task, explained"
+description: "Jira epic vs story vs task, with bug and subtask too: what each work type is for, the three levels they sit on, how to link them with the Parent field, how to choose between a story and a task, how to change a type later, and how to find each one with JQL."
+metaDescription: "Jira epic vs story vs task: what each work type is for, how the three levels fit, how to link them with Parent, and how to change or search each one."
+pubDate: 2027-01-02
+tags: ["jira-administration", "how-to"]
+author: team
+heroImage: ../../../assets/blog/jira-epic-story-task.jpg
+heroImageAlt: 'Flat illustration: a cream background with a wide open teal box holding three upright rounded cards side by side, deep navy on the left, warm orange in the middle and light grey on the right, three small gold squares in a row on the ground in front of the box, and a teal and peach wave along the bottom.'
+draft: false
+---
+*An epic holds other work, a story or a task is the work itself, and a subtask is one piece of it. The harder choice is story or task, and Jira puts both on the same level.*
+
+Jira epic vs story vs task comes down to size and point of view: an epic is a large body of work, often made up of several smaller work items; a story describes a feature or requirement from the user's point of view; and a task is a piece of work that needs to be done, such as a specific action or technical work, rather than a user's goal. Story and task sit on the same level, below the epic, with bug beside them and subtasks below. In Jira Cloud these are work types (formerly called issue types), and each space (formerly called a project) offers its own set. This guide covers what each one is for, how the levels fit, how to link them, how to choose between a story and a task, how to change a type later, and how to find each one with JQL.
+
+## Jira epic vs story vs task at a glance
+
+Atlassian's [introduction to Jira work items](https://www.atlassian.com/software/jira/guides/issues/overview) defines the default work types with one running example, a lemonade stand. Its definitions and examples, with the level of each from the hierarchy page (see the next section):
+
+| Work type | Level | What it represents | Atlassian's example |
+|---|---|---|---|
+| Epic | 1 | A large body of work, often made up of several work items | Start a lemonade stand |
+| Story | 0 | A feature or requirement described from the user's point of view | Let customers pay by card |
+| Task | 0 | A piece of work that needs to be done | Buy cups and lemons |
+| Bug | 0 | A problem or error that needs to be fixed | Cash drawer won't open |
+| Subtask | -1 | A smaller, more granular part of a standard work item | Squeeze the lemons |
+
+Which of these a space offers by default depends on the kind of space. Atlassian's page on [what work types are](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/) lists Epic, Bug, Story, Task and Subtask for software spaces, while "By default, business spaces come with one standard work type": Task, plus Subtask below it. In a business space, then, there is no story-or-task choice to make by default.
+
+## How the levels fit
+
+Atlassian's page on [configuring the work type hierarchy](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/) says Jira starts with three levels: level 1 for larger pieces of work (called Epic by default), level 0 for standard work items (called Story) and level -1 for smaller pieces of work (called Subtask). On a Jira Cloud site checked in December 2026, the Work type hierarchy page, which a Jira admin opens from Settings, then Work items, then Work type hierarchy, showed what sits on each level: the Epic work type on the Epic level, "All other standard work types" on the Story level and "All subtask work types" on the Subtask level. So the level named Story holds all the other standard work types, task and bug included.
+
+![Jira Cloud Work type hierarchy page: three levels, Epic with the Epic work type, Story with All other standard work types, and Subtask with All subtask work types, the note Try Jira Premium to expand the hierarchy beyond the epic level, and the warning that changes apply to all company-managed spaces](../../../assets/blog/screens/jira-work-type-hierarchy.webp)
+
+Parent and child describe how the levels connect. The introduction puts the rule in one sentence: "Any work type can be both a parent and a child, with one exception: a subtask can only ever be a child, because nothing sits below it in the hierarchy." The work types page gives the default case: as a parent work item, "an epic can have stories, tasks, and bugs as child work items", and "a task can have subtasks as child work items." A story under an epic is a child of the epic and the parent of its own subtasks at the same time.
+
+Two more facts from the hierarchy page matter before anyone changes it:
+
+- **One hierarchy for every company-managed space.** "Changes to your work type hierarchy will apply to all company-managed spaces in your site." Renaming a level, such as Epic to Feature, is a Jira admin's task and reaches every company-managed space; the level name is its own field on the Work type hierarchy page in Jira, and Atlassian's hierarchy page says adding other work types to the Epic level is "only available as part of Jira Cloud Premium and Enterprise."
+- **Levels above epic need Premium or Enterprise.** "Jira Premium and Enterprise customers can also create and manage additional levels in their work type hierarchy." On the site checked, which has no Premium, the page said "Try Jira Premium to expand the hierarchy beyond the epic level." Our guide to [the Jira hierarchy above epic](/blog/jira-hierarchy-above-epic/) covers initiatives and the other levels.
+
+## Epic: the container
+
+Atlassian's page [What is an epic?](https://support.atlassian.com/jira-software-cloud/docs/what-is-an-epic/) calls it the default work type for capturing a large body of work: "It's essentially a large user story that can be broken down into a number of smaller stories." The same page adds that "Epics are almost always delivered over a set of sprints", and that "Epic is the default name, but you can rename it and the functionality remains the same."
+
+Atlassian's Agile Coach article on [epics, stories and initiatives](https://www.atlassian.com/agile/project-management/epics-stories-themes) gives a sense of scale: "Teams often have two or three epics they work to complete each quarter." It also says which conversations happen at that level: "If you were reporting your team’s progress to the Head of Engineering, you’d be speaking in epics." And it says an epic is optional: "Not every user story needs to be part of an epic; some stories are small enough to stand alone and deliver value independently."
+
+So make an epic when the work has one goal, takes more than one sprint, and breaks into several stories or tasks that you want to report on together. Two things to keep in mind:
+
+- **Children per epic.** The work types page notes that "a work item can only display up to 500 child work items"; beyond that, you see the children in search instead of on the parent, and the page's tip is to split the parent work item.
+- **Team-managed spaces.** Atlassian's page on [work types in team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/) says "Jira uses the suggested epic work type to power other features in team-managed spaces, like roadmaps and reports", so use that Epic type rather than a custom type with the same name.
+
+## Story or task?
+
+Both are standard work types on level 0, so Jira lets both sit under an epic and hold subtasks. The difference is in what they describe:
+
+- **Story.** The team-managed work types page says "Agile teams use stories to capture feature requests and development work expressed as user goals." Atlassian's Agile Coach article on [user stories](https://www.atlassian.com/agile/project-management/user-stories) gives the usual format: "As a [user], I want [goal] so that [reason]."
+- **Task.** The Agile Coach article on epics, stories and initiatives says "tasks are used for specific actions or technical work", and the team-managed page suggests tasks for miscellaneous work such as technical investigations and administrative work.
+
+A test that follows from those definitions: write the work as "As a ..., I want ... so that ...". If the sentence names someone who will use the result and why, it is a story. If the only honest version is "the team needs to ...", such as upgrading a library, renewing a certificate or setting up a test environment, it is a task. Your space may already lean one way: the team-managed work types page says that, by default, team-managed spaces label work as Task if you started with a Kanban space, or as Story if you started with a Scrum space.
+
+Whichever line your team draws, keep it the same over time. The work types page says work types help you "search and sort the work your team takes on, track the progress of specific types of work". A team that files similar work as a story one week and a task the next ends up with counts and filters by type it can't trust. And if your Jira admin gives stories and tasks different workflows, screens or fields, the choice also decides which steps and fields a work item gets; our guide to [adding a work type](/blog/jira-work-types/) shows where those are set.
+
+**Bug** sits beside them. The work types page defines it: "A bug is a problem which impairs or prevents the functions of a product." File defects as bugs rather than tasks, so `type = Bug` finds them all.
+
+## Subtask: one piece of one work item
+
+Subtasks break a standard work item into steps. The work types page says "Subtasks can be described and estimated separately to their related standard work item", which helps when several people share one story or task. The introduction adds that "A subtask can be created for any standard work type and is added after a work item already exists."
+
+To add one, Atlassian's page on [creating a work item and a subtask](https://support.atlassian.com/jira-software-cloud/docs/create-a-work-item-and-a-subtask/) first sets a condition: in company-managed spaces you can only create subtasks if your administrator has turned subtasks on and added the subtask work type to the space's work type scheme. The steps: open the work item, select Add to work item (the + button to the right of its summary), select Create subtask, type a summary in the field that opens and select the button with a return arrow at the field's right end (Atlassian's page calls this button Create). On the site checked, a story's Add to work item menu listed Create subtask, and the field that opened read Name this Sub-task. The same page says a subtask takes its space, its security level and, in software spaces, its sprint from its parent.
+
+The type's name can differ by space. On the site checked, company-managed software spaces offered it as Sub-task and team-managed software spaces as Subtask, which matters when you type it in JQL (see "Find each one with JQL", below). And when one work item collects a long list of subtasks, the work types page has a tip: "if a task has too many subtasks, it might be a sign that your task can be split into multiple tasks."
+
+## Link work to its epic with the Parent field
+
+Stories, tasks and bugs join an epic through the Parent field. Atlassian's [JQL fields page](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) says: "As of February 2024, Epic link function has been retired in favor of Parent." The What is an epic? page adds: "If you’re using older filters that rely on the Epic Link field, they’ll continue to work, but you should use parent when creating new filters."
+
+You need edit rights on the work item you add to an epic: Atlassian's page on [managing epics in a Scrum space](https://support.atlassian.com/jira-software-cloud/docs/manage-epics-in-a-scrum-project/), written for company-managed spaces, says "you need the 'Edit work items' permission to add a work item to an epic". Then, with the button and menu names a Jira Cloud site showed in December 2026:
+
+- **A new work item under an epic.** Open the epic: its Child work items section has a + button, Add child work item. Or set the parent while creating: the Scrum epics page says "While creating a work item, you can also add it to a parent work item at the next level up in the hierarchy by selecting it in the Parent field."
+- **An existing work item with no epic.** On the work item, the breadcrumb above the summary shows the space name, then a button with a plus sign labelled Add. Select Add: on a company-managed story on the site checked, it listed recent epics and View all epics; pick the epic.
+- **Move a story to another epic.** On the story, the breadcrumb above the summary shows the epic's key with the epic's icon in front of it. Select that icon: on the site checked, it listed recent epics, Unlink parent and View all epics. Pick the new epic, as the creating work items page says, or Unlink parent to take the story out of its epic.
+
+## Find each one with JQL
+
+Each of these queries passed Jira's JQL validation on the site checked in December 2026, the `parent` one with a real epic key; replace APP-12 with your epic's key:
+
+- **Every epic:** `type = Epic`.
+- **The work directly under one epic:** `parent = APP-12`. The JQL fields page describes Parent as a search for "all child work items of a parent work item" and says "This field works for both team-managed and company-managed spaces." The search goes one level down: the workaround in Atlassian's bug report [JRACLOUD-83661](https://jira.atlassian.com/browse/JRACLOUD-83661) notes that, in the default Jira setup, `parent` on an epic returns its stories but not their subtasks.
+- **Stories, tasks and bugs:** `type in (Story, Task, Bug)`.
+- **By level, whatever the type is called:** `hierarchyLevel = 1` for epics, `hierarchyLevel = 0` for standard work items and `hierarchyLevel = -1` for subtasks, which catches both Sub-task and Subtask. The JQL fields page lists those three numbers and notes: "Currently, this field doesn’t support custom hierarchy levels made in plans."
+
+Our [JQL queries for Jira admins](/blog/jira-jql-queries-for-administrators/) have more.
+
+## Team-managed and company-managed spaces
+
+The same five work types work differently in the two kinds of space. Atlassian's page on [how work types differ by space type](https://support.atlassian.com/jira-software-cloud/docs/issue-types-how-do-team-managed-and-company-managed-projects-differ/) says that in team-managed spaces work types are "the primary container for your work", with fields that belong to that space, while in company-managed spaces they "act as labels that help sort and report on tasks", tied to schemes, with fields a Jira admin usually shares across many spaces. To check which kind you are in, the team-managed work types page says to select More actions (•••) next to the space name: the space's details show at the bottom of the menu that opens.
+
+- **Team-managed.** A space admin manages the work types in the space's settings. The team-managed page says Jira uses the suggested Subtask type to power swimlanes on the board and progress tracking, just as it uses the Epic type above for roadmaps and reports, so avoid custom types named Epic or Subtask. It also says that for now you can only create custom standard work types, and "You can add up to 30 work types."
+- **Company-managed.** A Jira admin creates work types for the whole site and adds them to each space's work type scheme, and the hierarchy above applies to every company-managed space. Our guides to [adding a work type](/blog/jira-work-types/) and to [team-managed and company-managed spaces](/blog/team-managed-vs-company-managed-spaces/) cover the rest.
+
+## Change a type later
+
+Picked the wrong one? The creating work items page gives the steps: open the work item, select the current work type icon next to its key, above the summary (in the breadcrumb, the icon in front of the work item's own key; the one in front of the epic's key opens the parent list), and choose a new work type. On the site checked, that icon opened a list headed Change work type, with Story, Task, Sub-task, Bug and Epic on a company-managed story, and Story, Task and Bug on a team-managed one. The page adds: "If there are different fields in the new work type, or if it has a different workflow, we'll open the move work item screen to complete the change."
+
+Moving between a standard work type and a subtask is a conversion, with its own steps on the same page, and one rule to know first: "You can't convert a work item to a subtask if the work item has subtasks of its own." To change the type of many work items at once, see our guide to [Jira bulk edit](/blog/jira-bulk-edit/).
+
+## The short version
+
+An epic is a large body of work on level 1 that holds stories, tasks and bugs; those three are standard work types on level 0; a subtask on level -1 is a piece of one of them and can't hold children. Use an epic for work with one goal that spans sprints and splits into several work items. Use a story when you can write "As a [user], I want [goal] so that [reason]", a task when the only honest version is "the team needs to ...", and a bug for a defect, and keep that line the same over time. Link work to its epic with the Parent field (Epic Link is retired), change a type from the work type icon next to the key, and search by `type`, `parent` or `hierarchyLevel`. Levels above epic need Premium or Enterprise.
